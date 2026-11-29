@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-28T23:46:42.850Z",
+  "atualizadoEm": "2026-11-29T07:43:09.488Z",
   "fonte": "https://aviationweather.gov/data/metar",
   "estacao": {
     "icao": "SBPK",
@@ -9,12 +9,12 @@
     "elevacaoM": 17
   },
   "atual": {
-    "hora": "2026-11-28T23:00:00Z",
+    "hora": "2026-11-29T00:00:00Z",
     "tempC": 22,
-    "orvalhoC": 18,
-    "umidade": 78,
-    "ventoGraus": 90,
-    "ventoKmh": 13,
+    "orvalhoC": 19,
+    "umidade": 83,
+    "ventoGraus": 80,
+    "ventoKmh": 11,
     "pressaoHpa": 1016,
     "visibilidadeKm": 9.7,
     "cobertura": "CAVOK",
@@ -23,27 +23,10 @@
     "chovendo": false,
     "chuvaNaEstacao": false,
     "condicao": null,
-    "raw": "METAR SBPK 282300Z 09007KT CAVOK 22/18 Q1016"
+    "raw": "METAR SBPK 290000Z 08006KT CAVOK 22/19 Q1016"
   },
   "diasSemChuva": 21,
   "historico": [
-    {
-      "hora": "2026-10-29T23:00:00Z",
-      "tempC": 16,
-      "orvalhoC": 13,
-      "umidade": 82,
-      "ventoGraus": 140,
-      "ventoKmh": 13,
-      "pressaoHpa": 1019,
-      "visibilidadeKm": 9.7,
-      "cobertura": "CAVOK",
-      "tetoM": null,
-      "categoriaVoo": "VFR",
-      "chovendo": false,
-      "chuvaNaEstacao": false,
-      "condicao": null,
-      "raw": "METAR SBPK 292300Z 14007KT CAVOK 16/13 Q1019"
-    },
     {
       "hora": "2026-10-30T00:00:00Z",
       "tempC": 16,
@@ -7897,6 +7880,23 @@
       "chuvaNaEstacao": false,
       "condicao": null,
       "raw": "METAR SBPK 282300Z 09007KT CAVOK 22/18 Q1016"
+    },
+    {
+      "hora": "2026-11-29T00:00:00Z",
+      "tempC": 22,
+      "orvalhoC": 19,
+      "umidade": 83,
+      "ventoGraus": 80,
+      "ventoKmh": 11,
+      "pressaoHpa": 1016,
+      "visibilidadeKm": 9.7,
+      "cobertura": "CAVOK",
+      "tetoM": null,
+      "categoriaVoo": "VFR",
+      "chovendo": false,
+      "chuvaNaEstacao": false,
+      "condicao": null,
+      "raw": "METAR SBPK 290000Z 08006KT CAVOK 22/19 Q1016"
     }
   ]
 }

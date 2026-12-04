@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-10-10T12:52:05.631Z",
+  "atualizadoEm": "2026-12-04T06:53:52.213Z",
   "fonte": "https://portal.inmet.gov.br/dadoshistoricos (estação automática A101, Manaus)",
   "referencia": "Dados horários da estação automática de Manaus (A101, fundada em 09/05/2000), 2000–2026",
   "periodo": {
@@ -1818,614 +1818,614 @@
       "n": 25
     },
     "09-01": {
-      "tempMedia": 28.9,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 24.9,
+      "tempMedia": 29,
+      "tempMaxMedia": 34.4,
+      "tempMinMedia": 25.1,
       "chuvaMedia": 0.8,
-      "umidadeMedia": 69.2,
-      "ventoVelMedia": 1.3,
+      "umidadeMedia": 68.5,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 25
+    },
+    "09-02": {
+      "tempMedia": 29.3,
+      "tempMaxMedia": 34.8,
+      "tempMinMedia": 25.2,
+      "chuvaMedia": 0.9,
+      "umidadeMedia": 66.2,
+      "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
       "n": 24
     },
-    "09-02": {
+    "09-03": {
+      "tempMedia": 29.1,
+      "tempMaxMedia": 34.2,
+      "tempMinMedia": 25.3,
+      "chuvaMedia": 1.2,
+      "umidadeMedia": 67.4,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 25
+    },
+    "09-04": {
+      "tempMedia": 29.1,
+      "tempMaxMedia": 34.6,
+      "tempMinMedia": 25,
+      "chuvaMedia": 1.2,
+      "umidadeMedia": 67.9,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 25
+    },
+    "09-05": {
+      "tempMedia": 29.3,
+      "tempMaxMedia": 34.6,
+      "tempMinMedia": 25.3,
+      "chuvaMedia": 0.8,
+      "umidadeMedia": 67.3,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 25
+    },
+    "09-06": {
+      "tempMedia": 28.8,
+      "tempMaxMedia": 33.9,
+      "tempMinMedia": 24.9,
+      "chuvaMedia": 4,
+      "umidadeMedia": 69.3,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 25
+    },
+    "09-07": {
+      "tempMedia": 28.7,
+      "tempMaxMedia": 33.9,
+      "tempMinMedia": 24.9,
+      "chuvaMedia": 0.6,
+      "umidadeMedia": 69.5,
+      "ventoVelMedia": 1.3,
+      "ventoDirPredominante": "L",
+      "n": 25
+    },
+    "09-08": {
+      "tempMedia": 28.7,
+      "tempMaxMedia": 34.1,
+      "tempMinMedia": 24.6,
+      "chuvaMedia": 3.1,
+      "umidadeMedia": 69.9,
+      "ventoVelMedia": 1.3,
+      "ventoDirPredominante": "L",
+      "n": 25
+    },
+    "09-09": {
+      "tempMedia": 29,
+      "tempMaxMedia": 34.3,
+      "tempMinMedia": 24.8,
+      "chuvaMedia": 3.1,
+      "umidadeMedia": 68.4,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-10": {
       "tempMedia": 29.2,
+      "tempMaxMedia": 34.6,
+      "tempMinMedia": 25,
+      "chuvaMedia": 2.1,
+      "umidadeMedia": 66.6,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-11": {
+      "tempMedia": 29.1,
       "tempMaxMedia": 34.7,
+      "tempMinMedia": 25,
+      "chuvaMedia": 3.7,
+      "umidadeMedia": 67.1,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-12": {
+      "tempMedia": 29.2,
+      "tempMaxMedia": 34.6,
+      "tempMinMedia": 24.9,
+      "chuvaMedia": 1.1,
+      "umidadeMedia": 67.3,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-13": {
+      "tempMedia": 29.3,
+      "tempMaxMedia": 34.5,
+      "tempMinMedia": 25.3,
+      "chuvaMedia": 3,
+      "umidadeMedia": 67.3,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-14": {
+      "tempMedia": 29.6,
+      "tempMaxMedia": 34.7,
+      "tempMinMedia": 25.5,
+      "chuvaMedia": 0.1,
+      "umidadeMedia": 65.4,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-15": {
+      "tempMedia": 29.7,
+      "tempMaxMedia": 34.8,
+      "tempMinMedia": 25.6,
+      "chuvaMedia": 0.5,
+      "umidadeMedia": 66.1,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-16": {
+      "tempMedia": 29,
+      "tempMaxMedia": 34.2,
       "tempMinMedia": 25.1,
       "chuvaMedia": 1,
-      "umidadeMedia": 66.9,
+      "umidadeMedia": 68.2,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
       "n": 23
     },
-    "09-03": {
-      "tempMedia": 29,
+    "09-17": {
+      "tempMedia": 28.5,
+      "tempMaxMedia": 33.7,
+      "tempMinMedia": 24.9,
+      "chuvaMedia": 2.7,
+      "umidadeMedia": 70.3,
+      "ventoVelMedia": 1.3,
+      "ventoDirPredominante": "L",
+      "n": 23
+    },
+    "09-18": {
+      "tempMedia": 28.9,
       "tempMaxMedia": 34.1,
-      "tempMinMedia": 25.2,
-      "chuvaMedia": 1.2,
-      "umidadeMedia": 68,
+      "tempMinMedia": 25,
+      "chuvaMedia": 2.1,
+      "umidadeMedia": 69,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
       "n": 24
     },
-    "09-04": {
-      "tempMedia": 29,
-      "tempMaxMedia": 34.5,
-      "tempMinMedia": 24.9,
-      "chuvaMedia": 1.2,
-      "umidadeMedia": 68.6,
+    "09-19": {
+      "tempMedia": 29.2,
+      "tempMaxMedia": 34.7,
+      "tempMinMedia": 24.8,
+      "chuvaMedia": 2.3,
+      "umidadeMedia": 67.5,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
       "n": 24
     },
-    "09-05": {
-      "tempMedia": 29.2,
-      "tempMaxMedia": 34.5,
-      "tempMinMedia": 25.2,
-      "chuvaMedia": 0.9,
-      "umidadeMedia": 67.7,
-      "ventoVelMedia": 1.3,
+    "09-20": {
+      "tempMedia": 29.5,
+      "tempMaxMedia": 34.6,
+      "tempMinMedia": 25.4,
+      "chuvaMedia": 1.3,
+      "umidadeMedia": 66.4,
+      "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
       "n": 24
     },
-    "09-06": {
-      "tempMedia": 28.7,
-      "tempMaxMedia": 33.8,
-      "tempMinMedia": 24.8,
-      "chuvaMedia": 4.1,
+    "09-21": {
+      "tempMedia": 29.4,
+      "tempMaxMedia": 34.8,
+      "tempMinMedia": 25.3,
+      "chuvaMedia": 0.9,
+      "umidadeMedia": 65.8,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "NE",
+      "n": 24
+    },
+    "09-22": {
+      "tempMedia": 29.7,
+      "tempMaxMedia": 35.2,
+      "tempMinMedia": 25.4,
+      "chuvaMedia": 0.9,
+      "umidadeMedia": 65.4,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-23": {
+      "tempMedia": 29.6,
+      "tempMaxMedia": 35,
+      "tempMinMedia": 25.5,
+      "chuvaMedia": 0.3,
+      "umidadeMedia": 65.8,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-24": {
+      "tempMedia": 29.6,
+      "tempMaxMedia": 35.1,
+      "tempMinMedia": 25.2,
+      "chuvaMedia": 1.5,
+      "umidadeMedia": 66.5,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-25": {
+      "tempMedia": 29,
+      "tempMaxMedia": 34.3,
+      "tempMinMedia": 25.3,
+      "chuvaMedia": 2.4,
+      "umidadeMedia": 69,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "09-26": {
+      "tempMedia": 28.8,
+      "tempMaxMedia": 34.3,
+      "tempMinMedia": 25.1,
+      "chuvaMedia": 4.6,
       "umidadeMedia": 70,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
       "n": 24
     },
-    "09-07": {
-      "tempMedia": 28.6,
-      "tempMaxMedia": 33.8,
-      "tempMinMedia": 24.8,
-      "chuvaMedia": 0.6,
-      "umidadeMedia": 70.2,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 24
-    },
-    "09-08": {
-      "tempMedia": 28.6,
-      "tempMaxMedia": 34.1,
-      "tempMinMedia": 24.6,
-      "chuvaMedia": 3.2,
-      "umidadeMedia": 70.1,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 24
-    },
-    "09-09": {
-      "tempMedia": 28.9,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 24.7,
-      "chuvaMedia": 3.2,
-      "umidadeMedia": 68.6,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-10": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.6,
-      "tempMinMedia": 24.9,
-      "chuvaMedia": 2.1,
-      "umidadeMedia": 67,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-11": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.6,
-      "tempMinMedia": 24.9,
-      "chuvaMedia": 3.9,
-      "umidadeMedia": 67.1,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-12": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.5,
-      "tempMinMedia": 24.8,
-      "chuvaMedia": 1.2,
-      "umidadeMedia": 67.6,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-13": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 25.1,
-      "chuvaMedia": 3.2,
-      "umidadeMedia": 67.9,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "NE",
-      "n": 23
-    },
-    "09-14": {
-      "tempMedia": 29.5,
-      "tempMaxMedia": 34.6,
-      "tempMinMedia": 25.4,
-      "chuvaMedia": 0.1,
-      "umidadeMedia": 66.1,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-15": {
-      "tempMedia": 29.6,
-      "tempMaxMedia": 34.7,
-      "tempMinMedia": 25.5,
-      "chuvaMedia": 0.5,
-      "umidadeMedia": 66.4,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-16": {
-      "tempMedia": 29,
-      "tempMaxMedia": 34.1,
-      "tempMinMedia": 25.1,
-      "chuvaMedia": 1,
-      "umidadeMedia": 68.3,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 22
-    },
-    "09-17": {
-      "tempMedia": 28.5,
-      "tempMaxMedia": 33.7,
-      "tempMinMedia": 24.8,
-      "chuvaMedia": 2.8,
-      "umidadeMedia": 70.3,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 22
-    },
-    "09-18": {
-      "tempMedia": 28.8,
-      "tempMaxMedia": 34.1,
-      "tempMinMedia": 25,
-      "chuvaMedia": 2.2,
-      "umidadeMedia": 69.2,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-19": {
-      "tempMedia": 29,
-      "tempMaxMedia": 34.6,
-      "tempMinMedia": 24.7,
-      "chuvaMedia": 2.4,
-      "umidadeMedia": 68.1,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-20": {
-      "tempMedia": 29.3,
-      "tempMaxMedia": 34.4,
-      "tempMinMedia": 25.3,
-      "chuvaMedia": 1.3,
-      "umidadeMedia": 67.1,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-21": {
-      "tempMedia": 29.2,
-      "tempMaxMedia": 34.7,
-      "tempMinMedia": 25.2,
-      "chuvaMedia": 0.9,
-      "umidadeMedia": 66.5,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "NE",
-      "n": 23
-    },
-    "09-22": {
-      "tempMedia": 29.5,
-      "tempMaxMedia": 35.1,
-      "tempMinMedia": 25.3,
-      "chuvaMedia": 0.9,
-      "umidadeMedia": 66.2,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-23": {
-      "tempMedia": 29.4,
-      "tempMaxMedia": 34.9,
-      "tempMinMedia": 25.4,
-      "chuvaMedia": 0.3,
-      "umidadeMedia": 66.5,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-24": {
-      "tempMedia": 29.5,
-      "tempMaxMedia": 34.9,
-      "tempMinMedia": 25.1,
-      "chuvaMedia": 1.6,
-      "umidadeMedia": 67,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-25": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.5,
-      "tempMinMedia": 25.3,
-      "chuvaMedia": 2,
-      "umidadeMedia": 68.5,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "09-26": {
-      "tempMedia": 28.8,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 25.2,
-      "chuvaMedia": 4.2,
-      "umidadeMedia": 69.8,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
     "09-27": {
       "tempMedia": 28.7,
       "tempMaxMedia": 34.1,
-      "tempMinMedia": 24.9,
-      "chuvaMedia": 6.4,
+      "tempMinMedia": 25,
+      "chuvaMedia": 6.2,
       "umidadeMedia": 70.2,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
-      "n": 23
+      "n": 24
     },
     "09-28": {
       "tempMedia": 28.5,
       "tempMaxMedia": 33.8,
       "tempMinMedia": 24.8,
-      "chuvaMedia": 12.4,
-      "umidadeMedia": 70.5,
-      "ventoVelMedia": 1.4,
+      "chuvaMedia": 12.1,
+      "umidadeMedia": 70.8,
+      "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
-      "n": 23
+      "n": 24
     },
     "09-29": {
       "tempMedia": 28.4,
       "tempMaxMedia": 33.4,
-      "tempMinMedia": 24.5,
-      "chuvaMedia": 5.9,
-      "umidadeMedia": 72,
+      "tempMinMedia": 24.6,
+      "chuvaMedia": 5.6,
+      "umidadeMedia": 72.2,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
-      "n": 23
+      "n": 24
     },
     "09-30": {
-      "tempMedia": 29,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 24.9,
-      "chuvaMedia": 4.4,
-      "umidadeMedia": 69.1,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "10-01": {
       "tempMedia": 29.1,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 25,
-      "chuvaMedia": 2,
-      "umidadeMedia": 68.4,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "10-02": {
-      "tempMedia": 29,
       "tempMaxMedia": 34.4,
-      "tempMinMedia": 24.7,
-      "chuvaMedia": 3.1,
-      "umidadeMedia": 68.6,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "10-03": {
-      "tempMedia": 29,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 25.1,
-      "chuvaMedia": 3.1,
-      "umidadeMedia": 68.4,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "10-04": {
-      "tempMedia": 28.9,
-      "tempMaxMedia": 34.2,
-      "tempMinMedia": 24.6,
-      "chuvaMedia": 4.5,
-      "umidadeMedia": 68.5,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "10-05": {
-      "tempMedia": 29.5,
-      "tempMaxMedia": 34.8,
-      "tempMinMedia": 25.6,
-      "chuvaMedia": 1.4,
-      "umidadeMedia": 65.6,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "10-06": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.5,
-      "tempMinMedia": 24.7,
-      "chuvaMedia": 5.9,
-      "umidadeMedia": 67.6,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 23
-    },
-    "10-07": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.2,
-      "tempMinMedia": 25.3,
-      "chuvaMedia": 0.5,
+      "tempMinMedia": 25,
+      "chuvaMedia": 4.3,
       "umidadeMedia": 69,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
-      "n": 23
+      "n": 24
+    },
+    "10-01": {
+      "tempMedia": 29.2,
+      "tempMaxMedia": 34.4,
+      "tempMinMedia": 25.1,
+      "chuvaMedia": 1.9,
+      "umidadeMedia": 68.2,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "10-02": {
+      "tempMedia": 29.1,
+      "tempMaxMedia": 34.5,
+      "tempMinMedia": 24.8,
+      "chuvaMedia": 3,
+      "umidadeMedia": 68.3,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "10-03": {
+      "tempMedia": 29,
+      "tempMaxMedia": 34.4,
+      "tempMinMedia": 25,
+      "chuvaMedia": 4.4,
+      "umidadeMedia": 68.7,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "10-04": {
+      "tempMedia": 29,
+      "tempMaxMedia": 34.3,
+      "tempMinMedia": 24.7,
+      "chuvaMedia": 4.3,
+      "umidadeMedia": 68.4,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "10-05": {
+      "tempMedia": 29.6,
+      "tempMaxMedia": 34.9,
+      "tempMinMedia": 25.7,
+      "chuvaMedia": 1.3,
+      "umidadeMedia": 65.6,
+      "ventoVelMedia": 1.5,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "10-06": {
+      "tempMedia": 29.2,
+      "tempMaxMedia": 34.6,
+      "tempMinMedia": 24.8,
+      "chuvaMedia": 5.7,
+      "umidadeMedia": 67.4,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "10-07": {
+      "tempMedia": 29.3,
+      "tempMaxMedia": 34.4,
+      "tempMinMedia": 25.4,
+      "chuvaMedia": 0.5,
+      "umidadeMedia": 68.1,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 24
     },
     "10-08": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.1,
-      "tempMinMedia": 25.5,
-      "chuvaMedia": 3.8,
-      "umidadeMedia": 69.3,
+      "tempMedia": 29.3,
+      "tempMaxMedia": 34.2,
+      "tempMinMedia": 25.6,
+      "chuvaMedia": 3.7,
+      "umidadeMedia": 68.1,
       "ventoVelMedia": 1.6,
+      "ventoDirPredominante": "L",
+      "n": 24
+    },
+    "10-09": {
+      "tempMedia": 29.2,
+      "tempMaxMedia": 34.4,
+      "tempMinMedia": 25.2,
+      "chuvaMedia": 2.4,
+      "umidadeMedia": 68.3,
+      "ventoVelMedia": 1.5,
       "ventoDirPredominante": "L",
       "n": 23
     },
-    "10-09": {
-      "tempMedia": 29,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 25.2,
-      "chuvaMedia": 2.5,
-      "umidadeMedia": 69.3,
+    "10-10": {
+      "tempMedia": 29.1,
+      "tempMaxMedia": 34.4,
+      "tempMinMedia": 25.3,
+      "chuvaMedia": 5.6,
+      "umidadeMedia": 69.1,
       "ventoVelMedia": 1.5,
       "ventoDirPredominante": "L",
       "n": 22
     },
-    "10-10": {
-      "tempMedia": 29,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 25.2,
-      "chuvaMedia": 5.9,
-      "umidadeMedia": 69.9,
-      "ventoVelMedia": 1.5,
-      "ventoDirPredominante": "L",
-      "n": 21
-    },
     "10-11": {
-      "tempMedia": 28.7,
-      "tempMaxMedia": 34.5,
-      "tempMinMedia": 24.9,
-      "chuvaMedia": 3.1,
-      "umidadeMedia": 70.3,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 21
-    },
-    "10-12": {
-      "tempMedia": 28.7,
-      "tempMaxMedia": 33.9,
-      "tempMinMedia": 24.8,
-      "chuvaMedia": 4.2,
-      "umidadeMedia": 71.1,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 21
-    },
-    "10-13": {
-      "tempMedia": 28.6,
-      "tempMaxMedia": 33.7,
-      "tempMinMedia": 25.2,
-      "chuvaMedia": 3.1,
-      "umidadeMedia": 71.9,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 21
-    },
-    "10-14": {
-      "tempMedia": 28.6,
-      "tempMaxMedia": 33.7,
-      "tempMinMedia": 24.6,
-      "chuvaMedia": 6.5,
-      "umidadeMedia": 72.2,
-      "ventoVelMedia": 1.3,
-      "ventoDirPredominante": "L",
-      "n": 21
-    },
-    "10-15": {
-      "tempMedia": 28.5,
-      "tempMaxMedia": 33.6,
-      "tempMinMedia": 24.9,
-      "chuvaMedia": 4.2,
-      "umidadeMedia": 72.2,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 21
-    },
-    "10-16": {
-      "tempMedia": 28.8,
-      "tempMaxMedia": 33.6,
-      "tempMinMedia": 25,
-      "chuvaMedia": 3.1,
-      "umidadeMedia": 70.7,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 21
-    },
-    "10-17": {
-      "tempMedia": 29.1,
-      "tempMaxMedia": 34.1,
+      "tempMedia": 28.9,
+      "tempMaxMedia": 34.6,
       "tempMinMedia": 25.1,
-      "chuvaMedia": 2.1,
+      "chuvaMedia": 3,
       "umidadeMedia": 69.6,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
-      "n": 21
+      "n": 22
     },
-    "10-18": {
-      "tempMedia": 28.6,
-      "tempMaxMedia": 33.8,
-      "tempMinMedia": 25,
-      "chuvaMedia": 2.3,
-      "umidadeMedia": 71.7,
+    "10-12": {
+      "tempMedia": 28.8,
+      "tempMaxMedia": 34,
+      "tempMinMedia": 24.9,
+      "chuvaMedia": 4,
+      "umidadeMedia": 70.7,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
       "n": 22
     },
+    "10-13": {
+      "tempMedia": 28.7,
+      "tempMaxMedia": 33.7,
+      "tempMinMedia": 25.2,
+      "chuvaMedia": 3.6,
+      "umidadeMedia": 72,
+      "ventoVelMedia": 1.3,
+      "ventoDirPredominante": "L",
+      "n": 22
+    },
+    "10-14": {
+      "tempMedia": 28.7,
+      "tempMaxMedia": 33.8,
+      "tempMinMedia": 24.7,
+      "chuvaMedia": 6.2,
+      "umidadeMedia": 72.2,
+      "ventoVelMedia": 1.3,
+      "ventoDirPredominante": "L",
+      "n": 22
+    },
+    "10-15": {
+      "tempMedia": 28.6,
+      "tempMaxMedia": 33.7,
+      "tempMinMedia": 25,
+      "chuvaMedia": 4,
+      "umidadeMedia": 71.8,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 22
+    },
+    "10-16": {
+      "tempMedia": 28.9,
+      "tempMaxMedia": 33.8,
+      "tempMinMedia": 25.2,
+      "chuvaMedia": 2.9,
+      "umidadeMedia": 70,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 22
+    },
+    "10-17": {
+      "tempMedia": 29.2,
+      "tempMaxMedia": 34.3,
+      "tempMinMedia": 25.3,
+      "chuvaMedia": 2,
+      "umidadeMedia": 68.7,
+      "ventoVelMedia": 1.4,
+      "ventoDirPredominante": "L",
+      "n": 22
+    },
+    "10-18": {
+      "tempMedia": 28.5,
+      "tempMaxMedia": 33.8,
+      "tempMinMedia": 25,
+      "chuvaMedia": 2.5,
+      "umidadeMedia": 71.8,
+      "ventoVelMedia": 1.3,
+      "ventoDirPredominante": "L",
+      "n": 23
+    },
     "10-19": {
       "tempMedia": 28.3,
-      "tempMaxMedia": 33.7,
+      "tempMaxMedia": 33.6,
       "tempMinMedia": 24.6,
-      "chuvaMedia": 4,
-      "umidadeMedia": 73.4,
+      "chuvaMedia": 3.9,
+      "umidadeMedia": 73.6,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "NE",
-      "n": 23
+      "n": 24
     },
     "10-20": {
       "tempMedia": 28.3,
-      "tempMaxMedia": 33.6,
+      "tempMaxMedia": 33.7,
       "tempMinMedia": 24.8,
-      "chuvaMedia": 3.1,
-      "umidadeMedia": 73,
+      "chuvaMedia": 2.9,
+      "umidadeMedia": 73.1,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "NE",
-      "n": 24
+      "n": 25
     },
     "10-21": {
-      "tempMedia": 28.2,
-      "tempMaxMedia": 33.2,
-      "tempMinMedia": 24.8,
-      "chuvaMedia": 6.2,
-      "umidadeMedia": 74.1,
-      "ventoVelMedia": 1.4,
-      "ventoDirPredominante": "L",
-      "n": 24
-    },
-    "10-22": {
       "tempMedia": 28.3,
-      "tempMaxMedia": 33.8,
-      "tempMinMedia": 24.5,
-      "chuvaMedia": 4,
-      "umidadeMedia": 73.4,
+      "tempMaxMedia": 33.3,
+      "tempMinMedia": 24.8,
+      "chuvaMedia": 6,
+      "umidadeMedia": 73.9,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
+    },
+    "10-22": {
+      "tempMedia": 28.2,
+      "tempMaxMedia": 33.7,
+      "tempMinMedia": 24.4,
+      "chuvaMedia": 5.2,
+      "umidadeMedia": 73.7,
+      "ventoVelMedia": 1.3,
+      "ventoDirPredominante": "L",
+      "n": 25
     },
     "10-23": {
       "tempMedia": 28.5,
       "tempMaxMedia": 33.7,
-      "tempMinMedia": 24.7,
+      "tempMinMedia": 24.8,
       "chuvaMedia": 3.1,
-      "umidadeMedia": 72.2,
+      "umidadeMedia": 72.4,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
-      "n": 23
+      "n": 24
     },
     "10-24": {
-      "tempMedia": 28.5,
-      "tempMaxMedia": 33.6,
-      "tempMinMedia": 24.8,
-      "chuvaMedia": 4.4,
-      "umidadeMedia": 72.5,
+      "tempMedia": 28.6,
+      "tempMaxMedia": 33.7,
+      "tempMinMedia": 24.9,
+      "chuvaMedia": 4.2,
+      "umidadeMedia": 72.4,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
     },
     "10-25": {
-      "tempMedia": 28.7,
-      "tempMaxMedia": 33.8,
-      "tempMinMedia": 24.7,
-      "chuvaMedia": 5.9,
-      "umidadeMedia": 70.9,
+      "tempMedia": 28.8,
+      "tempMaxMedia": 33.9,
+      "tempMinMedia": 24.8,
+      "chuvaMedia": 5.6,
+      "umidadeMedia": 70.6,
       "ventoVelMedia": 1.5,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
     },
     "10-26": {
       "tempMedia": 28.7,
-      "tempMaxMedia": 34.1,
+      "tempMaxMedia": 34,
       "tempMinMedia": 25.1,
       "chuvaMedia": 4.1,
-      "umidadeMedia": 71.7,
+      "umidadeMedia": 72,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
     },
     "10-27": {
       "tempMedia": 29,
       "tempMaxMedia": 34.1,
       "tempMinMedia": 25.2,
-      "chuvaMedia": 1.5,
-      "umidadeMedia": 71.4,
+      "chuvaMedia": 1.4,
+      "umidadeMedia": 71.6,
       "ventoVelMedia": 1.5,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
     },
     "10-28": {
-      "tempMedia": 28.9,
-      "tempMaxMedia": 33.9,
-      "tempMinMedia": 25.3,
-      "chuvaMedia": 1.7,
-      "umidadeMedia": 71.2,
+      "tempMedia": 29,
+      "tempMaxMedia": 34,
+      "tempMinMedia": 25.4,
+      "chuvaMedia": 1.6,
+      "umidadeMedia": 71,
       "ventoVelMedia": 1.5,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
     },
     "10-29": {
       "tempMedia": 28.9,
       "tempMaxMedia": 34,
-      "tempMinMedia": 25.1,
+      "tempMinMedia": 25.2,
       "chuvaMedia": 1.3,
-      "umidadeMedia": 71.1,
+      "umidadeMedia": 71,
       "ventoVelMedia": 1.4,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
     },
     "10-30": {
-      "tempMedia": 28.9,
-      "tempMaxMedia": 34,
-      "tempMinMedia": 25,
-      "chuvaMedia": 4.1,
-      "umidadeMedia": 71.6,
+      "tempMedia": 28.8,
+      "tempMaxMedia": 33.8,
+      "tempMinMedia": 24.9,
+      "chuvaMedia": 3.9,
+      "umidadeMedia": 72,
       "ventoVelMedia": 1.3,
       "ventoDirPredominante": "L",
-      "n": 24
+      "n": 25
     },
     "10-31": {
       "tempMedia": 28.4,
-      "tempMaxMedia": 33.3,
+      "tempMaxMedia": 33.4,
       "tempMinMedia": 24.7,
-      "chuvaMedia": 14.5,
-      "umidadeMedia": 72.8,
+      "chuvaMedia": 13.9,
+      "umidadeMedia": 73.3,
       "ventoVelMedia": 1.5,
       "ventoDirPredominante": "L",
-      "n": 22
+      "n": 23
     },
     "11-01": {
       "tempMedia": 27.8,
@@ -3931,13 +3931,13 @@
     },
     {
       "ano": 2026,
-      "tempMedia": 27.7,
-      "tempMax": 37.4,
+      "tempMedia": 28.3,
+      "tempMax": 38.6,
       "tempMin": 20.8,
-      "chuvaTotal": 1618.2,
-      "umidadeMedia": 77.6,
+      "chuvaTotal": 1755.4,
+      "umidadeMedia": 74.7,
       "ventoVelMedia": 1.4,
-      "diasComDado": 242
+      "diasComDado": 303
     }
   ],
   "climatologiaMensal": [
@@ -4031,13 +4031,13 @@
     },
     {
       "mes": 9,
-      "tempMedia": 29,
+      "tempMedia": 29.1,
       "tempDesvioPadrao": 1.8,
-      "tempMaxMedia": 34.3,
-      "tempMinMedia": 25,
-      "chuvaMediaMensal": 73.3,
-      "umidadeMedia": 68.4,
-      "umidadeDesvioPadrao": 9.5,
+      "tempMaxMedia": 34.4,
+      "tempMinMedia": 25.1,
+      "chuvaMediaMensal": 71.6,
+      "umidadeMedia": 68,
+      "umidadeDesvioPadrao": 9.7,
       "ventoVelMedia": 1.4
     },
     {
@@ -4046,9 +4046,9 @@
       "tempDesvioPadrao": 1.9,
       "tempMaxMedia": 34,
       "tempMinMedia": 25,
-      "chuvaMediaMensal": 112.1,
-      "umidadeMedia": 70.8,
-      "umidadeDesvioPadrao": 9.3,
+      "chuvaMediaMensal": 111.8,
+      "umidadeMedia": 70.6,
+      "umidadeDesvioPadrao": 9.4,
       "ventoVelMedia": 1.4
     },
     {
@@ -4104,12 +4104,12 @@
       "chuvaMediaAnual": 2065.7
     },
     "periodoFinal": {
-      "de": 2017,
-      "ate": 2025,
+      "de": 2018,
+      "ate": 2026,
       "tempMedia": 27.9,
-      "chuvaMediaAnual": 2367.2
+      "chuvaMediaAnual": 2301.4
     },
-    "diferencaTemp": 0.08,
-    "diferencaChuvaPct": 14.6
+    "diferencaTemp": 0.13,
+    "diferencaChuvaPct": 11.4
   }
 }

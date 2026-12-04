@@ -1,11 +1,7 @@
 {
-  "atualizadoEm": "2026-12-03T10:51:41.394Z",
-  "totalVisitantes": 762,
+  "atualizadoEm": "2026-12-04T17:35:12.957Z",
+  "totalVisitantes": 774,
   "porDia": [
-    {
-      "dia": "2026-10-05",
-      "visitantes": 4
-    },
     {
       "dia": "2026-10-06",
       "visitantes": 0
@@ -240,7 +236,11 @@
     },
     {
       "dia": "2026-12-03",
-      "visitantes": 1
+      "visitantes": 13
+    },
+    {
+      "dia": "2026-12-04",
+      "visitantes": 0
     }
   ],
   "paginasMaisVistas": [
@@ -252,7 +252,7 @@
     {
       "caminho": "/index.html",
       "titulo": "Nevoeiro",
-      "visitantes": 98
+      "visitantes": 100
     },
     {
       "caminho": "/projetos/manaus-tempo.html",
@@ -262,12 +262,12 @@
     {
       "caminho": "/projetos.html",
       "titulo": "Projetos — Nevoeiro",
-      "visitantes": 82
+      "visitantes": 84
     },
     {
       "caminho": "/",
       "titulo": "Nevoeiro",
-      "visitantes": 40
+      "visitantes": 42
     },
     {
       "caminho": "/projetos/manaus-rio.html",
@@ -287,18 +287,18 @@
     {
       "caminho": "/sobre.html",
       "titulo": "Sobre mim — Nevoeiro",
-      "visitantes": 23
+      "visitantes": 24
     },
     {
-      "caminho": "/projetos/manaus-conforto.html",
-      "titulo": "Conforto Térmico de Manaus — Nevoeiro",
-      "visitantes": 21
+      "caminho": "/estatisticas.html",
+      "titulo": "Estatísticas — Nevoeiro",
+      "visitantes": 22
     }
   ],
   "cliquesMaisFrequentes": [
     {
       "nome": "📊 Estatísticas do site",
-      "visitantes": 21
+      "visitantes": 22
     },
     {
       "nome": "Clima em Manaus",
@@ -340,11 +340,11 @@
   "paises": [
     {
       "nome": "Brazil",
-      "visitantes": 749
+      "visitantes": 768
     },
     {
       "nome": "United States",
-      "visitantes": 4
+      "visitantes": 5
     },
     {
       "nome": "Canada",

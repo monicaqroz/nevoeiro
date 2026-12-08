@@ -1,11 +1,7 @@
 {
-  "atualizadoEm": "2026-12-07T22:20:28.528Z",
+  "atualizadoEm": "2026-12-08T21:01:23.818Z",
   "totalVisitantes": 798,
   "porDia": [
-    {
-      "dia": "2026-10-09",
-      "visitantes": 1
-    },
     {
       "dia": "2026-10-10",
       "visitantes": 23
@@ -240,6 +236,10 @@
     },
     {
       "dia": "2026-12-07",
+      "visitantes": 0
+    },
+    {
+      "dia": "2026-12-08",
       "visitantes": 0
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-08T21:01:23.818Z",
+  "atualizadoEm": "2026-12-09T23:47:51.525Z",
   "totalVisitantes": 798,
   "porDia": [
     {
@@ -245,34 +245,34 @@
   ],
   "paginasMaisVistas": [
     {
-      "caminho": "/projetos/manaus-estacao.html",
-      "titulo": "Clima em Manaus — Estação — Nevoeiro",
-      "visitantes": 101
-    },
-    {
       "caminho": "/index.html",
       "titulo": "Nevoeiro",
-      "visitantes": 101
+      "visitantes": 103
+    },
+    {
+      "caminho": "/projetos/manaus-estacao.html",
+      "titulo": "Clima em Manaus — Estação — Nevoeiro",
+      "visitantes": 102
     },
     {
       "caminho": "/projetos/manaus-tempo.html",
       "titulo": "Clima em Manaus — Nevoeiro",
-      "visitantes": 90
+      "visitantes": 92
     },
     {
       "caminho": "/projetos.html",
       "titulo": "Projetos — Nevoeiro",
-      "visitantes": 86
+      "visitantes": 88
     },
     {
       "caminho": "/",
       "titulo": "Nevoeiro",
-      "visitantes": 42
+      "visitantes": 43
     },
     {
       "caminho": "/projetos/manaus-rio.html",
       "titulo": "Nível do Rio Negro — Nevoeiro",
-      "visitantes": 35
+      "visitantes": 36
     },
     {
       "caminho": "/projetos/pelotas-estacao.html",
@@ -287,30 +287,30 @@
     {
       "caminho": "/sobre.html",
       "titulo": "Sobre mim — Nevoeiro",
-      "visitantes": 25
+      "visitantes": 26
     },
     {
       "caminho": "/estatisticas.html",
       "titulo": "Estatísticas — Nevoeiro",
-      "visitantes": 23
+      "visitantes": 24
     }
   ],
   "cliquesMaisFrequentes": [
     {
       "nome": "📊 Estatísticas do site",
-      "visitantes": 23
+      "visitantes": 24
     },
     {
       "nome": "Clima em Manaus",
-      "visitantes": 21
+      "visitantes": 23
     },
     {
       "nome": "Card: Clima em Manaus — Estação",
-      "visitantes": 19
+      "visitantes": 20
     },
     {
       "nome": "Card: Nível do Rio Negro",
-      "visitantes": 11
+      "visitantes": 12
     },
     {
       "nome": "Card: Conforto Térmico",
@@ -340,7 +340,7 @@
   "paises": [
     {
       "nome": "Brazil",
-      "visitantes": 792
+      "visitantes": 810
     },
     {
       "nome": "United States",
@@ -354,7 +354,7 @@
   "referencias": [
     {
       "nome": "Acesso direto",
-      "visitantes": 211
+      "visitantes": 218
     },
     {
       "nome": "Google",

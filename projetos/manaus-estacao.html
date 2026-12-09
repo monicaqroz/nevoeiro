@@ -295,62 +295,47 @@
 <body>
   <div class="layout">
     <aside class="sidebar">
-      <a href="../index.html" class="brand">
-        Nevoeiro
-        <div class="brand-tagline">Um espaço para pensar, estudar e criar</div>
-      </a>
-      <nav class="nav">
-        <a href="../index.html">Home</a>
-
-        <div class="nav-item open">
-          <div class="nav-row">
-            <a href="../projetos.html" class="active">Projetos</a>
-            <button class="nav-caret" type="button" aria-expanded="true" aria-label="Mostrar projetos">
-              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="nav-submenu">
-            <a href="amazonas-dados.html">Amazonas em Dados</a>
-            <a href="manaus-tempo.html">Clima em Manaus</a>
-            <a href="manaus-estacao.html" class="active">Clima em Manaus — Estação</a>
-            <a href="pelotas-estacao.html">Clima em Pelotas — Estação</a>
-            <a href="manaus-conforto.html">Conforto Térmico</a>
-            <a href="amazonas-educacao.html">Educação Básica no Amazonas</a>
-            <a href="manaus-rio.html">Nível do Rio Negro</a>
-            <a href="eleitorado-am.html">Perfil do Eleitor Amazonense</a>
-            <a href="rastreador-voos.html">Rastreador de Voos</a>
-            <a href="sismos-america-sul.html">Sismos — Placa Sul-Americana</a>
-          </div>
-        </div>
-
-        <div class="nav-item">
-          <div class="nav-row">
-            <a href="../artigos-interativos.html">Artigos Interativos</a>
-            <button class="nav-caret" type="button" aria-expanded="false" aria-label="Mostrar artigos interativos">
-              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="nav-submenu">
-            <a href="../artigos/clima-manaus-historia.html">Clima de Manaus — História em Dados</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <div class="nav-row">
-            <a href="../jogos.html">Jogos</a>
-            <button class="nav-caret" type="button" aria-expanded="false" aria-label="Mostrar jogos">
-              <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="nav-submenu">
-            <a href="../jogos/batalha-naval.html">Batalha Naval</a>
-            <a href="../jogos/zuma.html">Bolinhas</a>
-            <a href="../jogos/campo-minado.html">Campo Minado</a>
-            <a href="../jogos/xadrez.html">Xadrez</a>
-          </div>
-        </div>
-
-        <a href="../sobre.html">Sobre mim</a>
+      <nav class="rail" aria-label="Seções do site">
+        <a href="../index.html" class="rail-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="rail-rotulo">Home</span>
+        </a>
+        <a href="../projetos.html" class="rail-btn active">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="rail-rotulo">Projetos</span>
+        </a>
+        <a href="../artigos-interativos.html" class="rail-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M9.5 11h6M9.5 15h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span class="rail-rotulo">Artigos</span>
+        </a>
+        <a href="../jogos.html" class="rail-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 11v3M6 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="12.5" r="1.2" fill="currentColor"/></svg>
+          <span class="rail-rotulo">Jogos</span>
+        </a>
+        <a href="../sobre.html" class="rail-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 21c1-4 3.8-6 7.5-6s6.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="rail-rotulo">Sobre mim</span>
+        </a>
       </nav>
+      <div class="painel">
+        <a href="../index.html" class="brand">
+          Nevoeiro
+          <span class="brand-tagline">Um espaço para pensar, estudar e criar</span>
+        </a>
+        <nav class="painel-secao" aria-label="Projetos">
+          <a href="../projetos.html" class="painel-titulo">Projetos</a>
+          <a href="../projetos/amazonas-dados.html">Amazonas em Dados</a>
+          <a href="../projetos/manaus-tempo.html">Clima em Manaus</a>
+          <a href="../projetos/manaus-estacao.html" class="active" aria-current="page">Clima em Manaus — Estação</a>
+          <a href="../projetos/pelotas-estacao.html">Clima em Pelotas — Estação</a>
+          <a href="../projetos/manaus-conforto.html">Conforto Térmico</a>
+          <a href="../projetos/amazonas-educacao.html">Educação Básica no Amazonas</a>
+          <a href="../projetos/manaus-rio.html">Nível do Rio Negro</a>
+          <a href="../projetos/eleitorado-am.html">Perfil do Eleitor Amazonense</a>
+          <a href="../projetos/rastreador-voos.html">Rastreador de Voos</a>
+          <a href="../projetos/sismos-america-sul.html">Sismos — Placa Sul-Americana</a>
+        </nav>
+      </div>
     </aside>
 
     <main class="content estacao-content">

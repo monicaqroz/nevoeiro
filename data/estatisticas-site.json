@@ -1,19 +1,7 @@
 {
-  "atualizadoEm": "2026-12-15T05:56:52.627Z",
+  "atualizadoEm": "2026-12-16T04:00:11.444Z",
   "totalVisitantes": 826,
   "porDia": [
-    {
-      "dia": "2026-10-15",
-      "visitantes": 3
-    },
-    {
-      "dia": "2026-10-16",
-      "visitantes": 5
-    },
-    {
-      "dia": "2026-10-17",
-      "visitantes": 6
-    },
     {
       "dia": "2026-10-18",
       "visitantes": 4
@@ -240,6 +228,18 @@
     },
     {
       "dia": "2026-12-13",
+      "visitantes": 0
+    },
+    {
+      "dia": "2026-12-14",
+      "visitantes": 0
+    },
+    {
+      "dia": "2026-12-15",
+      "visitantes": 0
+    },
+    {
+      "dia": "2026-12-16",
       "visitantes": 0
     }
   ],

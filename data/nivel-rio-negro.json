@@ -1,12 +1,12 @@
 {
-  "atualizadoEm": "2026-12-09T00:37:07.330Z",
+  "atualizadoEm": "2026-12-18T18:43:54.653Z",
   "fonte": "https://portodemanaus.com.br/nivel-do-rio-negro/",
   "atual": {
-    "data": "2026-12-07",
-    "cota": 15.86,
-    "situacao": "Parado",
-    "variacaoDiaCm": 0,
-    "variacaoAcumuladaM": -12.65
+    "data": "2026-12-18",
+    "cota": 17.11,
+    "situacao": "Enchendo",
+    "variacaoDiaCm": 25,
+    "variacaoAcumuladaM": 1.25
   },
   "historico": [
     {
@@ -1558,6 +1558,61 @@
       "data": "2026-12-07",
       "cota": 15.86,
       "variacaoCm": 0
+    },
+    {
+      "data": "2026-12-08",
+      "cota": 15.9,
+      "variacaoCm": 4
+    },
+    {
+      "data": "2026-12-09",
+      "cota": 15.94,
+      "variacaoCm": 4
+    },
+    {
+      "data": "2026-12-10",
+      "cota": 15.99,
+      "variacaoCm": 5
+    },
+    {
+      "data": "2026-12-11",
+      "cota": 16.06,
+      "variacaoCm": 7
+    },
+    {
+      "data": "2026-12-12",
+      "cota": 16.16,
+      "variacaoCm": 10
+    },
+    {
+      "data": "2026-12-13",
+      "cota": 16.28,
+      "variacaoCm": 12
+    },
+    {
+      "data": "2026-12-14",
+      "cota": 16.41,
+      "variacaoCm": 13
+    },
+    {
+      "data": "2026-12-15",
+      "cota": 16.48,
+      "variacaoCm": 7
+    },
+    {
+      "data": "2026-12-16",
+      "cota": 16.64,
+      "variacaoCm": 16
+    },
+    {
+      "data": "2026-12-17",
+      "cota": 16.86,
+      "variacaoCm": 22
+    },
+    {
+      "data": "2026-12-18",
+      "cota": 17.11,
+      "variacaoCm": 25
     }
   ]
 }

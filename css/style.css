@@ -62,7 +62,7 @@ a:hover {
   display: flex;
 }
 
-.rail {
+.menu-rail {
   width: 76px;
   flex-shrink: 0;
   background: var(--rail-bg);
@@ -73,7 +73,7 @@ a:hover {
   gap: 0.35rem;
 }
 
-.rail-btn {
+.menu-icone {
   width: 60px;
   padding: 0.6rem 0 0.5rem;
   border-radius: 14px;
@@ -85,25 +85,25 @@ a:hover {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.rail-btn:hover {
+.menu-icone:hover {
   background: rgba(234, 234, 207, 0.12);
   color: var(--creme);
   text-decoration: none;
 }
 
-.rail-btn.active {
+.menu-icone.active {
   background: var(--areia);
   color: var(--marinho);
 }
 
-.rail-rotulo {
+.menu-rotulo {
   font-size: 0.66rem;
   font-weight: 500;
   line-height: 1.1;
   text-align: center;
 }
 
-.painel {
+.menu-painel {
   width: 220px;
   background: var(--painel-bg);
   border-right: 1px solid var(--gray-light);
@@ -149,13 +149,13 @@ a:hover {
   background: linear-gradient(90deg, var(--areia), var(--rosa));
 }
 
-.painel-secao {
+.menu-secao {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
 }
 
-.painel-secao a {
+.menu-secao a {
   padding: 0.5rem 0.6rem;
   border-radius: 9px;
   font-size: 0.84rem;
@@ -164,19 +164,19 @@ a:hover {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.painel-secao a:hover {
+.menu-secao a:hover {
   background: var(--painel-hover);
   color: var(--marinho);
   text-decoration: none;
 }
 
-.painel-secao a.active {
+.menu-secao a.active {
   background: var(--painel-active-bg);
   color: var(--petroleo);
   font-weight: 600;
 }
 
-.painel-secao .painel-titulo {
+.menu-secao .menu-titulo {
   padding: 0 0.6rem 0.5rem;
   font-size: 0.7rem;
   font-weight: 600;
@@ -185,17 +185,17 @@ a:hover {
   color: var(--petroleo);
 }
 
-.painel-secao a.painel-titulo:hover {
+.menu-secao a.menu-titulo:hover {
   background: none;
   text-decoration: underline;
 }
 
-.painel-secao a.painel-titulo.active {
+.menu-secao a.menu-titulo.active {
   background: none;
 }
 
-.rail-btn:focus-visible,
-.painel a:focus-visible {
+.menu-icone:focus-visible,
+.menu-painel a:focus-visible {
   outline: 2px solid var(--rosa);
   outline-offset: 2px;
 }
@@ -549,7 +549,7 @@ a:hover {
     min-width: 0;
   }
 
-  .painel {
+  .menu-painel {
     display: contents;
   }
 
@@ -569,7 +569,7 @@ a:hover {
     margin-top: 0.2rem;
   }
 
-  .rail {
+  .menu-rail {
     order: 2;
     width: 100%;
     flex-direction: row;
@@ -578,14 +578,14 @@ a:hover {
     gap: 0;
   }
 
-  .rail-btn {
+  .menu-icone {
     width: auto;
     flex: 1;
     padding: 0.45rem 0 0.4rem;
     border-radius: 12px;
   }
 
-  .painel-secao {
+  .menu-secao {
     order: 3;
     flex-direction: row;
     gap: 0.35rem;
@@ -596,12 +596,12 @@ a:hover {
     scrollbar-width: none;
   }
 
-  .painel-secao::-webkit-scrollbar {
+  .menu-secao::-webkit-scrollbar {
     display: none;
   }
 
-  .painel-secao a,
-  .painel-secao .painel-titulo {
+  .menu-secao a,
+  .menu-secao .menu-titulo {
     flex-shrink: 0;
     white-space: nowrap;
     padding: 0.4rem 0.75rem;
@@ -610,7 +610,7 @@ a:hover {
     font-size: 0.78rem;
   }
 
-  .painel-secao .painel-titulo {
+  .menu-secao .menu-titulo {
     border-color: transparent;
     letter-spacing: 0.06em;
     align-self: center;

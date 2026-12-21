@@ -89,6 +89,16 @@ async function buscarLista(pagina, limite, rotuloVazio) {
     .slice(0, limite);
 }
 
+// Detalhe de um país em /stats/locations/{código}: o GoatCounter devolve a
+// contagem por região (estado), quando a coleta de região está ligada.
+async function buscarEstados(codigoPais) {
+  const dados = await chamarApi(`/stats/locations/${codigoPais}`, { limit: 30 });
+  return (dados.stats || [])
+    .map((s) => ({ nome: s.name || 'Não identificado', visitantes: s.count }))
+    .sort((a, b) => b.visitantes - a.visitantes)
+    .slice(0, 30);
+}
+
 function atualizarPaginaEmbutida(resultado) {
   if (!fs.existsSync(ARQUIVO_PAGINA)) return;
   const html = fs.readFileSync(ARQUIVO_PAGINA, 'utf8');
@@ -125,14 +135,15 @@ async function main() {
     anterior = JSON.parse(fs.readFileSync(ARQUIVO_DADOS, 'utf8'));
   }
 
-  const [total, hits, paises, referencias] = await Promise.all([
+  const [total, hits, paises, referencias, estados] = await Promise.all([
     tentar(buscarTotal, '/stats/total'),
     tentar(buscarHits, '/stats/hits'),
     tentar(() => buscarLista('locations', 10), '/stats/locations'),
     tentar(() => buscarLista('toprefs', 10, 'Acesso direto'), '/stats/toprefs'),
+    tentar(() => buscarEstados('BR'), '/stats/locations/BR'),
   ]);
 
-  if (!total && !hits && !paises && !referencias) {
+  if (!total && !hits && !paises && !referencias && !estados) {
     throw new Error('Todas as seções falharam — nenhum dado novo pra gravar.');
   }
 
@@ -143,6 +154,7 @@ async function main() {
     paginasMaisVistas: hits ? hits.paginas : (anterior.paginasMaisVistas ?? []),
     cliquesMaisFrequentes: hits ? hits.cliques : (anterior.cliquesMaisFrequentes ?? []),
     paises: paises ?? anterior.paises ?? [],
+    estados: estados ?? anterior.estados ?? [],
     referencias: referencias ?? anterior.referencias ?? [],
   };
 

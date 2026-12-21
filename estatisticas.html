@@ -292,6 +292,10 @@
               <div class="lista-ranking" id="listaPaises"></div>
             </div>
             <div class="painel">
+              <h2>Estados do Brasil</h2>
+              <div class="lista-ranking" id="listaEstados"></div>
+            </div>
+            <div class="painel">
               <h2>Referências</h2>
               <div class="lista-ranking" id="listaReferencias"></div>
             </div>
@@ -764,6 +768,7 @@ function renderizar(dados){
   renderizarLista('listaPaginas', paginasLimpas, 'titulo', 'visitantes');
   renderizarLista('listaCliques', dados.cliquesMaisFrequentes, 'nome', 'visitantes');
   renderizarLista('listaPaises', dados.paises, 'nome', 'visitantes');
+  renderizarLista('listaEstados', dados.estados, 'nome', 'visitantes');
   renderizarLista('listaReferencias', dados.referencias, 'nome', 'visitantes');
 
   const atualizadoEl = document.getElementById('atualizadoEm');

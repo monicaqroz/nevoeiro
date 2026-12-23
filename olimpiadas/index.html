@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Planner gratuito para estudar para as olimpíadas de matemática do Ensino Médio: OBMEP, OBM e Canguru. Matriz de conteúdos por série, cronômetro, provas antigas, caderno de erros e conquistas.">
+<meta name="theme-color" content="#03141c">
+<title>Planner de Olimpíadas de Matemática — Ensino Médio</title>
+<style>
+  :root {
+    --bg: #03141c; --card: #072533; --card2: #0b3245; --campo: #04202c; --borda: #124257;
+    --texto: #e8f1f4; --suave: #8fb0bd; --base: #04394e;
+    --verde: #5aa77a; --lima: #b0c94d; --amarelo: #ebc94e; --laranja: #df6d35; --azul: #5fb3d9; --perigo: #ff7a7a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--texto); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  a { color: var(--azul); }
+  header { padding: 22px 24px 0; max-width: 1320px; margin: 0 auto; position: relative; }
+  header h1 { margin: 0; font-size: 26px; font-weight: 700; }
+  header h1 small { font-size: 14px; color: var(--suave); font-weight: 400; margin-left: 10px; }
+  .faixa { display: flex; height: 6px; border-radius: 9px; overflow: hidden; margin-top: 10px; max-width: 340px; }
+  .faixa i { flex: 1; }
+  .voltar { font-size: 13px; color: var(--suave); text-decoration: none; display: inline-block; margin-bottom: 6px; }
+  .voltar:hover { color: var(--texto); }
+  .serie-sel { display: flex; gap: 8px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .serie-sel > span { color: var(--suave); font-size: 13px; }
+  .serie { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 999px; margin-left: 6px;
+    background: var(--card2); color: var(--suave); vertical-align: 1px; }
+  .serie.adiante { border: 1px dashed var(--borda); background: none; }
+  .auto-pill { position: absolute; top: 24px; right: 24px; border: 0; cursor: pointer; font: inherit; font-size: 13px;
+    border-radius: 999px; padding: 6px 14px; background: var(--card2); color: var(--suave); }
+  .auto-pill.ok { background: var(--verde); color: #fff; }
+  .auto-pill.aviso { background: var(--amarelo); color: #2b2200; }
+  @media (max-width: 760px) { .auto-pill { position: static; margin-top: 10px; } }
+
+  .layout { display: grid; grid-template-columns: 1fr 360px; gap: 20px; max-width: 1320px; margin: 0 auto;
+    padding: 16px 24px 40px; align-items: start; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } aside { position: static !important; } }
+  aside { position: sticky; top: 16px; }
+
+  nav.abas { display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap; }
+  nav.abas button { border: 0; background: none; padding: 9px 14px; border-radius: 999px; font: inherit;
+    color: var(--suave); cursor: pointer; }
+  nav.abas button.ativa { background: var(--lima); color: #062030; font-weight: 700; }
+  nav.abas button:not(.ativa):hover { background: var(--card2); color: var(--texto); }
+  .aba { display: none; } .aba.ativa { display: block; }
+
+  .card { background: var(--card); border: 1px solid var(--borda); border-radius: 18px; padding: 22px; }
+  .card + .card { margin-top: 16px; }
+  .card h2 { margin: 0 0 14px; font-size: 19px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .card h2 .dir { margin-left: auto; }
+  hr { border: 0; border-top: 1px solid var(--borda); margin: 20px 0; }
+  .dica { color: var(--suave); font-size: 13px; }
+  .vazio { color: var(--suave); text-align: center; padding: 26px 0; }
+
+  label.campo { display: block; margin-bottom: 12px; }
+  label.campo > span { display: block; color: var(--suave); font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  select, input[type=date], input[type=number], input[type=text], input[type=url], textarea {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--borda); border-radius: 10px; font: inherit;
+    background: var(--campo); color: var(--texto); color-scheme: dark; }
+  textarea { resize: vertical; min-height: 60px; }
+  select:focus, input:focus, textarea:focus { outline: 2px solid var(--lima); outline-offset: 0; border-color: transparent; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .g2, .g3, .g4 { grid-template-columns: 1fr 1fr; } }
+  .btn { border: 0; border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 700;
+    background: var(--lima); color: #062030; cursor: pointer; display: inline-block; }
+  .btn.sec { background: var(--card2); color: var(--texto); border: 1px solid var(--borda); font-weight: 600; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .check { display: inline-flex; gap: 8px; align-items: center; color: var(--suave); cursor: pointer; }
+  .acoes { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .x { border: 0; background: none; color: #5d7f8c; cursor: pointer; font-size: 18px; line-height: 1; padding: 2px 6px; }
+  .x:hover { color: var(--perigo); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips button { border: 1px solid var(--borda); background: none; color: var(--suave); font: inherit; font-size: 13px;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .chips button.ativa { background: var(--card2); color: var(--texto); border-color: var(--lima); }
+
+  /* Cronômetro */
+  .crono { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--campo);
+    border: 1px dashed var(--borda); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
+  .crono b { font-size: 30px; font-family: Consolas, monospace; color: var(--amarelo); min-width: 150px; }
+
+  /* Barras */
+  .barra-l { display: grid; grid-template-columns: 90px 1fr 70px; gap: 10px; align-items: center; margin: 9px 0; font-size: 14px; }
+  .trilho { height: 14px; background: var(--campo); border-radius: 9px; overflow: hidden; }
+  .trilho > i { display: block; height: 100%; border-radius: 9px; }
+  .trilho.fino { height: 8px; }
+
+  /* Olimpíadas */
+  .olis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .oli { background: var(--card2); border-radius: 14px; padding: 14px; border-top: 5px solid var(--c); }
+  .oli b { font-size: 18px; } .oli small { display: block; color: var(--suave); font-size: 12px; }
+  .oli .d { margin-top: 10px; font-size: 13px; padding: 6px 8px; border-radius: 8px; background: var(--campo); }
+  .oli .d.ok { color: var(--c); font-weight: 700; }
+  .oli-ed { border: 1px solid var(--borda); border-left: 6px solid var(--c); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .oli-ed h3 { margin: 0; font-size: 18px; }
+  .oli-ed .sub { color: var(--suave); font-size: 13px; margin: 2px 0 12px; }
+  .oli-ed .falta { font-weight: 700; color: var(--c); }
+
+  /* Matriz */
+  .m-oli { margin-bottom: 22px; }
+  .m-oli > h3 { margin: 0 0 6px; font-size: 17px; display: flex; gap: 10px; align-items: center; }
+  .m-ass { margin: 12px 0 4px; color: var(--suave); font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; }
+  .m-top { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 5px 0;
+    border-bottom: 1px solid #0b3043; cursor: pointer; }
+  .m-top input { accent-color: var(--lima); width: 17px; height: 17px; }
+  .m-top.ok span { color: var(--suave); text-decoration: line-through; }
+  .m-top small { color: var(--suave); font-size: 12px; }
+
+  /* Histórico e listas */
+  .dia { margin-bottom: 18px; }
+  .dia-topo { display: flex; justify-content: space-between; font-weight: 600; padding-bottom: 6px;
+    border-bottom: 1px solid var(--borda); margin-bottom: 6px; }
+  .reg { display: grid; grid-template-columns: 10px 1fr auto auto; gap: 10px; align-items: start; padding: 6px 0; }
+  .reg i { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
+  .reg small { color: var(--suave); display: block; }
+  .reg .obs { color: #c4d6dd; font-size: 13px; white-space: pre-wrap; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--suave); font-weight: 600; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--borda); }
+  td { padding: 8px; border-bottom: 1px solid #0b3043; vertical-align: middle; }
+  .tag { display: inline-block; border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 700; color: #062030; }
+
+  .erro { border: 1px solid var(--borda); border-left: 6px solid var(--c); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .erro.revisado { opacity: .55; }
+  .erro .topo { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .erro .topo b { flex: 1; }
+  .erro p { margin: 6px 0 0; white-space: pre-wrap; font-size: 14px; }
+
+  /* Lateral: contagem */
+  .cd { text-align: center; background: linear-gradient(160deg, #0b3a52, #072533); border-color: var(--laranja); }
+  .cd .n { font-size: 64px; font-weight: 800; color: var(--laranja); line-height: 1; }
+  .cd .r { color: var(--suave); }
+  .cd .t { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+  .cd .t div { background: var(--campo); border-radius: 10px; padding: 6px 10px; min-width: 58px; }
+  .cd .t b { display: block; font-size: 20px; } .cd .t span { font-size: 11px; color: var(--suave); }
+  .cd .prox { color: var(--suave); font-size: 13px; margin-top: 12px; text-align: left; }
+  .cd .alerta { color: var(--amarelo); font-weight: 700; }
+  .cd.espera { border-color: var(--borda); }
+  .cd.espera .n { font-size: 42px; }
+
+  /* Lateral: nível */
+  .lv { display: flex; gap: 14px; align-items: center; }
+  .lv .e { width: 64px; height: 64px; border-radius: 50%; background: var(--card2); border: 3px solid var(--amarelo);
+    display: grid; place-items: center; font-size: 30px; flex: none; }
+  .xp { height: 12px; background: var(--campo); border-radius: 9px; overflow: hidden; margin-top: 6px; }
+  .xp i { display: block; height: 100%; background: linear-gradient(90deg, var(--verde), var(--lima), var(--amarelo)); }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .kpis div { background: var(--card2); border-radius: 12px; padding: 10px; }
+  .kpis span { font-size: 12px; color: var(--suave); display: block; } .kpis b { font-size: 20px; }
+  .meds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .meds span { width: 44px; height: 44px; border-radius: 12px; background: var(--card2); display: grid; place-items: center; font-size: 22px; }
+  .meds span.off, .badge.off .ic { filter: grayscale(1); opacity: .3; }
+  .p-oli { font-size: 13px; margin-top: 10px; }
+  .p-oli div:first-child { display: flex; justify-content: space-between; margin-bottom: 4px; }
+
+  /* Conquistas */
+  .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .badge { background: var(--card2); border-radius: 14px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+  .badge .ic { font-size: 30px; } .badge b { display: block; } .badge small { color: var(--suave); font-size: 12px; }
+  .badge.off b { color: var(--suave); }
+  .nivel-grande { display: flex; gap: 20px; align-items: center; }
+  .nivel-grande .e { width: 96px; height: 96px; font-size: 46px; border-radius: 50%; background: var(--card2);
+    border: 4px solid var(--amarelo); display: grid; place-items: center; flex: none; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px); transition: transform .3s;
+    background: var(--lima); color: #062030; font-weight: 700; border-radius: 999px; padding: 12px 22px; z-index: 9;
+    box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+  .toast.on { transform: translateX(-50%) translateY(0); }
+  .status { color: var(--suave); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="voltar" href="https://nevoeiro.dev.br/projetos.html">← Nevoeiro / Projetos</a>
+  <a class="voltar" style="margin-left:14px" href="https://github.com/monicaqroz/planner-olimpiadas" target="_blank" rel="noopener">código no GitHub ↗</a>
+  <h1>🏅 Planner de Olimpíadas de Matemática <small>Ensino Médio • OBMEP • OBM • Canguru</small></h1>
+  <div class="faixa"><i style="background:var(--base);border:1px solid var(--borda)"></i><i style="background:var(--verde)"></i>
+    <i style="background:var(--lima)"></i><i style="background:var(--amarelo)"></i><i style="background:var(--laranja)"></i></div>
+  <div class="serie-sel"><span>Estou na</span>
+    <div class="chips" id="serie"><button data-s="1">1ª série</button><button data-s="2">2ª série</button><button data-s="3">3ª série</button></div></div>
+  <button id="auto-pill" class="auto-pill" title="Salvamento automático no computador"></button>
+</header>
+
+<div class="layout">
+<main>
+  <nav class="abas">
+    <button data-aba="estudar" class="ativa">Estudar</button>
+    <button data-aba="olimpiadas">Olimpíadas & datas</button>
+    <button data-aba="matriz">Matriz</button>
+    <button data-aba="historico">Histórico</button>
+    <button data-aba="provas">Provas antigas</button>
+    <button data-aba="erros">Caderno de erros</button>
+    <button data-aba="conquistas">Conquistas</button>
+    <button data-aba="backup">Backup</button>
+  </nav>
+
+  <!-- ESTUDAR -->
+  <section class="aba ativa" id="aba-estudar">
+    <div class="card">
+      <h2>📘 O que estudei</h2>
+      <div class="crono">
+        <span>⏱</span><b id="cr-tempo">00:00:00</b>
+        <button class="btn sec" id="cr-play">▶ Iniciar</button>
+        <button class="btn sec" id="cr-zerar">↺ Zerar</button>
+        <span class="dica">o cronômetro preenche os minutos sozinho</span>
+      </div>
+      <div class="g3">
+        <label class="campo"><span>Olimpíada</span><select id="r-olimp"></select></label>
+        <label class="campo"><span>Assunto</span><select id="r-assunto"></select></label>
+        <label class="campo"><span>Tópico</span><select id="r-topico"></select></label>
+      </div>
+      <div class="g4">
+        <label class="campo"><span>Data</span><input type="date" id="r-data"></label>
+        <label class="campo"><span>Minutos</span><input type="number" id="r-min" min="1" step="5" placeholder="ex.: 40"></label>
+        <label class="campo"><span>Questões feitas</span><input type="number" id="r-q" min="0" placeholder="0"></label>
+        <label class="campo"><span>Acertei</span><input type="number" id="r-a" min="0" placeholder="0"></label>
+      </div>
+      <label class="campo"><span>Como estudei</span><div class="chips" id="r-tipo"></div></label>
+      <label class="campo"><span>Anotação (opcional)</span><textarea id="r-obs" placeholder="O que aprendi, dúvidas, link da videoaula…"></textarea></label>
+      <div class="acoes">
+        <button class="btn" id="r-salvar">Salvar estudo</button>
+        <label class="check"><input type="checkbox" id="r-domino"> Já domino este tópico (+20 XP)</label>
+        <span class="dica" id="r-info"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📅 Minhas olimpíadas</h2>
+      <div class="olis" id="olis-resumo"></div>
+    </div>
+    <div class="card">
+      <h2>📊 Tempo por olimpíada <span class="chips dir" id="g-periodo">
+        <button data-d="7" class="ativa">7 dias</button><button data-d="30">30 dias</button><button data-d="0">Tudo</button></span></h2>
+      <div id="g-barras"></div>
+    </div>
+  </section>
+
+  <!-- OLIMPÍADAS & DATAS -->
+  <section class="aba" id="aba-olimpiadas">
+    <div class="card">
+      <h2>📅 Olimpíadas & datas</h2>
+      <p class="dica">Quando sair o calendário oficial do ano, preencha as datas aqui. A contagem regressiva só aparece
+        para as olimpíadas que tiverem data. Tudo é salvo automaticamente.</p>
+      <div id="olis-editar"></div>
+    </div>
+  </section>
+
+  <!-- MATRIZ -->
+  <section class="aba" id="aba-matriz">
+    <div class="card">
+      <h2>🗺 Matriz de conteúdos <span class="dir"><select id="m-filtro" style="width:auto"></select></span></h2>
+      <p class="dica">Marque o que você já domina. A etiqueta <em class="serie">1ª</em> mostra em que série o conteúdo costuma ser visto na escola
+        (tracejada = ainda está adiante da sua série). O número à direita é o tempo que você já estudou o tópico.</p>
+      <label class="check" style="margin-bottom:10px"><input type="checkbox" id="m-serie"> Mostrar só os conteúdos até a minha série</label>
+      <div id="matriz"></div>
+    </div>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section class="aba" id="aba-historico">
+    <div class="card">
+      <h2>🕘 Histórico <span class="dir"><select id="h-filtro" style="width:auto"></select></span></h2>
+      <div id="historico"></div>
+    </div>
+  </section>
+
+  <!-- PROVAS ANTIGAS -->
+  <section class="aba" id="aba-provas">
+    <div class="card">
+      <h2>📝 Registrar prova antiga / simulado</h2>
+      <p class="dica">Fazer provas de anos anteriores é o melhor treino. Cronometre como se fosse a prova de verdade.</p>
+      <div class="g3">
+        <label class="campo"><span>Olimpíada</span><select id="p-olimp"></select></label>
+        <label class="campo"><span>Prova (ano e fase)</span><input type="text" id="p-nome" placeholder="ex.: 2024 — 1ª fase"></label>
+        <label class="campo"><span>Feita em</span><input type="date" id="p-data"></label>
+      </div>
+      <div class="g3">
+        <label class="campo"><span>Acertos</span><input type="number" id="p-acertos" min="0"></label>
+        <label class="campo"><span>Total de questões</span><input type="number" id="p-total" min="1"></label>
+        <label class="campo"><span>Tempo (minutos)</span><input type="number" id="p-min" min="0"></label>
+      </div>
+      <button class="btn" id="p-salvar">Salvar prova</button>
+    </div>
+    <div class="card">
+      <h2>📈 Minhas provas</h2>
+      <div id="provas"></div>
+    </div>
+  </section>
+
+  <!-- CADERNO DE ERROS -->
+  <section class="aba" id="aba-erros">
+    <div class="card">
+      <h2>❌ Anotar um erro</h2>
+      <p class="dica">Errar faz parte! Anote a questão, entenda o porquê e revise depois. Cada erro anotado vale XP.</p>
+      <div class="g3">
+        <label class="campo"><span>Olimpíada</span><select id="e-olimp"></select></label>
+        <label class="campo"><span>Assunto</span><select id="e-assunto"></select></label>
+        <label class="campo"><span>De onde é a questão</span><input type="text" id="e-fonte" placeholder="ex.: OBMEP 2023 N3 Q12"></label>
+      </div>
+      <label class="campo"><span>Por que errei</span><div class="chips" id="e-motivo"></div></label>
+      <label class="campo"><span>O que aprendi / como resolver</span><textarea id="e-aprendi"></textarea></label>
+      <button class="btn" id="e-salvar">Anotar erro</button>
+    </div>
+    <div class="card">
+      <h2>📒 Caderno de erros <span class="chips dir" id="e-filtro">
+        <button data-f="revisar" class="ativa">A revisar</button><button data-f="revisados">Revisados</button><button data-f="todos">Todos</button></span></h2>
+      <div id="erros"></div>
+    </div>
+  </section>
+
+  <!-- CONQUISTAS -->
+  <section class="aba" id="aba-conquistas">
+    <div class="card">
+      <div class="nivel-grande">
+        <div class="e" id="c-ic"></div>
+        <div style="flex:1">
+          <div style="font-size:24px;font-weight:700" id="c-nivel"></div>
+          <div class="dica" id="c-xp"></div>
+          <div class="xp" style="height:16px"><i id="c-bar"></i></div>
+          <div class="dica" style="margin-top:8px">Como ganhar XP: 1 por minuto estudado • 2 por questão certa • 20 por tópico dominado •
+            15 por prova antiga • 5 por erro anotado • 5 por erro revisado</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🏅 Medalhas</h2>
+      <div class="badges" id="badges"></div>
+    </div>
+  </section>
+
+  <!-- BACKUP -->
+  <section class="aba" id="aba-backup">
+    <div class="card">
+      <h2>💾 Salvamento automático no computador</h2>
+      <p>Escolha <b>uma pasta</b> no computador (pode ser a própria pasta do projeto, ou uma pasta do OneDrive / Google Drive).
+        A partir daí:</p>
+      <ul>
+        <li>cada alteração é gravada sozinha no arquivo <b>olimpiadas-dados.json</b> dentro dessa pasta;</li>
+        <li>uma vez por dia é guardada uma cópia de segurança em <b>backups/olimpiadas-AAAA-MM-DD.json</b>
+          (ficam as <b>30</b> mais recentes).</li>
+      </ul>
+      <p class="dica">Se o navegador apagar os dados, clique em <b>Escolher pasta</b> e selecione a mesma pasta: tudo é carregado de volta.
+        Funciona no <b>Chrome</b> e no <b>Edge</b>.</p>
+      <div class="acoes">
+        <button class="btn" id="auto-pasta">Escolher pasta</button>
+        <button class="btn sec" id="auto-reconectar" hidden>Reconectar pasta</button>
+        <button class="btn sec" id="auto-desligar" hidden>Desligar</button>
+      </div>
+      <p class="status" id="auto-status"></p>
+      <hr>
+      <h2>📦 Backup manual</h2>
+      <p class="dica">Os dados também ficam guardados neste navegador. Para levar para outro computador, exporte e importe.</p>
+      <div class="acoes">
+        <button class="btn" id="b-exportar">Exportar backup (.json)</button>
+        <label class="btn sec">Importar backup<input type="file" id="b-importar" accept=".json,application/json" hidden></label>
+      </div>
+      <hr>
+      <button class="btn sec" id="b-limpar" style="color:var(--perigo)">Apagar todos os dados</button>
+    </div>
+  </section>
+</main>
+
+<aside>
+  <div class="card cd" id="cd">
+    <div class="n" id="cd-n">–</div>
+    <div class="r" id="cd-r"></div>
+    <div class="t" id="cd-t">
+      <div><b id="cd-d">–</b><span>dias</span></div><div><b id="cd-h">–</b><span>horas</span></div>
+      <div><b id="cd-m">–</b><span>min</span></div><div><b id="cd-s">–</b><span>seg</span></div>
+    </div>
+    <div class="prox" id="cd-prox"></div>
+  </div>
+  <div class="card">
+    <div class="lv"><div class="e" id="l-ic"></div>
+      <div style="flex:1"><b style="font-size:18px" id="l-nivel"></b><div class="dica" id="l-xp"></div><div class="xp"><i id="l-bar"></i></div></div>
+    </div>
+    <div class="kpis">
+      <div><span>🔥 Sequência</span><b id="k-seq"></b></div><div><span>Hoje</span><b id="k-hoje"></b></div>
+      <div><span>Esta semana</span><b id="k-semana"></b></div><div><span>Total estudado</span><b id="k-total"></b></div>
+      <div><span>Questões</span><b id="k-q"></b></div><div><span>Acertos</span><b id="k-a"></b></div>
+    </div>
+    <div class="meds" id="l-meds"></div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin-bottom:4px">Tópicos dominados</h2>
+    <div id="l-prog"></div>
+  </div>
+</aside>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="dados.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script data-goatcounter="https://nevoeiro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

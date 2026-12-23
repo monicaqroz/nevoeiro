@@ -93,6 +93,7 @@ async function buscarLista(pagina, limite, rotuloVazio) {
 // contagem por região (estado), quando a coleta de região está ligada.
 async function buscarEstados(codigoPais) {
   const dados = await chamarApi(`/stats/locations/${codigoPais}`, { limit: 30 });
+  console.log(`Resposta de /stats/locations/${codigoPais}:`, JSON.stringify(dados));
   return (dados.stats || [])
     .map((s) => ({ nome: s.name || 'Não identificado', visitantes: s.count }))
     .sort((a, b) => b.visitantes - a.visitantes)

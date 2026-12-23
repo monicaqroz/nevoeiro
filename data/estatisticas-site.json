@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-23T23:48:28.174Z",
+  "atualizadoEm": "2026-12-23T23:52:47.653Z",
   "totalVisitantes": 877,
   "porDia": [
     {
@@ -355,6 +355,10 @@
     {
       "nome": "Não identificado",
       "visitantes": 858
+    },
+    {
+      "nome": "Amazonas",
+      "visitantes": 13
     }
   ],
   "referencias": [

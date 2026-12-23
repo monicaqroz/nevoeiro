@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-23T01:28:56.863Z",
+  "atualizadoEm": "2026-12-23T10:29:20.611Z",
   "fonte": "https://aviationweather.gov/data/metar",
   "estacao": {
     "icao": "SBPK",
@@ -9,41 +9,24 @@
     "elevacaoM": 17
   },
   "atual": {
-    "hora": "2026-12-23T00:00:00Z",
-    "tempC": 26,
-    "orvalhoC": 23,
-    "umidade": 84,
-    "ventoGraus": 70,
-    "ventoKmh": 11,
+    "hora": "2026-12-23T10:00:00Z",
+    "tempC": 25,
+    "orvalhoC": 22,
+    "umidade": 83,
+    "ventoGraus": 290,
+    "ventoKmh": 13,
     "pressaoHpa": 1008,
-    "visibilidadeKm": 9.7,
-    "cobertura": "CAVOK",
-    "tetoM": null,
-    "categoriaVoo": "VFR",
+    "visibilidadeKm": 8,
+    "cobertura": "SCT",
+    "tetoM": 2134,
+    "categoriaVoo": "MVFR",
     "chovendo": false,
     "chuvaNaEstacao": false,
     "condicao": null,
-    "raw": "METAR SBPK 230000Z 07006KT CAVOK 26/23 Q1008"
+    "raw": "METAR SBPK 231000Z 29007KT 8000 FEW018 SCT070 25/22 Q1008"
   },
-  "diasSemChuva": 0,
+  "diasSemChuva": 1,
   "historico": [
-    {
-      "hora": "2026-11-23T00:00:00Z",
-      "tempC": 20,
-      "orvalhoC": 17,
-      "umidade": 83,
-      "ventoGraus": 80,
-      "ventoKmh": 9,
-      "pressaoHpa": 1008,
-      "visibilidadeKm": 9.7,
-      "cobertura": "CAVOK",
-      "tetoM": null,
-      "categoriaVoo": "VFR",
-      "chovendo": false,
-      "chuvaNaEstacao": false,
-      "condicao": null,
-      "raw": "METAR SBPK 230000Z 08005KT CAVOK 20/17 Q1008"
-    },
     {
       "hora": "2026-11-23T10:00:00Z",
       "tempC": 21,
@@ -7829,6 +7812,23 @@
       "chuvaNaEstacao": false,
       "condicao": null,
       "raw": "METAR SBPK 230000Z 07006KT CAVOK 26/23 Q1008"
+    },
+    {
+      "hora": "2026-12-23T10:00:00Z",
+      "tempC": 25,
+      "orvalhoC": 22,
+      "umidade": 83,
+      "ventoGraus": 290,
+      "ventoKmh": 13,
+      "pressaoHpa": 1008,
+      "visibilidadeKm": 8,
+      "cobertura": "SCT",
+      "tetoM": 2134,
+      "categoriaVoo": "MVFR",
+      "chovendo": false,
+      "chuvaNaEstacao": false,
+      "condicao": null,
+      "raw": "METAR SBPK 231000Z 29007KT 8000 FEW018 SCT070 25/22 Q1008"
     }
   ]
 }

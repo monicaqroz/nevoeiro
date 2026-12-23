@@ -20,7 +20,12 @@ function agoraIso() {
   return new Date().toISOString();
 }
 
-async function chamarApi(caminho, params) {
+const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const MAX_TENTATIVAS = 4;
+
+// A API do GoatCounter limita pedidos seguidos e responde 429 com
+// "try again in 983.12ms"; nesse caso espera o tempo indicado e tenta de novo.
+async function chamarApi(caminho, params, tentativa = 1) {
   if (!TOKEN) throw new Error('GOATCOUNTER_API_TOKEN não definido.');
   const url = new URL(BASE_URL + caminho);
   url.searchParams.set('start', INICIO);
@@ -34,6 +39,12 @@ async function chamarApi(caminho, params) {
       'Content-Type': 'application/json',
     },
   });
+  if (resp.status === 429 && tentativa < MAX_TENTATIVAS) {
+    const texto = await resp.text().catch(() => '');
+    const ms = Number((texto.match(/in ([\d.]+)ms/) || [])[1]) || 1000;
+    await esperar(Math.ceil(ms) + 250);
+    return chamarApi(caminho, params, tentativa + 1);
+  }
   if (!resp.ok) {
     const texto = await resp.text().catch(() => '');
     throw new Error(`Falha ao chamar ${caminho}: HTTP ${resp.status} ${texto}`);
@@ -93,7 +104,6 @@ async function buscarLista(pagina, limite, rotuloVazio) {
 // contagem por região (estado), quando a coleta de região está ligada.
 async function buscarEstados(codigoPais) {
   const dados = await chamarApi(`/stats/locations/${codigoPais}`, { limit: 30 });
-  console.log(`Resposta de /stats/locations/${codigoPais}:`, JSON.stringify(dados));
   return (dados.stats || [])
     .map((s) => ({ nome: s.name || 'Não identificado', visitantes: s.count }))
     .sort((a, b) => b.visitantes - a.visitantes)
@@ -136,13 +146,12 @@ async function main() {
     anterior = JSON.parse(fs.readFileSync(ARQUIVO_DADOS, 'utf8'));
   }
 
-  const [total, hits, paises, referencias, estados] = await Promise.all([
-    tentar(buscarTotal, '/stats/total'),
-    tentar(buscarHits, '/stats/hits'),
-    tentar(() => buscarLista('locations', 10), '/stats/locations'),
-    tentar(() => buscarLista('toprefs', 10, 'Acesso direto'), '/stats/toprefs'),
-    tentar(() => buscarEstados('BR'), '/stats/locations/BR'),
-  ]);
+  // Um pedido de cada vez, para não estourar o limite de pedidos da API.
+  const total = await tentar(buscarTotal, '/stats/total');
+  const hits = await tentar(buscarHits, '/stats/hits');
+  const paises = await tentar(() => buscarLista('locations', 10), '/stats/locations');
+  const referencias = await tentar(() => buscarLista('toprefs', 10, 'Acesso direto'), '/stats/toprefs');
+  const estados = await tentar(() => buscarEstados('BR'), '/stats/locations/BR');
 
   if (!total && !hits && !paises && !referencias && !estados) {
     throw new Error('Todas as seções falharam — nenhum dado novo pra gravar.');

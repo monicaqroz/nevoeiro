@@ -1,11 +1,7 @@
 {
-  "atualizadoEm": "2026-12-23T16:09:40.733Z",
-  "totalVisitantes": 864,
+  "atualizadoEm": "2026-12-23T23:48:28.174Z",
+  "totalVisitantes": 877,
   "porDia": [
-    {
-      "dia": "2026-10-24",
-      "visitantes": 0
-    },
     {
       "dia": "2026-10-25",
       "visitantes": 14
@@ -240,14 +236,18 @@
     },
     {
       "dia": "2026-12-22",
-      "visitantes": 14
+      "visitantes": 16
+    },
+    {
+      "dia": "2026-12-23",
+      "visitantes": 11
     }
   ],
   "paginasMaisVistas": [
     {
       "caminho": "/index.html",
       "titulo": "Nevoeiro",
-      "visitantes": 108
+      "visitantes": 109
     },
     {
       "caminho": "/projetos/manaus-estacao.html",
@@ -255,13 +255,13 @@
       "visitantes": 104
     },
     {
-      "caminho": "/projetos/manaus-tempo.html",
-      "titulo": "Clima em Manaus — Nevoeiro",
-      "visitantes": 94
-    },
-    {
       "caminho": "/projetos.html",
       "titulo": "Projetos — Nevoeiro",
+      "visitantes": 95
+    },
+    {
+      "caminho": "/projetos/manaus-tempo.html",
+      "titulo": "Clima em Manaus — Nevoeiro",
       "visitantes": 94
     },
     {
@@ -287,12 +287,12 @@
     {
       "caminho": "/sobre.html",
       "titulo": "Sobre mim — Nevoeiro",
-      "visitantes": 31
+      "visitantes": 33
     },
     {
       "caminho": "/estatisticas.html",
       "titulo": "Estatísticas — Nevoeiro",
-      "visitantes": 29
+      "visitantes": 31
     }
   ],
   "cliquesMaisFrequentes": [
@@ -340,7 +340,7 @@
   "paises": [
     {
       "nome": "Brazil",
-      "visitantes": 869
+      "visitantes": 871
     },
     {
       "nome": "United States",
@@ -360,7 +360,7 @@
   "referencias": [
     {
       "nome": "Acesso direto",
-      "visitantes": 230
+      "visitantes": 232
     },
     {
       "nome": "Google",

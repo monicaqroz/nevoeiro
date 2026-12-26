@@ -1,15 +1,7 @@
 {
-  "atualizadoEm": "2026-12-25T16:09:07.944Z",
-  "totalVisitantes": 878,
+  "atualizadoEm": "2026-12-26T15:25:56.618Z",
+  "totalVisitantes": 914,
   "porDia": [
-    {
-      "dia": "2026-10-26",
-      "visitantes": 0
-    },
-    {
-      "dia": "2026-10-27",
-      "visitantes": 0
-    },
     {
       "dia": "2026-10-28",
       "visitantes": 0
@@ -241,28 +233,36 @@
     {
       "dia": "2026-12-24",
       "visitantes": 0
+    },
+    {
+      "dia": "2026-12-25",
+      "visitantes": 36
+    },
+    {
+      "dia": "2026-12-26",
+      "visitantes": 0
     }
   ],
   "paginasMaisVistas": [
     {
       "caminho": "/index.html",
       "titulo": "Nevoeiro",
-      "visitantes": 110
+      "visitantes": 111
     },
     {
       "caminho": "/projetos/manaus-estacao.html",
       "titulo": "Clima em Manaus — Estação — Nevoeiro",
-      "visitantes": 104
+      "visitantes": 105
     },
     {
       "caminho": "/projetos.html",
       "titulo": "Projetos — Nevoeiro",
-      "visitantes": 95
+      "visitantes": 96
     },
     {
       "caminho": "/projetos/manaus-tempo.html",
       "titulo": "Clima em Manaus — Nevoeiro",
-      "visitantes": 94
+      "visitantes": 95
     },
     {
       "caminho": "/",
@@ -272,48 +272,52 @@
     {
       "caminho": "/projetos/manaus-rio.html",
       "titulo": "Nível do Rio Negro — Nevoeiro",
-      "visitantes": 38
+      "visitantes": 39
     },
     {
       "caminho": "/projetos/pelotas-estacao.html",
       "titulo": "Clima em Pelotas — Estação — Nevoeiro",
-      "visitantes": 35
+      "visitantes": 36
     },
     {
       "caminho": "/projetos/sismos-america-sul.html",
       "titulo": "Sismos — Placa Sul-Americana — Nevoeiro",
-      "visitantes": 35
+      "visitantes": 36
     },
     {
       "caminho": "/sobre.html",
       "titulo": "Sobre mim — Nevoeiro",
-      "visitantes": 33
+      "visitantes": 34
     },
     {
       "caminho": "/estatisticas.html",
       "titulo": "Estatísticas — Nevoeiro",
-      "visitantes": 31
+      "visitantes": 32
     }
   ],
   "cliquesMaisFrequentes": [
     {
       "nome": "📊 Estatísticas do site",
-      "visitantes": 27
+      "visitantes": 28
     },
     {
       "nome": "Clima em Manaus",
-      "visitantes": 25
+      "visitantes": 26
     },
     {
       "nome": "Card: Clima em Manaus — Estação",
-      "visitantes": 20
+      "visitantes": 21
     },
     {
       "nome": "Card: Nível do Rio Negro",
-      "visitantes": 13
+      "visitantes": 14
     },
     {
       "nome": "Card: Conforto Térmico",
+      "visitantes": 6
+    },
+    {
+      "nome": "Sismos — Placa Sul-Americana",
       "visitantes": 5
     },
     {
@@ -321,26 +325,22 @@
       "visitantes": 4
     },
     {
-      "nome": "Sismos — Placa Sul-Americana",
+      "nome": "Campo Minado O clássico jogo de dedução, com quatro níveis de",
       "visitantes": 4
     },
     {
-      "nome": "Campo Minado O clássico jogo de dedução, com quatro níveis de",
+      "nome": "Card: Clima em Pelotas — Estação",
       "visitantes": 3
     },
     {
-      "nome": "Card: Clima em Pelotas — Estação",
-      "visitantes": 2
-    },
-    {
-      "nome": "Rastreador de Voos",
+      "nome": "Estudos: Planner de Olimpíadas",
       "visitantes": 2
     }
   ],
   "paises": [
     {
       "nome": "Brazil",
-      "visitantes": 872
+      "visitantes": 908
     },
     {
       "nome": "United States",
@@ -358,13 +358,13 @@
     },
     {
       "nome": "Amazonas",
-      "visitantes": 14
+      "visitantes": 50
     }
   ],
   "referencias": [
     {
       "nome": "Acesso direto",
-      "visitantes": 232
+      "visitantes": 246
     },
     {
       "nome": "Google",

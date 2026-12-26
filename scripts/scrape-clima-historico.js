@@ -14,7 +14,11 @@ const readline = require('readline');
 const DIR_CSVS = process.argv[2] || path.join(__dirname, '..', 'tmp-clima-historico');
 const ARQUIVO_DADOS = path.join(__dirname, '..', 'data', 'clima-historico-manaus.json');
 const PAGINA_EMBUTIDA = path.join(__dirname, '..', 'artigos', 'clima-manaus-historia.html');
-const PAGINA_PRECIPITACAO = path.join(__dirname, '..', 'artigos', 'precipitacao-manaus.html');
+// artigos que embutem só a série mensal (cada um com o seu marcador <script id="...">)
+const PAGINAS_SERIE_MENSAL = [
+  { arquivo: path.join(__dirname, '..', 'artigos', 'precipitacao-manaus.html'), id: 'dados-precipitacao' },
+  { arquivo: path.join(__dirname, '..', 'artigos', 'temperatura-manaus.html'), id: 'dados-temperatura' },
+];
 
 // Colunas do CSV horário do INMET (mesma ordem desde 2001; datas e o
 // separador de "sem dado" mudam de formato entre anos, tratados abaixo)
@@ -230,14 +234,26 @@ function construirClimatologiaMensal(diasPorAno) {
   return resultado;
 }
 
-// Chuva total de cada mês de cada ano (soma dos dias com leitura de precipitação)
+// Chuva total, temperatura média e máximas de cada mês de cada ano
 function construirSerieMensal(diasPorAno) {
   const resultado = [];
   for (const ano of [...diasPorAno.keys()].sort((a, b) => a - b)) {
     for (let mes = 1; mes <= 12; mes++) {
-      const comChuva = diasPorAno.get(ano).filter((d) => d.mes === mes && d.chuva !== null);
-      if (!comChuva.length) continue;
-      resultado.push({ ano, mes, chuvaTotal: arredonda(comChuva.reduce((s, d) => s + d.chuva, 0)), diasComDado: comChuva.length });
+      const doMes = diasPorAno.get(ano).filter((d) => d.mes === mes);
+      const comChuva = doMes.filter((d) => d.chuva !== null);
+      const comTemp = doMes.filter((d) => d.confiavel && d.tempMedia !== null);
+      if (!comChuva.length && !comTemp.length) continue;
+      const maisQuente = comTemp.filter((d) => d.tempMax !== null).reduce((a, b) => (!a || b.tempMax > a.tempMax ? b : a), null);
+      resultado.push({
+        ano, mes,
+        chuvaTotal: comChuva.length ? arredonda(comChuva.reduce((s, d) => s + d.chuva, 0)) : null,
+        diasComDado: comChuva.length,
+        tempMedia: comTemp.length ? arredonda(media(comTemp.map((d) => d.tempMedia))) : null,
+        tempMaxMedia: comTemp.length ? arredonda(media(comTemp.map((d) => d.tempMax).filter((v) => v !== null))) : null,
+        tempMaxAbs: maisQuente ? maisQuente.tempMax : null,
+        tempMaxAbsDia: maisQuente ? maisQuente.dia : null,
+        diasComTemp: comTemp.length,
+      });
     }
   }
   return resultado;
@@ -357,16 +373,17 @@ async function main() {
     }
   }
 
-  // Artigo de precipitação: embute só o necessário pro gráfico mensal (a página também busca o JSON completo online)
-  if (fs.existsSync(PAGINA_PRECIPITACAO)) {
-    const html = fs.readFileSync(PAGINA_PRECIPITACAO, 'utf8');
-    const marcador = /(<script id="dados-precipitacao" type="application\/json">\n)([\s\S]*?)(\n<\/script>)/;
-    const enxuto = { atualizadoEm: resultado.atualizadoEm, periodo: resultado.periodo, ultimoDiaComDado: resultado.ultimoDiaComDado, climatologiaMensal, serieMensal };
+  // Artigos de chuva e temperatura: embutem só o necessário pros gráficos mensais (as páginas também buscam o JSON completo online)
+  const enxuto = { atualizadoEm: resultado.atualizadoEm, periodo: resultado.periodo, ultimoDiaComDado: resultado.ultimoDiaComDado, climatologiaMensal, serieMensal };
+  for (const { arquivo, id } of PAGINAS_SERIE_MENSAL) {
+    if (!fs.existsSync(arquivo)) continue;
+    const html = fs.readFileSync(arquivo, 'utf8');
+    const marcador = new RegExp(`(<script id="${id}" type="application/json">\\n)([\\s\\S]*?)(\\n</script>)`);
     if (marcador.test(html)) {
-      fs.writeFileSync(PAGINA_PRECIPITACAO, html.replace(marcador, (_, abre, _c, fecha) => abre + JSON.stringify(enxuto) + fecha), 'utf8');
-      console.log(`Atualizado: ${PAGINA_PRECIPITACAO}`);
+      fs.writeFileSync(arquivo, html.replace(marcador, (_, abre, _c, fecha) => abre + JSON.stringify(enxuto) + fecha), 'utf8');
+      console.log(`Atualizado: ${arquivo}`);
     } else {
-      console.warn(`Aviso: marcador "dados-precipitacao" não encontrado em ${PAGINA_PRECIPITACAO}, pulando.`);
+      console.warn(`Aviso: marcador "${id}" não encontrado em ${arquivo}, pulando.`);
     }
   }
 }

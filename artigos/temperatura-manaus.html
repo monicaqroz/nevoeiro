@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperatura em Manaus/AM — Nevoeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=20261221">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  .cli-content{ max-width: none; padding: 0; }
+
+  .cli-page{
+    position: relative;
+    --fundo: #f3f8fa;
+    --tinta: #142226;
+    --tinta-fraca: #58686d;
+    --azul: #0e7c86;
+    --azul-forte: #0a4f57;
+    --azul-neblina: #e0f2f4;
+    --sol: #d98e3d;
+    --sol-fraco: #faf0df;
+    --chuva: #3a6ea8;
+    --linha: #dde8ea;
+    --branco: #ffffff;
+    --sombra: 0 1px 2px rgba(10,30,35,0.04), 0 8px 24px rgba(10,30,35,0.07);
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cli-page *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  .cli-page a{ color: inherit; }
+
+  .cli-page .encontro{
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 90% 50% at 88% -8%, var(--azul-neblina), transparent 60%),
+      radial-gradient(ellipse 70% 45% at -5% 105%, var(--sol-fraco), transparent 55%),
+      var(--fundo);
+  }
+
+  .cli-page .cli-main{ max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  .cli-page header.hero{ max-width: 900px; margin: 0 auto; padding: 72px 24px 40px; }
+  .cli-page .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--azul);
+    display:flex; align-items:center; gap:10px;
+    font-weight: 500;
+  }
+  .cli-page .eyebrow::before{
+    content:'';
+    width:7px; height:7px; border-radius:50%;
+    background: var(--azul);
+    box-shadow: 0 0 0 0 rgba(14,124,134,0.5);
+    animation: pulso 2.4s ease-out infinite;
+  }
+  @keyframes pulso{
+    0%{ box-shadow: 0 0 0 0 rgba(14,124,134,0.45); }
+    70%{ box-shadow: 0 0 0 8px rgba(14,124,134,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(14,124,134,0); }
+  }
+
+  .cli-page h1{
+    font-family:'Fraunces', serif;
+    font-weight: 360;
+    font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+    line-height: 0.98;
+    margin: 16px 0 6px;
+    letter-spacing: -0.01em;
+    color: var(--azul-forte);
+  }
+  .cli-page h1 em{ font-style: italic; font-weight: 620; color: var(--sol); }
+  .cli-page .sub{ max-width: 62ch; color: var(--tinta-fraca); font-size: 16px; line-height: 1.7; margin-top: 14px; }
+
+  .cli-page .stats-abertura{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 32px 0 0;
+  }
+  .cli-page .stat-abertura{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--sombra);
+    text-align: center;
+  }
+  .cli-page .stat-abertura .numero{
+    font-family:'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--azul-forte);
+  }
+  .cli-page .stat-abertura .rotulo{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-fraca);
+    margin-top: 4px;
+  }
+
+  .cli-page section.bloco{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 24px;
+    border-top: 1px solid var(--linha);
+  }
+  .cli-page section.bloco:first-of-type{ border-top: none; }
+
+  .cli-page .reveal{
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .cli-page .reveal.visivel{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cli-page .secao-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--azul);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .cli-page h2{
+    font-family:'Fraunces', serif;
+    font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+    font-weight: 500;
+    color: var(--azul-forte);
+    margin: 0 0 14px;
+  }
+  .cli-page .texto-bloco{
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--tinta);
+    max-width: 66ch;
+  }
+  .cli-page .texto-bloco p{ margin: 0 0 14px; }
+  .cli-page .texto-bloco p:last-child{ margin-bottom: 0; }
+
+  .cli-page .abas{ display:flex; gap: 8px; margin: 24px 0 20px; flex-wrap: wrap; }
+  .cli-page .aba{
+    all: unset;
+    cursor: pointer;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--linha);
+    color: var(--tinta-fraca);
+    background: var(--branco);
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .cli-page .aba:hover{ border-color: var(--azul); color: var(--tinta); }
+  .cli-page .aba.ativa{ background: var(--azul-forte); border-color: var(--azul-forte); color: #fff; }
+
+  .cli-page .card{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 18px;
+    padding: 24px 26px;
+    box-shadow: var(--sombra);
+  }
+
+  .cli-page .grafico-mensal{ width: 100%; height: auto; display:block; }
+  .cli-page .barra-mes{ fill: var(--azul); transition: fill 0.15s ease; }
+  .cli-page .barra-mes:hover{ fill: var(--sol); }
+  .cli-page .eixo-label{ font-family:'JetBrains Mono', monospace; font-size: 10px; fill: var(--tinta-fraca); }
+  .cli-page .valor-label{ font-family:'JetBrains Mono', monospace; font-size: 9.5px; fill: var(--tinta-fraca); }
+
+  .cli-page .calendario-form{
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: end;
+    margin-bottom: 24px;
+  }
+  .cli-page .campo-select label{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .cli-page select{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--linha);
+    background: var(--branco);
+    color: var(--tinta);
+    min-width: 160px;
+  }
+  .cli-page .btn-hoje{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--azul);
+    color: var(--azul-forte);
+    background: var(--azul-neblina);
+    cursor: pointer;
+  }
+  .cli-page .btn-hoje:hover{ background: var(--azul); color: #fff; }
+
+  .cli-page .grid-dados{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .cli-page .dado{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--sombra);
+  }
+  .cli-page .dado .rotulo{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .cli-page .dado .valor{
+    font-family:'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--tinta);
+  }
+  .cli-page .dado .valor .unidade{ font-size: 12px; color: var(--tinta-fraca); font-family:'Space Grotesk', sans-serif; }
+  .cli-page .dado .valor-sub{ font-size: 11.5px; color: var(--tinta-fraca); margin-top: 4px; }
+  .cli-page .seta-vento{ display:inline-block; transition: transform 0.3s ease; }
+
+  .cli-page .cards-extremos{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .cli-page .card-extremo{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--sombra);
+  }
+  .cli-page .card-extremo .rotulo{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sol);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .cli-page .card-extremo .valor{
+    font-family:'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--azul-forte);
+  }
+  .cli-page .card-extremo .data{ font-size: 12.5px; color: var(--tinta-fraca); margin-top: 6px; }
+
+  .cli-page .pergunta{
+    background: var(--azul-neblina);
+    border: 1px solid rgba(14,124,134,0.25);
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+  }
+  .cli-page .pergunta h3{
+    font-family:'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--azul-forte);
+    margin: 0 0 10px;
+  }
+  .cli-page .pergunta p{ font-size: 14.5px; line-height: 1.7; color: var(--tinta); margin: 0; }
+  .cli-page .pergunta strong{ color: var(--azul-forte); }
+
+  .cli-page .carregando, .cli-page .erro{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--tinta-fraca);
+    padding: 40px 0;
+  }
+  .cli-page .erro{ color: var(--sol); }
+
+  .cli-page footer{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 24px 60px;
+    font-size: 12px;
+    color: var(--tinta-fraca);
+    border-top: 1px solid var(--linha);
+  }
+  .cli-page .atualizar{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    color: var(--tinta);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: var(--sombra);
+  }
+  .cli-page .atualizar:hover{ border-color: var(--azul); }
+  .cli-page a:focus-visible, .cli-page button:focus-visible, .cli-page select:focus-visible{
+    outline: 2px solid var(--azul);
+    outline-offset: 2px;
+  }
+  .cli-page .legenda{ display:flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: var(--tinta-fraca); margin-bottom: 10px; }
+  .cli-page .legenda > span{ display:inline-flex; align-items:center; gap: 8px; }
+  .cli-page .amostra-media{ display:inline-block; width: 18px; height: 2px; background: var(--tinta); }
+  .cli-page .area-grafico{ position: relative; }
+  .cli-page .eixo-label{ font-family:'JetBrains Mono', monospace; font-size: 10.5px; fill: var(--tinta-fraca); }
+  .cli-page .dica{
+    position: absolute; pointer-events: none; z-index: 2;
+    background: var(--branco); border: 1px solid var(--linha); border-radius: 10px;
+    box-shadow: var(--sombra); padding: 10px 12px; font-size: 13px; min-width: 190px;
+  }
+  .cli-page .dica strong{ display:block; margin-bottom: 6px; text-transform: capitalize; }
+  .cli-page .linha-dica{ display:flex; justify-content: space-between; gap: 14px; }
+  .cli-page .linha-dica span{ color: var(--tinta-fraca); }
+  .cli-page .linha-dica b{ font-family:'JetBrains Mono', monospace; font-weight: 500; }
+  .cli-page .nota-dica{ font-size: 12px; color: var(--tinta-fraca); margin-top: 4px; }
+  .cli-page .tabela-dados{ margin-top: 18px; font-size: 13.5px; }
+  .cli-page .tabela-dados summary{ cursor: pointer; color: var(--azul-forte); font-weight: 500; }
+  .cli-page .tabela-dados table{ width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .cli-page .tabela-dados th, .cli-page .tabela-dados td{ text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--linha); }
+  .cli-page .tabela-dados th:first-child, .cli-page .tabela-dados td:first-child{ text-align: left; }
+  .cli-page .tabela-dados td{ font-family:'JetBrains Mono', monospace; font-size: 12.5px; }
+  .cli-page .tabela-dados td:first-child{ font-family:'Space Grotesk', sans-serif; font-size: 13.5px; text-transform: capitalize; }
+  .cli-page .nota-tabela{ font-size: 12px; color: var(--tinta-fraca); margin: 8px 0 0; }
+  .cli-page{ --temp: #b8651f; }
+  .cli-page .amostra-linha-ano{ display:inline-block; width: 18px; height: 2px; background: var(--temp); position: relative; }
+  .cli-page .amostra-linha-ano::after{ content:''; position:absolute; left: 5px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--temp); }
+  .cli-page .grafico-temp{ width: 100%; height: auto; display:block; overflow: visible; }
+  .cli-page .grafico-temp .linha-grade{ stroke: var(--linha); stroke-width: 1; }
+  .cli-page .grafico-temp .linha-media{ fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .cli-page .grafico-temp .linha-ano{ fill: none; stroke: var(--temp); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .cli-page .grafico-temp .ponto-ano{ fill: var(--temp); stroke: var(--branco); stroke-width: 2; }
+  .cli-page .grafico-temp .ponto-ano.parcial{ fill: var(--branco); stroke: var(--temp); }
+  .cli-page .grafico-temp .rotulo-serie{ font-size: 12px; font-weight: 600; fill: var(--tinta); }
+  .cli-page .grafico-temp .guia{ stroke: #b9c8cc; stroke-width: 1; visibility: hidden; }
+  .cli-page .grafico-temp .mes.ativo .guia{ visibility: visible; }
+  .cli-page .grafico-temp .alvo{ fill: transparent; cursor: pointer; }
+  .cli-page .grafico-temp .mes:focus{ outline: none; }
+  .cli-page footer .back-link{ display:inline-block; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="menu-rail" aria-label="Seções do site">
+        <a href="../index.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="menu-rotulo">Home</span>
+        </a>
+        <a href="../projetos.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="menu-rotulo">Projetos</span>
+        </a>
+        <a href="../artigos-interativos.html" class="menu-icone active">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M9.5 11h6M9.5 15h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span class="menu-rotulo">Artigos</span>
+        </a>
+        <a href="../estudos.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5.5c3-1.2 6.2-1 9 1 2.8-2 6-2.2 9-1V19c-3-1.2-6.2-1-9 1-2.8-2-6-2.2-9-1z M12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="menu-rotulo">Estudos</span>
+        </a>
+        <a href="../jogos.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 11v3M6 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="12.5" r="1.2" fill="currentColor"/></svg>
+          <span class="menu-rotulo">Jogos</span>
+        </a>
+        <a href="../sobre.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 21c1-4 3.8-6 7.5-6s6.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="menu-rotulo">Sobre mim</span>
+        </a>
+      </nav>
+      <div class="menu-painel">
+        <a href="../index.html" class="brand">
+          Nevoeiro
+          <span class="brand-tagline">Um espaço para pensar, estudar e criar</span>
+        </a>
+        <nav class="menu-secao" aria-label="Artigos Interativos">
+          <a href="../artigos-interativos.html" class="menu-titulo">Artigos Interativos</a>
+          <a href="../artigos/clima-manaus-historia.html">Clima de Manaus — História em Dados</a>
+          <a href="../artigos/precipitacao-manaus.html">Precipitação em Manaus/AM</a>
+          <a href="../artigos/temperatura-manaus.html" class="active" aria-current="page">Temperatura em Manaus/AM</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content cli-content">
+      <div class="cli-page">
+        <div class="encontro"></div>
+
+        <header class="hero">
+          <div class="eyebrow">Manaus, Amazonas — estação automática A101 (INMET)</div>
+          <h1>Temperatura<br><em>em Manaus/AM</em></h1>
+          <p class="sub">
+            A temperatura média e as máximas de cada mês do ano em Manaus, medidas hora a hora pela estação automática do INMET,
+            comparadas com a média climatológica dos anos anteriores.
+          </p>
+        </header>
+
+        <section class="bloco" id="secaoTemperatura">
+          <div class="secao-eyebrow">Temperatura mês a mês</div>
+          <h2 id="tituloTemp">Temperatura média mensal em Manaus</h2>
+          <div class="texto-bloco">
+            <p id="resumoTemp">Carregando dados…</p>
+          </div>
+          <div class="card">
+            <div class="legenda" aria-hidden="true">
+              <span><i class="amostra-linha-ano"></i><span id="legendaTempAno">Ano corrente</span></span>
+              <span><i class="amostra-media"></i><span id="legendaTempMedia">Média climatológica</span></span>
+            </div>
+            <div class="area-grafico">
+              <div id="graficoTemp"></div>
+              <div class="dica" id="dicaTemp" role="status" hidden></div>
+            </div>
+            <details class="tabela-dados">
+              <summary>Ver os números em tabela</summary>
+              <div id="tabelaTemp"></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="bloco" id="secaoMaximas">
+          <div class="secao-eyebrow">Máximas mês a mês</div>
+          <h2 id="tituloMax">Temperaturas máximas em Manaus</h2>
+          <div class="texto-bloco">
+            <p id="resumoMax">Carregando dados…</p>
+          </div>
+          <div class="card">
+            <div class="legenda" aria-hidden="true">
+              <span><i class="amostra-linha-ano"></i><span id="legendaMaxAno">Ano corrente</span></span>
+              <span><i class="amostra-media"></i><span id="legendaMaxMedia">Média climatológica</span></span>
+            </div>
+            <div class="area-grafico">
+              <div id="graficoMax"></div>
+              <div class="dica" id="dicaMax" role="status" hidden></div>
+            </div>
+            <details class="tabela-dados">
+              <summary>Ver os números em tabela</summary>
+              <div id="tabelaMax"></div>
+            </details>
+          </div>
+        </section>
+
+        <footer>
+          Dados horários do <a href="https://portal.inmet.gov.br/dadoshistoricos" target="_blank" rel="noopener">INMET</a> — estação automática A101 (Manaus).
+          O INMET publica os dados com alguns meses de atraso; meses ainda não publicados aparecem como “pendente”.
+          <br>
+          <a class="back-link" href="../artigos-interativos.html">← Voltar para Artigos Interativos</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+<script id="dados-temperatura" type="application/json">
+{"atualizadoEm":"2026-12-26T19:48:03.724Z","periodo":{"de":2000,"ate":2026},"ultimoDiaComDado":"2026-10-31","climatologiaMensal":[{"mes":1,"tempMedia":27,"tempDesvioPadrao":1.4,"tempMaxMedia":31.5,"tempMinMedia":24.2,"chuvaMediaMensal":239.6,"umidadeMedia":79.8,"umidadeDesvioPadrao":7.3,"ventoVelMedia":1.4},{"mes":2,"tempMedia":26.8,"tempDesvioPadrao":1.3,"tempMaxMedia":31.3,"tempMinMedia":24.1,"chuvaMediaMensal":248.4,"umidadeMedia":81,"umidadeDesvioPadrao":7,"ventoVelMedia":1.4},{"mes":3,"tempMedia":26.8,"tempDesvioPadrao":1.3,"tempMaxMedia":31.2,"tempMinMedia":24.1,"chuvaMediaMensal":309.8,"umidadeMedia":81.9,"umidadeDesvioPadrao":6.5,"ventoVelMedia":1.3},{"mes":4,"tempMedia":26.9,"tempDesvioPadrao":1.1,"tempMaxMedia":31.3,"tempMinMedia":24.1,"chuvaMediaMensal":270.2,"umidadeMedia":82.4,"umidadeDesvioPadrao":5.3,"ventoVelMedia":1.2},{"mes":5,"tempMedia":27.1,"tempDesvioPadrao":1.1,"tempMaxMedia":31.3,"tempMinMedia":24.3,"chuvaMediaMensal":205.9,"umidadeMedia":81.5,"umidadeDesvioPadrao":5.7,"ventoVelMedia":1.2},{"mes":6,"tempMedia":27.4,"tempDesvioPadrao":1.3,"tempMaxMedia":31.8,"tempMinMedia":24.1,"chuvaMediaMensal":110,"umidadeMedia":77.4,"umidadeDesvioPadrao":6.9,"ventoVelMedia":1.2},{"mes":7,"tempMedia":28,"tempDesvioPadrao":1.4,"tempMaxMedia":32.5,"tempMinMedia":24.4,"chuvaMediaMensal":67.9,"umidadeMedia":72.3,"umidadeDesvioPadrao":7.9,"ventoVelMedia":1.3},{"mes":8,"tempMedia":28.9,"tempDesvioPadrao":1.6,"tempMaxMedia":33.9,"tempMinMedia":24.9,"chuvaMediaMensal":42.1,"umidadeMedia":67.8,"umidadeDesvioPadrao":8.8,"ventoVelMedia":1.4},{"mes":9,"tempMedia":29.1,"tempDesvioPadrao":1.8,"tempMaxMedia":34.4,"tempMinMedia":25.1,"chuvaMediaMensal":71.6,"umidadeMedia":68,"umidadeDesvioPadrao":9.7,"ventoVelMedia":1.4},{"mes":10,"tempMedia":28.8,"tempDesvioPadrao":1.9,"tempMaxMedia":34,"tempMinMedia":25,"chuvaMediaMensal":111.8,"umidadeMedia":70.6,"umidadeDesvioPadrao":9.4,"ventoVelMedia":1.4},{"mes":11,"tempMedia":28.2,"tempDesvioPadrao":1.6,"tempMaxMedia":33.1,"tempMinMedia":24.8,"chuvaMediaMensal":175.3,"umidadeMedia":74.9,"umidadeDesvioPadrao":8,"ventoVelMedia":1.3},{"mes":12,"tempMedia":27.4,"tempDesvioPadrao":1.5,"tempMaxMedia":32,"tempMinMedia":24.4,"chuvaMediaMensal":228.9,"umidadeMedia":78.9,"umidadeDesvioPadrao":7.6,"ventoVelMedia":1.3}],"serieMensal":[{"ano":2000,"mes":5,"chuvaTotal":50.4,"diasComDado":21,"tempMedia":26.2,"tempMaxMedia":30.5,"tempMaxAbs":32.4,"tempMaxAbsDia":31,"diasComTemp":19},{"ano":2000,"mes":6,"chuvaTotal":48,"diasComDado":30,"tempMedia":26.4,"tempMaxMedia":31.3,"tempMaxAbs":32.9,"tempMaxAbsDia":9,"diasComTemp":30},{"ano":2000,"mes":7,"chuvaTotal":107.2,"diasComDado":31,"tempMedia":25.8,"tempMaxMedia":30.6,"tempMaxAbs":33.5,"tempMaxAbsDia":29,"diasComTemp":31},{"ano":2000,"mes":8,"chuvaTotal":58.8,"diasComDado":31,"tempMedia":26.9,"tempMaxMedia":32.1,"tempMaxAbs":34.1,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2000,"mes":9,"chuvaTotal":191.8,"diasComDado":29,"tempMedia":27.2,"tempMaxMedia":32.4,"tempMaxAbs":35.1,"tempMaxAbsDia":14,"diasComTemp":29},{"ano":2000,"mes":10,"chuvaTotal":49,"diasComDado":25,"tempMedia":26.9,"tempMaxMedia":32.5,"tempMaxAbs":34.1,"tempMaxAbsDia":31,"diasComTemp":23},{"ano":2000,"mes":11,"chuvaTotal":181,"diasComDado":30,"tempMedia":27.2,"tempMaxMedia":32.6,"tempMaxAbs":34.2,"tempMaxAbsDia":8,"diasComTemp":29},{"ano":2000,"mes":12,"chuvaTotal":52.2,"diasComDado":31,"tempMedia":28,"tempMaxMedia":32.3,"tempMaxAbs":33.8,"tempMaxAbsDia":4,"diasComTemp":17},{"ano":2001,"mes":1,"chuvaTotal":80,"diasComDado":30,"tempMedia":26,"tempMaxMedia":29.5,"tempMaxAbs":31.4,"tempMaxAbsDia":25,"diasComTemp":12},{"ano":2001,"mes":2,"chuvaTotal":104.8,"diasComDado":7,"tempMedia":25.9,"tempMaxMedia":30.7,"tempMaxAbs":32,"tempMaxAbsDia":25,"diasComTemp":6},{"ano":2001,"mes":3,"chuvaTotal":223.2,"diasComDado":31,"tempMedia":26.2,"tempMaxMedia":30.6,"tempMaxAbs":33.8,"tempMaxAbsDia":15,"diasComTemp":31},{"ano":2001,"mes":4,"chuvaTotal":178.6,"diasComDado":30,"tempMedia":25.9,"tempMaxMedia":30.3,"tempMaxAbs":32.3,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2001,"mes":5,"chuvaTotal":200.4,"diasComDado":31,"tempMedia":26.6,"tempMaxMedia":31,"tempMaxAbs":33.1,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2001,"mes":6,"chuvaTotal":158.6,"diasComDado":29,"tempMedia":25.1,"tempMaxMedia":29.2,"tempMaxAbs":31.9,"tempMaxAbsDia":6,"diasComTemp":28},{"ano":2001,"mes":7,"chuvaTotal":7.4,"diasComDado":13,"tempMedia":25.7,"tempMaxMedia":31.3,"tempMaxAbs":37.8,"tempMaxAbsDia":21,"diasComTemp":12},{"ano":2001,"mes":8,"chuvaTotal":15.4,"diasComDado":31,"tempMedia":28,"tempMaxMedia":33.6,"tempMaxAbs":35.5,"tempMaxAbsDia":28,"diasComTemp":31},{"ano":2001,"mes":9,"chuvaTotal":79.8,"diasComDado":30,"tempMedia":27.6,"tempMaxMedia":33.3,"tempMaxAbs":35.1,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2001,"mes":10,"chuvaTotal":185,"diasComDado":31,"tempMedia":28.6,"tempMaxMedia":34.2,"tempMaxAbs":36.1,"tempMaxAbsDia":29,"diasComTemp":31},{"ano":2001,"mes":11,"chuvaTotal":53,"diasComDado":30,"tempMedia":28.2,"tempMaxMedia":33.2,"tempMaxAbs":35.2,"tempMaxAbsDia":7,"diasComTemp":30},{"ano":2001,"mes":12,"chuvaTotal":71.2,"diasComDado":31,"tempMedia":28.4,"tempMaxMedia":32,"tempMaxAbs":34.3,"tempMaxAbsDia":1,"diasComTemp":17},{"ano":2002,"mes":1,"chuvaTotal":308.2,"diasComDado":31,"tempMedia":27.3,"tempMaxMedia":31.2,"tempMaxAbs":32.4,"tempMaxAbsDia":9,"diasComTemp":28},{"ano":2002,"mes":2,"chuvaTotal":54,"diasComDado":21,"tempMedia":26.8,"tempMaxMedia":29.9,"tempMaxAbs":32.7,"tempMaxAbsDia":5,"diasComTemp":18},{"ano":2002,"mes":3,"chuvaTotal":110.4,"diasComDado":21,"tempMedia":26.5,"tempMaxMedia":31.5,"tempMaxAbs":33.3,"tempMaxAbsDia":19,"diasComTemp":20},{"ano":2002,"mes":4,"chuvaTotal":321,"diasComDado":30,"tempMedia":26.2,"tempMaxMedia":30.4,"tempMaxAbs":32.7,"tempMaxAbsDia":12,"diasComTemp":30},{"ano":2002,"mes":5,"chuvaTotal":258.2,"diasComDado":31,"tempMedia":26.3,"tempMaxMedia":30.3,"tempMaxAbs":33.2,"tempMaxAbsDia":2,"diasComTemp":30},{"ano":2002,"mes":6,"chuvaTotal":151.6,"diasComDado":30,"tempMedia":26.2,"tempMaxMedia":30.5,"tempMaxAbs":32.3,"tempMaxAbsDia":22,"diasComTemp":29},{"ano":2002,"mes":8,"chuvaTotal":0,"diasComDado":13,"tempMedia":28.6,"tempMaxMedia":34.2,"tempMaxAbs":35.4,"tempMaxAbsDia":29,"diasComTemp":12},{"ano":2002,"mes":9,"chuvaTotal":62.4,"diasComDado":30,"tempMedia":28.4,"tempMaxMedia":33.9,"tempMaxAbs":36.5,"tempMaxAbsDia":21,"diasComTemp":30},{"ano":2002,"mes":10,"chuvaTotal":124.2,"diasComDado":23,"tempMedia":27.3,"tempMaxMedia":32.1,"tempMaxAbs":36.1,"tempMaxAbsDia":4,"diasComTemp":21},{"ano":2002,"mes":11,"chuvaTotal":46,"diasComDado":30,"tempMedia":28.2,"tempMaxMedia":32.4,"tempMaxAbs":34.4,"tempMaxAbsDia":28,"diasComTemp":26},{"ano":2002,"mes":12,"chuvaTotal":169.4,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":31.2,"tempMaxAbs":34.1,"tempMaxAbsDia":1,"diasComTemp":18},{"ano":2003,"mes":1,"chuvaTotal":60.2,"diasComDado":30,"tempMedia":28.8,"tempMaxMedia":31.7,"tempMaxAbs":33.7,"tempMaxAbsDia":21,"diasComTemp":27},{"ano":2003,"mes":2,"chuvaTotal":106.8,"diasComDado":22,"tempMedia":27.2,"tempMaxMedia":31,"tempMaxAbs":33.3,"tempMaxAbsDia":13,"diasComTemp":19},{"ano":2003,"mes":3,"chuvaTotal":109.2,"diasComDado":23,"tempMedia":26.6,"tempMaxMedia":30.1,"tempMaxAbs":33.2,"tempMaxAbsDia":23,"diasComTemp":20},{"ano":2003,"mes":4,"chuvaTotal":1.8,"diasComDado":20,"tempMedia":null,"tempMaxMedia":null,"tempMaxAbs":null,"tempMaxAbsDia":null,"diasComTemp":0},{"ano":2003,"mes":5,"chuvaTotal":14,"diasComDado":23,"tempMedia":null,"tempMaxMedia":null,"tempMaxAbs":null,"tempMaxAbsDia":null,"diasComTemp":0},{"ano":2003,"mes":6,"chuvaTotal":11,"diasComDado":28,"tempMedia":28,"tempMaxMedia":31.5,"tempMaxAbs":31.9,"tempMaxAbsDia":26,"diasComTemp":11},{"ano":2003,"mes":7,"chuvaTotal":0,"diasComDado":4,"tempMedia":null,"tempMaxMedia":null,"tempMaxAbs":null,"tempMaxAbsDia":null,"diasComTemp":0},{"ano":2003,"mes":11,"chuvaTotal":1.8,"diasComDado":15,"tempMedia":null,"tempMaxMedia":null,"tempMaxAbs":null,"tempMaxAbsDia":null,"diasComTemp":0},{"ano":2003,"mes":12,"chuvaTotal":1.2,"diasComDado":24,"tempMedia":null,"tempMaxMedia":null,"tempMaxAbs":null,"tempMaxAbsDia":null,"diasComTemp":0},{"ano":2004,"mes":1,"chuvaTotal":4.8,"diasComDado":27,"tempMedia":null,"tempMaxMedia":null,"tempMaxAbs":null,"tempMaxAbsDia":null,"diasComTemp":0},{"ano":2004,"mes":2,"chuvaTotal":20.4,"diasComDado":26,"tempMedia":null,"tempMaxMedia":null,"tempMaxAbs":null,"tempMaxAbsDia":null,"diasComTemp":0},{"ano":2004,"mes":3,"chuvaTotal":304.2,"diasComDado":21,"tempMedia":25.6,"tempMaxMedia":29.3,"tempMaxAbs":31.7,"tempMaxAbsDia":15,"diasComTemp":19},{"ano":2004,"mes":4,"chuvaTotal":222.6,"diasComDado":30,"tempMedia":26.1,"tempMaxMedia":30.2,"tempMaxAbs":32.6,"tempMaxAbsDia":1,"diasComTemp":29},{"ano":2004,"mes":5,"chuvaTotal":310,"diasComDado":29,"tempMedia":26.4,"tempMaxMedia":29.8,"tempMaxAbs":32.7,"tempMaxAbsDia":15,"diasComTemp":26},{"ano":2004,"mes":6,"chuvaTotal":124.4,"diasComDado":30,"tempMedia":26.2,"tempMaxMedia":30.1,"tempMaxAbs":31.8,"tempMaxAbsDia":12,"diasComTemp":30},{"ano":2004,"mes":7,"chuvaTotal":48,"diasComDado":31,"tempMedia":26.3,"tempMaxMedia":30.9,"tempMaxAbs":32.3,"tempMaxAbsDia":29,"diasComTemp":29},{"ano":2004,"mes":8,"chuvaTotal":114.6,"diasComDado":31,"tempMedia":27,"tempMaxMedia":31.8,"tempMaxAbs":33.9,"tempMaxAbsDia":30,"diasComTemp":28},{"ano":2004,"mes":9,"chuvaTotal":59.2,"diasComDado":30,"tempMedia":26.9,"tempMaxMedia":31.9,"tempMaxAbs":33.7,"tempMaxAbsDia":24,"diasComTemp":28},{"ano":2004,"mes":10,"chuvaTotal":33.8,"diasComDado":31,"tempMedia":27.4,"tempMaxMedia":31.9,"tempMaxAbs":35.4,"tempMaxAbsDia":16,"diasComTemp":30},{"ano":2004,"mes":11,"chuvaTotal":11.4,"diasComDado":18,"tempMedia":27.9,"tempMaxMedia":32.4,"tempMaxAbs":34.5,"tempMaxAbsDia":29,"diasComTemp":16},{"ano":2004,"mes":12,"chuvaTotal":2,"diasComDado":8,"tempMedia":26.4,"tempMaxMedia":30.4,"tempMaxAbs":32.7,"tempMaxAbsDia":7,"diasComTemp":6},{"ano":2005,"mes":6,"chuvaTotal":18.2,"diasComDado":8,"tempMedia":27.4,"tempMaxMedia":32.3,"tempMaxAbs":34,"tempMaxAbsDia":30,"diasComTemp":7},{"ano":2005,"mes":7,"chuvaTotal":52.4,"diasComDado":31,"tempMedia":28.1,"tempMaxMedia":32.7,"tempMaxAbs":35,"tempMaxAbsDia":27,"diasComTemp":31},{"ano":2005,"mes":8,"chuvaTotal":17.6,"diasComDado":31,"tempMedia":29.1,"tempMaxMedia":34.7,"tempMaxAbs":37,"tempMaxAbsDia":31,"diasComTemp":31},{"ano":2005,"mes":9,"chuvaTotal":48.4,"diasComDado":30,"tempMedia":29.2,"tempMaxMedia":34.9,"tempMaxAbs":37.6,"tempMaxAbsDia":23,"diasComTemp":30},{"ano":2005,"mes":10,"chuvaTotal":71,"diasComDado":30,"tempMedia":29.4,"tempMaxMedia":35.1,"tempMaxAbs":38,"tempMaxAbsDia":3,"diasComTemp":30},{"ano":2005,"mes":11,"chuvaTotal":199,"diasComDado":28,"tempMedia":28.1,"tempMaxMedia":33.3,"tempMaxAbs":36.3,"tempMaxAbsDia":18,"diasComTemp":26},{"ano":2005,"mes":12,"chuvaTotal":284.4,"diasComDado":31,"tempMedia":26.9,"tempMaxMedia":31.5,"tempMaxAbs":34.6,"tempMaxAbsDia":1,"diasComTemp":31},{"ano":2006,"mes":1,"chuvaTotal":217,"diasComDado":31,"tempMedia":27.3,"tempMaxMedia":32,"tempMaxAbs":34.2,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2006,"mes":2,"chuvaTotal":209.4,"diasComDado":26,"tempMedia":27.1,"tempMaxMedia":31.4,"tempMaxAbs":34,"tempMaxAbsDia":25,"diasComTemp":24},{"ano":2006,"mes":3,"chuvaTotal":253.2,"diasComDado":31,"tempMedia":27.2,"tempMaxMedia":31.4,"tempMaxAbs":34.3,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2006,"mes":4,"chuvaTotal":230.4,"diasComDado":30,"tempMedia":27.2,"tempMaxMedia":31.2,"tempMaxAbs":33.7,"tempMaxAbsDia":10,"diasComTemp":27},{"ano":2006,"mes":5,"chuvaTotal":320.2,"diasComDado":25,"tempMedia":26.7,"tempMaxMedia":30.4,"tempMaxAbs":32.4,"tempMaxAbsDia":2,"diasComTemp":26},{"ano":2006,"mes":6,"chuvaTotal":79,"diasComDado":30,"tempMedia":27.7,"tempMaxMedia":32.3,"tempMaxAbs":33.9,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2006,"mes":7,"chuvaTotal":68.2,"diasComDado":31,"tempMedia":28.1,"tempMaxMedia":33,"tempMaxAbs":34.4,"tempMaxAbsDia":29,"diasComTemp":31},{"ano":2006,"mes":8,"chuvaTotal":17,"diasComDado":31,"tempMedia":28.9,"tempMaxMedia":34.3,"tempMaxAbs":36.1,"tempMaxAbsDia":27,"diasComTemp":31},{"ano":2006,"mes":9,"chuvaTotal":33.2,"diasComDado":30,"tempMedia":29.3,"tempMaxMedia":35,"tempMaxAbs":37,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2006,"mes":10,"chuvaTotal":62.6,"diasComDado":31,"tempMedia":30,"tempMaxMedia":35.2,"tempMaxAbs":38.1,"tempMaxAbsDia":29,"diasComTemp":31},{"ano":2006,"mes":11,"chuvaTotal":276.4,"diasComDado":30,"tempMedia":27.9,"tempMaxMedia":32.7,"tempMaxAbs":35.4,"tempMaxAbsDia":29,"diasComTemp":30},{"ano":2006,"mes":12,"chuvaTotal":300.8,"diasComDado":31,"tempMedia":28.2,"tempMaxMedia":33,"tempMaxAbs":35.4,"tempMaxAbsDia":7,"diasComTemp":29},{"ano":2007,"mes":1,"chuvaTotal":372.6,"diasComDado":31,"tempMedia":27.2,"tempMaxMedia":31.2,"tempMaxAbs":34.3,"tempMaxAbsDia":27,"diasComTemp":31},{"ano":2007,"mes":2,"chuvaTotal":133.4,"diasComDado":28,"tempMedia":28.6,"tempMaxMedia":33.2,"tempMaxAbs":35.3,"tempMaxAbsDia":15,"diasComTemp":28},{"ano":2007,"mes":3,"chuvaTotal":334.6,"diasComDado":31,"tempMedia":27,"tempMaxMedia":31.4,"tempMaxAbs":33.8,"tempMaxAbsDia":25,"diasComTemp":31},{"ano":2007,"mes":4,"chuvaTotal":321.6,"diasComDado":30,"tempMedia":27.3,"tempMaxMedia":31.5,"tempMaxAbs":33.6,"tempMaxAbsDia":14,"diasComTemp":30},{"ano":2007,"mes":5,"chuvaTotal":154,"diasComDado":31,"tempMedia":27.5,"tempMaxMedia":31.7,"tempMaxAbs":33.9,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2007,"mes":6,"chuvaTotal":96.4,"diasComDado":30,"tempMedia":27.6,"tempMaxMedia":32.5,"tempMaxAbs":34.3,"tempMaxAbsDia":30,"diasComTemp":30},{"ano":2007,"mes":7,"chuvaTotal":114,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":32.8,"tempMaxAbs":35.1,"tempMaxAbsDia":25,"diasComTemp":31},{"ano":2007,"mes":8,"chuvaTotal":122.6,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":32.9,"tempMaxAbs":34.5,"tempMaxAbsDia":7,"diasComTemp":31},{"ano":2007,"mes":9,"chuvaTotal":67.6,"diasComDado":30,"tempMedia":28.3,"tempMaxMedia":33.5,"tempMaxAbs":36,"tempMaxAbsDia":22,"diasComTemp":30},{"ano":2007,"mes":10,"chuvaTotal":49.2,"diasComDado":31,"tempMedia":28.8,"tempMaxMedia":34.2,"tempMaxAbs":36.4,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2007,"mes":11,"chuvaTotal":191.8,"diasComDado":30,"tempMedia":29,"tempMaxMedia":34,"tempMaxAbs":37,"tempMaxAbsDia":4,"diasComTemp":30},{"ano":2007,"mes":12,"chuvaTotal":317.4,"diasComDado":31,"tempMedia":27.2,"tempMaxMedia":32,"tempMaxAbs":34.7,"tempMaxAbsDia":6,"diasComTemp":31},{"ano":2008,"mes":1,"chuvaTotal":374.4,"diasComDado":31,"tempMedia":26.7,"tempMaxMedia":31,"tempMaxAbs":34.6,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2008,"mes":2,"chuvaTotal":287.8,"diasComDado":29,"tempMedia":26.8,"tempMaxMedia":31.2,"tempMaxAbs":33.6,"tempMaxAbsDia":9,"diasComTemp":29},{"ano":2008,"mes":3,"chuvaTotal":496.6,"diasComDado":31,"tempMedia":26.3,"tempMaxMedia":30.5,"tempMaxAbs":33.2,"tempMaxAbsDia":20,"diasComTemp":28},{"ano":2008,"mes":4,"chuvaTotal":330.6,"diasComDado":30,"tempMedia":27.2,"tempMaxMedia":31.9,"tempMaxAbs":34.3,"tempMaxAbsDia":6,"diasComTemp":30},{"ano":2008,"mes":5,"chuvaTotal":252.4,"diasComDado":31,"tempMedia":26.9,"tempMaxMedia":30.7,"tempMaxAbs":33.4,"tempMaxAbsDia":17,"diasComTemp":31},{"ano":2008,"mes":6,"chuvaTotal":193.4,"diasComDado":30,"tempMedia":27,"tempMaxMedia":31.6,"tempMaxAbs":33.8,"tempMaxAbsDia":24,"diasComTemp":30},{"ano":2008,"mes":7,"chuvaTotal":77.2,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":33,"tempMaxAbs":34.8,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2008,"mes":8,"chuvaTotal":0,"diasComDado":13,"tempMedia":29.1,"tempMaxMedia":34.4,"tempMaxAbs":35,"tempMaxAbsDia":9,"diasComTemp":11},{"ano":2008,"mes":9,"chuvaTotal":10,"diasComDado":8,"tempMedia":28.5,"tempMaxMedia":33.2,"tempMaxAbs":35.8,"tempMaxAbsDia":6,"diasComTemp":8},{"ano":2009,"mes":10,"chuvaTotal":0.6,"diasComDado":12,"tempMedia":29.7,"tempMaxMedia":34.6,"tempMaxAbs":36.2,"tempMaxAbsDia":26,"diasComTemp":11},{"ano":2010,"mes":1,"chuvaTotal":11.8,"diasComDado":4,"tempMedia":27.5,"tempMaxMedia":31.9,"tempMaxAbs":33.3,"tempMaxAbsDia":29,"diasComTemp":3},{"ano":2010,"mes":2,"chuvaTotal":328.8,"diasComDado":28,"tempMedia":26.8,"tempMaxMedia":30.8,"tempMaxAbs":33.7,"tempMaxAbsDia":20,"diasComTemp":28},{"ano":2010,"mes":3,"chuvaTotal":179,"diasComDado":29,"tempMedia":27.6,"tempMaxMedia":32.2,"tempMaxAbs":34.4,"tempMaxAbsDia":9,"diasComTemp":26},{"ano":2010,"mes":4,"chuvaTotal":284.6,"diasComDado":30,"tempMedia":26.4,"tempMaxMedia":30.5,"tempMaxAbs":32.5,"tempMaxAbsDia":22,"diasComTemp":30},{"ano":2010,"mes":5,"chuvaTotal":148.2,"diasComDado":31,"tempMedia":27,"tempMaxMedia":30.9,"tempMaxAbs":33.2,"tempMaxAbsDia":25,"diasComTemp":31},{"ano":2010,"mes":6,"chuvaTotal":105.2,"diasComDado":30,"tempMedia":26.8,"tempMaxMedia":31.1,"tempMaxAbs":32.6,"tempMaxAbsDia":30,"diasComTemp":30},{"ano":2010,"mes":7,"chuvaTotal":101,"diasComDado":31,"tempMedia":26.8,"tempMaxMedia":31,"tempMaxAbs":33.1,"tempMaxAbsDia":27,"diasComTemp":31},{"ano":2010,"mes":8,"chuvaTotal":39.4,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":32.9,"tempMaxAbs":35,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2010,"mes":9,"chuvaTotal":24.6,"diasComDado":30,"tempMedia":29,"tempMaxMedia":34.1,"tempMaxAbs":37.3,"tempMaxAbsDia":30,"diasComTemp":30},{"ano":2010,"mes":10,"chuvaTotal":109.4,"diasComDado":31,"tempMedia":28.3,"tempMaxMedia":34,"tempMaxAbs":36.7,"tempMaxAbsDia":1,"diasComTemp":31},{"ano":2010,"mes":11,"chuvaTotal":128.4,"diasComDado":30,"tempMedia":27.3,"tempMaxMedia":32.4,"tempMaxAbs":35.5,"tempMaxAbsDia":5,"diasComTemp":30},{"ano":2010,"mes":12,"chuvaTotal":243.6,"diasComDado":31,"tempMedia":26.8,"tempMaxMedia":31.9,"tempMaxAbs":34.6,"tempMaxAbsDia":12,"diasComTemp":29},{"ano":2011,"mes":1,"chuvaTotal":205,"diasComDado":31,"tempMedia":26.2,"tempMaxMedia":30.6,"tempMaxAbs":33.4,"tempMaxAbsDia":12,"diasComTemp":31},{"ano":2011,"mes":2,"chuvaTotal":404.8,"diasComDado":28,"tempMedia":25.9,"tempMaxMedia":30.7,"tempMaxAbs":32.9,"tempMaxAbsDia":3,"diasComTemp":28},{"ano":2011,"mes":3,"chuvaTotal":296.8,"diasComDado":31,"tempMedia":26.3,"tempMaxMedia":30.9,"tempMaxAbs":33.9,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2011,"mes":4,"chuvaTotal":451.4,"diasComDado":30,"tempMedia":26.2,"tempMaxMedia":30.8,"tempMaxAbs":33.6,"tempMaxAbsDia":25,"diasComTemp":30},{"ano":2011,"mes":5,"chuvaTotal":197.2,"diasComDado":31,"tempMedia":26.9,"tempMaxMedia":31,"tempMaxAbs":33.6,"tempMaxAbsDia":25,"diasComTemp":31},{"ano":2011,"mes":6,"chuvaTotal":108.2,"diasComDado":30,"tempMedia":27.9,"tempMaxMedia":32.4,"tempMaxAbs":33.4,"tempMaxAbsDia":4,"diasComTemp":30},{"ano":2011,"mes":7,"chuvaTotal":19.6,"diasComDado":31,"tempMedia":28.5,"tempMaxMedia":33,"tempMaxAbs":35.2,"tempMaxAbsDia":31,"diasComTemp":31},{"ano":2011,"mes":8,"chuvaTotal":51.8,"diasComDado":31,"tempMedia":29.3,"tempMaxMedia":34.4,"tempMaxAbs":36.6,"tempMaxAbsDia":20,"diasComTemp":31},{"ano":2011,"mes":9,"chuvaTotal":38,"diasComDado":30,"tempMedia":28.7,"tempMaxMedia":34.3,"tempMaxAbs":37.2,"tempMaxAbsDia":9,"diasComTemp":30},{"ano":2011,"mes":10,"chuvaTotal":253.4,"diasComDado":31,"tempMedia":28.2,"tempMaxMedia":33.5,"tempMaxAbs":36.9,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2011,"mes":11,"chuvaTotal":241.6,"diasComDado":30,"tempMedia":27.7,"tempMaxMedia":32.6,"tempMaxAbs":35.5,"tempMaxAbsDia":26,"diasComTemp":30},{"ano":2011,"mes":12,"chuvaTotal":182.8,"diasComDado":31,"tempMedia":27.6,"tempMaxMedia":32.5,"tempMaxAbs":39.3,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2012,"mes":1,"chuvaTotal":340,"diasComDado":31,"tempMedia":26,"tempMaxMedia":30.8,"tempMaxAbs":32.9,"tempMaxAbsDia":1,"diasComTemp":31},{"ano":2012,"mes":2,"chuvaTotal":278.6,"diasComDado":29,"tempMedia":25.7,"tempMaxMedia":30.4,"tempMaxAbs":32.9,"tempMaxAbsDia":6,"diasComTemp":29},{"ano":2012,"mes":3,"chuvaTotal":243.4,"diasComDado":31,"tempMedia":26.1,"tempMaxMedia":30.4,"tempMaxAbs":33.1,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2012,"mes":4,"chuvaTotal":180.4,"diasComDado":30,"tempMedia":26.7,"tempMaxMedia":31.2,"tempMaxAbs":33.3,"tempMaxAbsDia":2,"diasComTemp":30},{"ano":2012,"mes":5,"chuvaTotal":157.8,"diasComDado":31,"tempMedia":27.1,"tempMaxMedia":31.5,"tempMaxAbs":33.7,"tempMaxAbsDia":16,"diasComTemp":31},{"ano":2012,"mes":6,"chuvaTotal":77.2,"diasComDado":30,"tempMedia":27.7,"tempMaxMedia":32.1,"tempMaxAbs":33.8,"tempMaxAbsDia":3,"diasComTemp":30},{"ano":2012,"mes":7,"chuvaTotal":78,"diasComDado":31,"tempMedia":27.4,"tempMaxMedia":32.4,"tempMaxAbs":35.9,"tempMaxAbsDia":12,"diasComTemp":31},{"ano":2012,"mes":8,"chuvaTotal":32.4,"diasComDado":31,"tempMedia":28.6,"tempMaxMedia":33.5,"tempMaxAbs":35.2,"tempMaxAbsDia":22,"diasComTemp":31},{"ano":2012,"mes":9,"chuvaTotal":73.8,"diasComDado":30,"tempMedia":28.8,"tempMaxMedia":34,"tempMaxAbs":36.4,"tempMaxAbsDia":19,"diasComTemp":30},{"ano":2012,"mes":10,"chuvaTotal":143.6,"diasComDado":31,"tempMedia":29,"tempMaxMedia":33.9,"tempMaxAbs":36.3,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2012,"mes":11,"chuvaTotal":288,"diasComDado":30,"tempMedia":28.8,"tempMaxMedia":33.8,"tempMaxAbs":37.1,"tempMaxAbsDia":7,"diasComTemp":30},{"ano":2012,"mes":12,"chuvaTotal":238.4,"diasComDado":31,"tempMedia":26.8,"tempMaxMedia":31.2,"tempMaxAbs":34.1,"tempMaxAbsDia":9,"diasComTemp":31},{"ano":2013,"mes":1,"chuvaTotal":272.4,"diasComDado":31,"tempMedia":27,"tempMaxMedia":31.9,"tempMaxAbs":34.8,"tempMaxAbsDia":23,"diasComTemp":31},{"ano":2013,"mes":2,"chuvaTotal":292.6,"diasComDado":28,"tempMedia":26.1,"tempMaxMedia":30.6,"tempMaxAbs":32.9,"tempMaxAbsDia":5,"diasComTemp":28},{"ano":2013,"mes":3,"chuvaTotal":345.4,"diasComDado":31,"tempMedia":26.5,"tempMaxMedia":30.8,"tempMaxAbs":35,"tempMaxAbsDia":13,"diasComTemp":30},{"ano":2013,"mes":4,"chuvaTotal":363.8,"diasComDado":30,"tempMedia":27.1,"tempMaxMedia":31.5,"tempMaxAbs":34,"tempMaxAbsDia":7,"diasComTemp":30},{"ano":2013,"mes":5,"chuvaTotal":198.4,"diasComDado":31,"tempMedia":26.9,"tempMaxMedia":31.4,"tempMaxAbs":33.3,"tempMaxAbsDia":31,"diasComTemp":31},{"ano":2013,"mes":6,"chuvaTotal":37.6,"diasComDado":26,"tempMedia":28.3,"tempMaxMedia":32.6,"tempMaxAbs":34,"tempMaxAbsDia":18,"diasComTemp":26},{"ano":2013,"mes":7,"chuvaTotal":126.2,"diasComDado":31,"tempMedia":27.2,"tempMaxMedia":31.7,"tempMaxAbs":34,"tempMaxAbsDia":20,"diasComTemp":31},{"ano":2013,"mes":8,"chuvaTotal":45.2,"diasComDado":31,"tempMedia":28,"tempMaxMedia":32.6,"tempMaxAbs":34.7,"tempMaxAbsDia":4,"diasComTemp":31},{"ano":2013,"mes":9,"chuvaTotal":191.8,"diasComDado":30,"tempMedia":28.5,"tempMaxMedia":33.6,"tempMaxAbs":35.7,"tempMaxAbsDia":24,"diasComTemp":30},{"ano":2013,"mes":10,"chuvaTotal":92.8,"diasComDado":31,"tempMedia":28.9,"tempMaxMedia":34,"tempMaxAbs":36.3,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2013,"mes":11,"chuvaTotal":236.4,"diasComDado":30,"tempMedia":27,"tempMaxMedia":32.1,"tempMaxAbs":34.2,"tempMaxAbsDia":3,"diasComTemp":30},{"ano":2013,"mes":12,"chuvaTotal":88.6,"diasComDado":31,"tempMedia":28.4,"tempMaxMedia":32.9,"tempMaxAbs":35.3,"tempMaxAbsDia":11,"diasComTemp":31},{"ano":2014,"mes":1,"chuvaTotal":217.6,"diasComDado":31,"tempMedia":27.3,"tempMaxMedia":31.6,"tempMaxAbs":34.5,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2014,"mes":2,"chuvaTotal":208.8,"diasComDado":28,"tempMedia":26.2,"tempMaxMedia":30.7,"tempMaxAbs":33.7,"tempMaxAbsDia":3,"diasComTemp":28},{"ano":2014,"mes":3,"chuvaTotal":458,"diasComDado":31,"tempMedia":26.5,"tempMaxMedia":30.8,"tempMaxAbs":34.3,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2014,"mes":4,"chuvaTotal":201.6,"diasComDado":30,"tempMedia":27,"tempMaxMedia":31.6,"tempMaxAbs":34,"tempMaxAbsDia":5,"diasComTemp":30},{"ano":2014,"mes":5,"chuvaTotal":344.2,"diasComDado":31,"tempMedia":26.9,"tempMaxMedia":31.1,"tempMaxAbs":33.5,"tempMaxAbsDia":25,"diasComTemp":31},{"ano":2014,"mes":6,"chuvaTotal":159,"diasComDado":30,"tempMedia":27.7,"tempMaxMedia":31.8,"tempMaxAbs":33.4,"tempMaxAbsDia":7,"diasComTemp":30},{"ano":2014,"mes":7,"chuvaTotal":40,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":32.2,"tempMaxAbs":33.6,"tempMaxAbsDia":20,"diasComTemp":27},{"ano":2014,"mes":8,"chuvaTotal":26.8,"diasComDado":31,"tempMedia":28.8,"tempMaxMedia":33.8,"tempMaxAbs":36.3,"tempMaxAbsDia":21,"diasComTemp":31},{"ano":2014,"mes":9,"chuvaTotal":0.4,"diasComDado":30,"tempMedia":30,"tempMaxMedia":35.8,"tempMaxAbs":37.1,"tempMaxAbsDia":5,"diasComTemp":30},{"ano":2014,"mes":10,"chuvaTotal":159.8,"diasComDado":31,"tempMedia":27.8,"tempMaxMedia":32.8,"tempMaxAbs":36.2,"tempMaxAbsDia":1,"diasComTemp":31},{"ano":2014,"mes":11,"chuvaTotal":161.2,"diasComDado":30,"tempMedia":28.1,"tempMaxMedia":32.7,"tempMaxAbs":35.4,"tempMaxAbsDia":8,"diasComTemp":30},{"ano":2014,"mes":12,"chuvaTotal":146.4,"diasComDado":31,"tempMedia":28,"tempMaxMedia":32.6,"tempMaxAbs":35.7,"tempMaxAbsDia":4,"diasComTemp":31},{"ano":2015,"mes":1,"chuvaTotal":256.8,"diasComDado":31,"tempMedia":26.6,"tempMaxMedia":31.3,"tempMaxAbs":33.6,"tempMaxAbsDia":7,"diasComTemp":31},{"ano":2015,"mes":2,"chuvaTotal":177.6,"diasComDado":28,"tempMedia":27.3,"tempMaxMedia":31.9,"tempMaxAbs":34.5,"tempMaxAbsDia":8,"diasComTemp":28},{"ano":2015,"mes":3,"chuvaTotal":320.8,"diasComDado":31,"tempMedia":26.5,"tempMaxMedia":31.3,"tempMaxAbs":34.4,"tempMaxAbsDia":12,"diasComTemp":31},{"ano":2015,"mes":4,"chuvaTotal":123.4,"diasComDado":30,"tempMedia":27.3,"tempMaxMedia":31.7,"tempMaxAbs":34.5,"tempMaxAbsDia":8,"diasComTemp":30},{"ano":2015,"mes":5,"chuvaTotal":267.2,"diasComDado":31,"tempMedia":27,"tempMaxMedia":31.6,"tempMaxAbs":34.2,"tempMaxAbsDia":27,"diasComTemp":31},{"ano":2015,"mes":6,"chuvaTotal":71.4,"diasComDado":30,"tempMedia":27.9,"tempMaxMedia":32.4,"tempMaxAbs":34.7,"tempMaxAbsDia":17,"diasComTemp":30},{"ano":2015,"mes":7,"chuvaTotal":40.2,"diasComDado":31,"tempMedia":28.3,"tempMaxMedia":33,"tempMaxAbs":34.5,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2015,"mes":8,"chuvaTotal":8.8,"diasComDado":31,"tempMedia":30,"tempMaxMedia":35.1,"tempMaxAbs":37,"tempMaxAbsDia":20,"diasComTemp":31},{"ano":2015,"mes":9,"chuvaTotal":13.6,"diasComDado":30,"tempMedia":31.4,"tempMaxMedia":36.8,"tempMaxAbs":38.9,"tempMaxAbsDia":21,"diasComTemp":30},{"ano":2015,"mes":10,"chuvaTotal":26.6,"diasComDado":31,"tempMedia":30.8,"tempMaxMedia":36.1,"tempMaxAbs":38.6,"tempMaxAbsDia":22,"diasComTemp":31},{"ano":2015,"mes":11,"chuvaTotal":83.2,"diasComDado":30,"tempMedia":29.6,"tempMaxMedia":34.6,"tempMaxAbs":37.2,"tempMaxAbsDia":18,"diasComTemp":30},{"ano":2015,"mes":12,"chuvaTotal":113,"diasComDado":31,"tempMedia":29.3,"tempMaxMedia":33.9,"tempMaxAbs":36.9,"tempMaxAbsDia":1,"diasComTemp":31},{"ano":2016,"mes":1,"chuvaTotal":118.8,"diasComDado":31,"tempMedia":29.4,"tempMaxMedia":33.8,"tempMaxAbs":36.9,"tempMaxAbsDia":18,"diasComTemp":31},{"ano":2016,"mes":2,"chuvaTotal":217,"diasComDado":29,"tempMedia":27.8,"tempMaxMedia":32.2,"tempMaxAbs":35.2,"tempMaxAbsDia":10,"diasComTemp":29},{"ano":2016,"mes":3,"chuvaTotal":252.2,"diasComDado":31,"tempMedia":27.6,"tempMaxMedia":31.9,"tempMaxAbs":34.6,"tempMaxAbsDia":17,"diasComTemp":31},{"ano":2016,"mes":4,"chuvaTotal":273.6,"diasComDado":30,"tempMedia":27.6,"tempMaxMedia":32.2,"tempMaxAbs":35.3,"tempMaxAbsDia":8,"diasComTemp":30},{"ano":2016,"mes":5,"chuvaTotal":102,"diasComDado":31,"tempMedia":28.1,"tempMaxMedia":33.7,"tempMaxAbs":41.4,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2016,"mes":6,"chuvaTotal":89.4,"diasComDado":30,"tempMedia":28,"tempMaxMedia":33.5,"tempMaxAbs":41.1,"tempMaxAbsDia":3,"diasComTemp":29},{"ano":2016,"mes":7,"chuvaTotal":93,"diasComDado":31,"tempMedia":28.5,"tempMaxMedia":32.9,"tempMaxAbs":34.9,"tempMaxAbsDia":28,"diasComTemp":31},{"ano":2016,"mes":8,"chuvaTotal":44.8,"diasComDado":31,"tempMedia":29.3,"tempMaxMedia":34,"tempMaxAbs":36.4,"tempMaxAbsDia":19,"diasComTemp":31},{"ano":2016,"mes":9,"chuvaTotal":108.6,"diasComDado":30,"tempMedia":28.1,"tempMaxMedia":33.1,"tempMaxAbs":35.9,"tempMaxAbsDia":14,"diasComTemp":30},{"ano":2016,"mes":10,"chuvaTotal":107.4,"diasComDado":31,"tempMedia":29.2,"tempMaxMedia":34.1,"tempMaxAbs":36.6,"tempMaxAbsDia":17,"diasComTemp":31},{"ano":2016,"mes":11,"chuvaTotal":167.6,"diasComDado":30,"tempMedia":28.9,"tempMaxMedia":33.5,"tempMaxAbs":35.9,"tempMaxAbsDia":13,"diasComTemp":30},{"ano":2016,"mes":12,"chuvaTotal":470.2,"diasComDado":31,"tempMedia":26.7,"tempMaxMedia":31,"tempMaxAbs":35.1,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2017,"mes":1,"chuvaTotal":363.2,"diasComDado":31,"tempMedia":26.5,"tempMaxMedia":31.3,"tempMaxAbs":33.5,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2017,"mes":2,"chuvaTotal":230,"diasComDado":28,"tempMedia":26.4,"tempMaxMedia":30.5,"tempMaxAbs":34.6,"tempMaxAbsDia":13,"diasComTemp":28},{"ano":2017,"mes":3,"chuvaTotal":249,"diasComDado":31,"tempMedia":26.6,"tempMaxMedia":31,"tempMaxAbs":33.5,"tempMaxAbsDia":23,"diasComTemp":31},{"ano":2017,"mes":4,"chuvaTotal":307,"diasComDado":30,"tempMedia":26.9,"tempMaxMedia":31.2,"tempMaxAbs":33.8,"tempMaxAbsDia":4,"diasComTemp":30},{"ano":2017,"mes":5,"chuvaTotal":125,"diasComDado":31,"tempMedia":28.2,"tempMaxMedia":32.6,"tempMaxAbs":34,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2017,"mes":6,"chuvaTotal":110.4,"diasComDado":30,"tempMedia":28.2,"tempMaxMedia":32.1,"tempMaxAbs":33.6,"tempMaxAbsDia":10,"diasComTemp":30},{"ano":2017,"mes":7,"chuvaTotal":67.6,"diasComDado":31,"tempMedia":28.1,"tempMaxMedia":32.2,"tempMaxAbs":34.8,"tempMaxAbsDia":30,"diasComTemp":31},{"ano":2017,"mes":8,"chuvaTotal":17.4,"diasComDado":31,"tempMedia":30,"tempMaxMedia":35.1,"tempMaxAbs":36.5,"tempMaxAbsDia":20,"diasComTemp":31},{"ano":2017,"mes":9,"chuvaTotal":143.6,"diasComDado":30,"tempMedia":28.7,"tempMaxMedia":33.4,"tempMaxAbs":36.5,"tempMaxAbsDia":3,"diasComTemp":30},{"ano":2017,"mes":10,"chuvaTotal":127.6,"diasComDado":31,"tempMedia":28.3,"tempMaxMedia":33,"tempMaxAbs":35.5,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2017,"mes":11,"chuvaTotal":251.8,"diasComDado":30,"tempMedia":28.2,"tempMaxMedia":32.9,"tempMaxAbs":34.9,"tempMaxAbsDia":20,"diasComTemp":30},{"ano":2017,"mes":12,"chuvaTotal":355.2,"diasComDado":31,"tempMedia":27.2,"tempMaxMedia":31.4,"tempMaxAbs":35.2,"tempMaxAbsDia":4,"diasComTemp":28},{"ano":2018,"mes":1,"chuvaTotal":205,"diasComDado":31,"tempMedia":26.5,"tempMaxMedia":31.5,"tempMaxAbs":33.6,"tempMaxAbsDia":6,"diasComTemp":31},{"ano":2018,"mes":2,"chuvaTotal":291.2,"diasComDado":28,"tempMedia":26.7,"tempMaxMedia":31.5,"tempMaxAbs":34.9,"tempMaxAbsDia":8,"diasComTemp":27},{"ano":2018,"mes":3,"chuvaTotal":238,"diasComDado":31,"tempMedia":27.3,"tempMaxMedia":31.8,"tempMaxAbs":34.5,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2018,"mes":4,"chuvaTotal":246.2,"diasComDado":30,"tempMedia":26.5,"tempMaxMedia":31.1,"tempMaxAbs":33.9,"tempMaxAbsDia":7,"diasComTemp":30},{"ano":2018,"mes":5,"chuvaTotal":160.2,"diasComDado":31,"tempMedia":26.7,"tempMaxMedia":31.2,"tempMaxAbs":33.1,"tempMaxAbsDia":18,"diasComTemp":31},{"ano":2018,"mes":6,"chuvaTotal":166.2,"diasComDado":30,"tempMedia":27.4,"tempMaxMedia":31.5,"tempMaxAbs":33.5,"tempMaxAbsDia":15,"diasComTemp":29},{"ano":2018,"mes":7,"chuvaTotal":48.2,"diasComDado":31,"tempMedia":28.1,"tempMaxMedia":33,"tempMaxAbs":35.3,"tempMaxAbsDia":24,"diasComTemp":31},{"ano":2018,"mes":8,"chuvaTotal":20.8,"diasComDado":31,"tempMedia":28.7,"tempMaxMedia":33.8,"tempMaxAbs":35.8,"tempMaxAbsDia":31,"diasComTemp":30},{"ano":2018,"mes":9,"chuvaTotal":72.4,"diasComDado":30,"tempMedia":29.4,"tempMaxMedia":34.3,"tempMaxAbs":36.6,"tempMaxAbsDia":19,"diasComTemp":30},{"ano":2018,"mes":10,"chuvaTotal":52.2,"diasComDado":31,"tempMedia":30.3,"tempMaxMedia":35.6,"tempMaxAbs":38,"tempMaxAbsDia":16,"diasComTemp":31},{"ano":2018,"mes":11,"chuvaTotal":130.2,"diasComDado":30,"tempMedia":28.6,"tempMaxMedia":33.6,"tempMaxAbs":37.1,"tempMaxAbsDia":12,"diasComTemp":30},{"ano":2018,"mes":12,"chuvaTotal":263,"diasComDado":31,"tempMedia":26.4,"tempMaxMedia":30.6,"tempMaxAbs":33.2,"tempMaxAbsDia":9,"diasComTemp":31},{"ano":2019,"mes":1,"chuvaTotal":238.8,"diasComDado":31,"tempMedia":26.8,"tempMaxMedia":31.3,"tempMaxAbs":34.2,"tempMaxAbsDia":18,"diasComTemp":31},{"ano":2019,"mes":2,"chuvaTotal":352,"diasComDado":28,"tempMedia":26.7,"tempMaxMedia":31.3,"tempMaxAbs":33.3,"tempMaxAbsDia":7,"diasComTemp":28},{"ano":2019,"mes":3,"chuvaTotal":306,"diasComDado":31,"tempMedia":27.7,"tempMaxMedia":32.5,"tempMaxAbs":34.6,"tempMaxAbsDia":19,"diasComTemp":31},{"ano":2019,"mes":4,"chuvaTotal":247.8,"diasComDado":30,"tempMedia":27.3,"tempMaxMedia":31.8,"tempMaxAbs":34.8,"tempMaxAbsDia":3,"diasComTemp":30},{"ano":2019,"mes":5,"chuvaTotal":276.2,"diasComDado":31,"tempMedia":27.1,"tempMaxMedia":31.3,"tempMaxAbs":33.7,"tempMaxAbsDia":6,"diasComTemp":31},{"ano":2019,"mes":6,"chuvaTotal":51.6,"diasComDado":30,"tempMedia":27.9,"tempMaxMedia":31.9,"tempMaxAbs":33.4,"tempMaxAbsDia":21,"diasComTemp":30},{"ano":2019,"mes":7,"chuvaTotal":109.2,"diasComDado":31,"tempMedia":28.2,"tempMaxMedia":32.7,"tempMaxAbs":34.1,"tempMaxAbsDia":17,"diasComTemp":31},{"ano":2019,"mes":8,"chuvaTotal":41.4,"diasComDado":31,"tempMedia":28.8,"tempMaxMedia":33.6,"tempMaxAbs":36.2,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2019,"mes":9,"chuvaTotal":160.4,"diasComDado":30,"tempMedia":29.3,"tempMaxMedia":34.8,"tempMaxAbs":37.7,"tempMaxAbsDia":21,"diasComTemp":30},{"ano":2019,"mes":10,"chuvaTotal":210.6,"diasComDado":31,"tempMedia":27.7,"tempMaxMedia":32.8,"tempMaxAbs":35.6,"tempMaxAbsDia":1,"diasComTemp":31},{"ano":2019,"mes":11,"chuvaTotal":142.4,"diasComDado":30,"tempMedia":28,"tempMaxMedia":32.7,"tempMaxAbs":35.4,"tempMaxAbsDia":7,"diasComTemp":30},{"ano":2019,"mes":12,"chuvaTotal":160,"diasComDado":31,"tempMedia":27.2,"tempMaxMedia":31.8,"tempMaxAbs":35.5,"tempMaxAbsDia":3,"diasComTemp":31},{"ano":2020,"mes":1,"chuvaTotal":341.2,"diasComDado":31,"tempMedia":27.8,"tempMaxMedia":32.5,"tempMaxAbs":35.2,"tempMaxAbsDia":5,"diasComTemp":31},{"ano":2020,"mes":2,"chuvaTotal":211.8,"diasComDado":29,"tempMedia":27.8,"tempMaxMedia":32.3,"tempMaxAbs":34.4,"tempMaxAbsDia":9,"diasComTemp":29},{"ano":2020,"mes":3,"chuvaTotal":426,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":32.2,"tempMaxAbs":34.7,"tempMaxAbsDia":25,"diasComTemp":31},{"ano":2020,"mes":4,"chuvaTotal":323.6,"diasComDado":30,"tempMedia":26.9,"tempMaxMedia":31.5,"tempMaxAbs":33.7,"tempMaxAbsDia":6,"diasComTemp":30},{"ano":2020,"mes":5,"chuvaTotal":283.8,"diasComDado":31,"tempMedia":27,"tempMaxMedia":31.6,"tempMaxAbs":33.5,"tempMaxAbsDia":18,"diasComTemp":31},{"ano":2020,"mes":6,"chuvaTotal":170.2,"diasComDado":30,"tempMedia":27.6,"tempMaxMedia":31.9,"tempMaxAbs":33.5,"tempMaxAbsDia":9,"diasComTemp":30},{"ano":2020,"mes":7,"chuvaTotal":47,"diasComDado":31,"tempMedia":28.7,"tempMaxMedia":33.1,"tempMaxAbs":35.3,"tempMaxAbsDia":31,"diasComTemp":31},{"ano":2020,"mes":8,"chuvaTotal":27.8,"diasComDado":31,"tempMedia":29.4,"tempMaxMedia":34.5,"tempMaxAbs":36.6,"tempMaxAbsDia":16,"diasComTemp":31},{"ano":2020,"mes":9,"chuvaTotal":115.4,"diasComDado":30,"tempMedia":29.2,"tempMaxMedia":34.7,"tempMaxAbs":37.8,"tempMaxAbsDia":20,"diasComTemp":30},{"ano":2020,"mes":10,"chuvaTotal":117.8,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":32.9,"tempMaxAbs":34.8,"tempMaxAbsDia":9,"diasComTemp":31},{"ano":2020,"mes":11,"chuvaTotal":373.6,"diasComDado":30,"tempMedia":27.6,"tempMaxMedia":32.3,"tempMaxAbs":35.2,"tempMaxAbsDia":3,"diasComTemp":30},{"ano":2020,"mes":12,"chuvaTotal":254,"diasComDado":31,"tempMedia":27,"tempMaxMedia":32.2,"tempMaxAbs":34.7,"tempMaxAbsDia":23,"diasComTemp":30},{"ano":2021,"mes":1,"chuvaTotal":363.4,"diasComDado":30,"tempMedia":26,"tempMaxMedia":30.6,"tempMaxAbs":33.7,"tempMaxAbsDia":17,"diasComTemp":27},{"ano":2021,"mes":2,"chuvaTotal":303.2,"diasComDado":28,"tempMedia":26.5,"tempMaxMedia":30.8,"tempMaxAbs":33.9,"tempMaxAbsDia":19,"diasComTemp":28},{"ano":2021,"mes":3,"chuvaTotal":463.8,"diasComDado":31,"tempMedia":25.9,"tempMaxMedia":30.4,"tempMaxAbs":33.8,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2021,"mes":4,"chuvaTotal":128,"diasComDado":30,"tempMedia":26.8,"tempMaxMedia":31.4,"tempMaxAbs":33.8,"tempMaxAbsDia":8,"diasComTemp":30},{"ano":2021,"mes":5,"chuvaTotal":131.4,"diasComDado":31,"tempMedia":27.1,"tempMaxMedia":31.4,"tempMaxAbs":33.7,"tempMaxAbsDia":5,"diasComTemp":31},{"ano":2021,"mes":6,"chuvaTotal":198.6,"diasComDado":30,"tempMedia":27.2,"tempMaxMedia":31.5,"tempMaxAbs":33.7,"tempMaxAbsDia":1,"diasComTemp":30},{"ano":2021,"mes":7,"chuvaTotal":142.8,"diasComDado":31,"tempMedia":27.4,"tempMaxMedia":31.6,"tempMaxAbs":34.2,"tempMaxAbsDia":28,"diasComTemp":31},{"ano":2021,"mes":8,"chuvaTotal":169,"diasComDado":31,"tempMedia":28.4,"tempMaxMedia":33.1,"tempMaxAbs":36.2,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2021,"mes":9,"chuvaTotal":54.4,"diasComDado":30,"tempMedia":28.1,"tempMaxMedia":33.3,"tempMaxAbs":35.2,"tempMaxAbsDia":8,"diasComTemp":30},{"ano":2021,"mes":10,"chuvaTotal":205.4,"diasComDado":31,"tempMedia":28.5,"tempMaxMedia":33.7,"tempMaxAbs":36.6,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2021,"mes":11,"chuvaTotal":323.6,"diasComDado":30,"tempMedia":27.2,"tempMaxMedia":32.3,"tempMaxAbs":35.1,"tempMaxAbsDia":5,"diasComTemp":30},{"ano":2021,"mes":12,"chuvaTotal":280.2,"diasComDado":31,"tempMedia":26.7,"tempMaxMedia":31.4,"tempMaxAbs":34.7,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2022,"mes":1,"chuvaTotal":314.8,"diasComDado":31,"tempMedia":26.8,"tempMaxMedia":31.3,"tempMaxAbs":34.6,"tempMaxAbsDia":6,"diasComTemp":31},{"ano":2022,"mes":2,"chuvaTotal":334.2,"diasComDado":28,"tempMedia":26.2,"tempMaxMedia":30.8,"tempMaxAbs":34.8,"tempMaxAbsDia":12,"diasComTemp":28},{"ano":2022,"mes":3,"chuvaTotal":381.2,"diasComDado":31,"tempMedia":26,"tempMaxMedia":30.7,"tempMaxAbs":33.5,"tempMaxAbsDia":12,"diasComTemp":31},{"ano":2022,"mes":4,"chuvaTotal":440.4,"diasComDado":30,"tempMedia":26.4,"tempMaxMedia":30.8,"tempMaxAbs":33.3,"tempMaxAbsDia":25,"diasComTemp":30},{"ano":2022,"mes":5,"chuvaTotal":125.4,"diasComDado":31,"tempMedia":27.2,"tempMaxMedia":31.3,"tempMaxAbs":33.5,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2022,"mes":6,"chuvaTotal":147.8,"diasComDado":30,"tempMedia":26.7,"tempMaxMedia":31.1,"tempMaxAbs":32.8,"tempMaxAbsDia":18,"diasComTemp":30},{"ano":2022,"mes":7,"chuvaTotal":26.4,"diasComDado":31,"tempMedia":28.6,"tempMaxMedia":33.2,"tempMaxAbs":34.7,"tempMaxAbsDia":26,"diasComTemp":31},{"ano":2022,"mes":8,"chuvaTotal":36.2,"diasComDado":31,"tempMedia":28.9,"tempMaxMedia":34,"tempMaxAbs":36.1,"tempMaxAbsDia":17,"diasComTemp":31},{"ano":2022,"mes":9,"chuvaTotal":9.6,"diasComDado":30,"tempMedia":29.8,"tempMaxMedia":35.6,"tempMaxAbs":37.8,"tempMaxAbsDia":24,"diasComTemp":30},{"ano":2022,"mes":10,"chuvaTotal":157.8,"diasComDado":31,"tempMedia":28.8,"tempMaxMedia":34.1,"tempMaxAbs":36.7,"tempMaxAbsDia":7,"diasComTemp":31},{"ano":2022,"mes":11,"chuvaTotal":95.8,"diasComDado":30,"tempMedia":28.3,"tempMaxMedia":33.3,"tempMaxAbs":36.1,"tempMaxAbsDia":21,"diasComTemp":30},{"ano":2022,"mes":12,"chuvaTotal":378,"diasComDado":31,"tempMedia":27.3,"tempMaxMedia":32.3,"tempMaxAbs":35.2,"tempMaxAbsDia":8,"diasComTemp":31},{"ano":2023,"mes":1,"chuvaTotal":271.2,"diasComDado":31,"tempMedia":25.9,"tempMaxMedia":30.7,"tempMaxAbs":33.6,"tempMaxAbsDia":7,"diasComTemp":31},{"ano":2023,"mes":2,"chuvaTotal":353.6,"diasComDado":28,"tempMedia":26,"tempMaxMedia":30.6,"tempMaxAbs":33.5,"tempMaxAbsDia":23,"diasComTemp":28},{"ano":2023,"mes":3,"chuvaTotal":411.2,"diasComDado":31,"tempMedia":26.5,"tempMaxMedia":31,"tempMaxAbs":33.7,"tempMaxAbsDia":21,"diasComTemp":31},{"ano":2023,"mes":4,"chuvaTotal":273.8,"diasComDado":30,"tempMedia":27.1,"tempMaxMedia":31.7,"tempMaxAbs":34.5,"tempMaxAbsDia":14,"diasComTemp":30},{"ano":2023,"mes":5,"chuvaTotal":135,"diasComDado":31,"tempMedia":27.8,"tempMaxMedia":32.3,"tempMaxAbs":33.8,"tempMaxAbsDia":14,"diasComTemp":31},{"ano":2023,"mes":6,"chuvaTotal":48.4,"diasComDado":30,"tempMedia":28.1,"tempMaxMedia":32.2,"tempMaxAbs":34.3,"tempMaxAbsDia":30,"diasComTemp":30},{"ano":2023,"mes":7,"chuvaTotal":69.8,"diasComDado":31,"tempMedia":29.4,"tempMaxMedia":33.7,"tempMaxAbs":35.5,"tempMaxAbsDia":29,"diasComTemp":31},{"ano":2023,"mes":8,"chuvaTotal":18,"diasComDado":31,"tempMedia":30.5,"tempMaxMedia":35.6,"tempMaxAbs":37.7,"tempMaxAbsDia":25,"diasComTemp":31},{"ano":2023,"mes":9,"chuvaTotal":42.8,"diasComDado":30,"tempMedia":30.8,"tempMaxMedia":36.4,"tempMaxAbs":38.7,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2023,"mes":10,"chuvaTotal":90.2,"diasComDado":31,"tempMedia":30.8,"tempMaxMedia":36.3,"tempMaxAbs":39.2,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2023,"mes":11,"chuvaTotal":134.8,"diasComDado":30,"tempMedia":29.9,"tempMaxMedia":34.7,"tempMaxAbs":38.1,"tempMaxAbsDia":1,"diasComTemp":30},{"ano":2023,"mes":12,"chuvaTotal":321,"diasComDado":31,"tempMedia":27.6,"tempMaxMedia":31.7,"tempMaxAbs":34.4,"tempMaxAbsDia":19,"diasComTemp":31},{"ano":2024,"mes":1,"chuvaTotal":137,"diasComDado":31,"tempMedia":28.2,"tempMaxMedia":32.8,"tempMaxAbs":35.2,"tempMaxAbsDia":7,"diasComTemp":31},{"ano":2024,"mes":2,"chuvaTotal":302.8,"diasComDado":29,"tempMedia":28.4,"tempMaxMedia":33.2,"tempMaxAbs":36.2,"tempMaxAbsDia":20,"diasComTemp":29},{"ano":2024,"mes":3,"chuvaTotal":419.8,"diasComDado":31,"tempMedia":27.8,"tempMaxMedia":32,"tempMaxAbs":35.1,"tempMaxAbsDia":6,"diasComTemp":31},{"ano":2024,"mes":4,"chuvaTotal":218.6,"diasComDado":30,"tempMedia":27.8,"tempMaxMedia":32.2,"tempMaxAbs":34.7,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2024,"mes":5,"chuvaTotal":387.2,"diasComDado":31,"tempMedia":27.5,"tempMaxMedia":31.4,"tempMaxAbs":34.1,"tempMaxAbsDia":9,"diasComTemp":31},{"ano":2024,"mes":6,"chuvaTotal":115.2,"diasComDado":30,"tempMedia":28.6,"tempMaxMedia":32.9,"tempMaxAbs":34.8,"tempMaxAbsDia":30,"diasComTemp":30},{"ano":2024,"mes":7,"chuvaTotal":59.4,"diasComDado":31,"tempMedia":29.5,"tempMaxMedia":33.6,"tempMaxAbs":35.5,"tempMaxAbsDia":31,"diasComTemp":31},{"ano":2024,"mes":8,"chuvaTotal":17,"diasComDado":31,"tempMedia":30.4,"tempMaxMedia":35.2,"tempMaxAbs":37.5,"tempMaxAbsDia":31,"diasComTemp":31},{"ano":2024,"mes":9,"chuvaTotal":62.2,"diasComDado":30,"tempMedia":31.6,"tempMaxMedia":36.9,"tempMaxAbs":39,"tempMaxAbsDia":18,"diasComTemp":30},{"ano":2024,"mes":10,"chuvaTotal":80.2,"diasComDado":31,"tempMedia":30.1,"tempMaxMedia":35.4,"tempMaxAbs":38.1,"tempMaxAbsDia":3,"diasComTemp":31},{"ano":2024,"mes":11,"chuvaTotal":113,"diasComDado":30,"tempMedia":29.1,"tempMaxMedia":34.4,"tempMaxAbs":37.3,"tempMaxAbsDia":1,"diasComTemp":30},{"ano":2024,"mes":12,"chuvaTotal":303.6,"diasComDado":31,"tempMedia":27.3,"tempMaxMedia":32.1,"tempMaxAbs":35.2,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2025,"mes":1,"chuvaTotal":289,"diasComDado":31,"tempMedia":26.8,"tempMaxMedia":31.5,"tempMaxAbs":33.9,"tempMaxAbsDia":16,"diasComTemp":31},{"ano":2025,"mes":2,"chuvaTotal":215,"diasComDado":28,"tempMedia":26.5,"tempMaxMedia":31.3,"tempMaxAbs":33.7,"tempMaxAbsDia":28,"diasComTemp":28},{"ano":2025,"mes":3,"chuvaTotal":414.6,"diasComDado":31,"tempMedia":26.7,"tempMaxMedia":31.3,"tempMaxAbs":34,"tempMaxAbsDia":1,"diasComTemp":31},{"ano":2025,"mes":4,"chuvaTotal":248.6,"diasComDado":30,"tempMedia":27.2,"tempMaxMedia":31.8,"tempMaxAbs":34.3,"tempMaxAbsDia":17,"diasComTemp":30},{"ano":2025,"mes":5,"chuvaTotal":63.6,"diasComDado":31,"tempMedia":27.5,"tempMaxMedia":32.2,"tempMaxAbs":34,"tempMaxAbsDia":5,"diasComTemp":31},{"ano":2025,"mes":6,"chuvaTotal":199,"diasComDado":30,"tempMedia":27.5,"tempMaxMedia":31.8,"tempMaxAbs":33.3,"tempMaxAbsDia":26,"diasComTemp":30},{"ano":2025,"mes":7,"chuvaTotal":74.4,"diasComDado":31,"tempMedia":28.1,"tempMaxMedia":32.7,"tempMaxAbs":34.9,"tempMaxAbsDia":29,"diasComTemp":31},{"ano":2025,"mes":8,"chuvaTotal":110.2,"diasComDado":31,"tempMedia":28.7,"tempMaxMedia":33.6,"tempMaxAbs":35.6,"tempMaxAbsDia":23,"diasComTemp":31},{"ano":2025,"mes":9,"chuvaTotal":94.4,"diasComDado":30,"tempMedia":28.8,"tempMaxMedia":33.7,"tempMaxAbs":36.1,"tempMaxAbsDia":12,"diasComTemp":30},{"ano":2025,"mes":10,"chuvaTotal":180.8,"diasComDado":31,"tempMedia":27.9,"tempMaxMedia":32.8,"tempMaxAbs":35.7,"tempMaxAbsDia":18,"diasComTemp":31},{"ano":2025,"mes":11,"chuvaTotal":212,"diasComDado":28,"tempMedia":28.1,"tempMaxMedia":33.2,"tempMaxAbs":35.4,"tempMaxAbsDia":9,"diasComTemp":30},{"ano":2025,"mes":12,"chuvaTotal":376.4,"diasComDado":31,"tempMedia":27.4,"tempMaxMedia":31.9,"tempMaxAbs":35.5,"tempMaxAbsDia":12,"diasComTemp":31},{"ano":2026,"mes":1,"chuvaTotal":266.4,"diasComDado":31,"tempMedia":26.7,"tempMaxMedia":31.6,"tempMaxAbs":34.3,"tempMaxAbsDia":2,"diasComTemp":31},{"ano":2026,"mes":2,"chuvaTotal":350,"diasComDado":28,"tempMedia":26.4,"tempMaxMedia":31.3,"tempMaxAbs":33.3,"tempMaxAbsDia":28,"diasComTemp":28},{"ano":2026,"mes":3,"chuvaTotal":268.4,"diasComDado":31,"tempMedia":27.6,"tempMaxMedia":32.3,"tempMaxAbs":35.3,"tempMaxAbsDia":4,"diasComTemp":31},{"ano":2026,"mes":4,"chuvaTotal":296.6,"diasComDado":30,"tempMedia":26.7,"tempMaxMedia":31.3,"tempMaxAbs":34,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2026,"mes":5,"chuvaTotal":294.2,"diasComDado":31,"tempMedia":26.6,"tempMaxMedia":30.7,"tempMaxAbs":34,"tempMaxAbsDia":28,"diasComTemp":31},{"ano":2026,"mes":6,"chuvaTotal":128.8,"diasComDado":30,"tempMedia":27.4,"tempMaxMedia":31.7,"tempMaxAbs":33.7,"tempMaxAbsDia":16,"diasComTemp":30},{"ano":2026,"mes":7,"chuvaTotal":11.4,"diasComDado":31,"tempMedia":29.3,"tempMaxMedia":33.4,"tempMaxAbs":35.1,"tempMaxAbsDia":27,"diasComTemp":30},{"ano":2026,"mes":8,"chuvaTotal":2.4,"diasComDado":31,"tempMedia":30.9,"tempMaxMedia":35.4,"tempMaxAbs":37.4,"tempMaxAbsDia":31,"diasComTemp":31},{"ano":2026,"mes":9,"chuvaTotal":32.2,"diasComDado":30,"tempMedia":31.2,"tempMaxMedia":36.3,"tempMaxAbs":38.6,"tempMaxAbsDia":22,"diasComTemp":30},{"ano":2026,"mes":10,"chuvaTotal":105,"diasComDado":31,"tempMedia":30.3,"tempMaxMedia":35.5,"tempMaxAbs":38.6,"tempMaxAbsDia":17,"diasComTemp":31}]}
+</script>
+
+<script>
+const URL_DADOS = '../data/clima-historico-manaus.json';
+const MESES_CURTOS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS_NO_MES = [31,28,31,30,31,30,31,31,30,31,30,31];
+const COBERTURA_MINIMA = 0.8; // mês com menos de 80% dos dias medidos fica fora da média histórica
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function fmt(n, casas = 0){
+  return n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+}
+
+function dadosEmbutidos(){
+  try{
+    const obj = JSON.parse(document.getElementById('dados-temperatura').textContent);
+    return (obj && obj.serieMensal) ? obj : null;
+  }catch(e){ return null; }
+}
+
+// posiciona a dica acima do ponto (cx, yTopo) do viewBox, sem sair da área do gráfico
+function posicionarDica(dica, larguraViewBox, cx, yTopo){
+  const caixa = dica.parentElement.getBoundingClientRect();
+  const escala = caixa.width / larguraViewBox;
+  const larguraDica = dica.offsetWidth;
+  dica.style.left = `${Math.min(Math.max(cx * escala - larguraDica / 2, 0), caixa.width - larguraDica)}px`;
+  dica.style.top = `${Math.max(yTopo * escala - dica.offsetHeight - 12, 0)}px`;
+}
+
+function el(tag, attrs = {}, pai){
+  const e = document.createElementNS(SVG_NS, tag);
+  for(const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if(pai) pai.appendChild(e);
+  return e;
+}
+
+// ---------- Temperatura ----------
+
+// cada gráfico lê um campo da série mensal; ids no HTML seguem o sufixo (tituloTemp, graficoMax...)
+const GRAFICOS = [
+  { sufixo: 'Temp', campo: 'tempMedia', titulo: 'Temperatura média mensal em Manaus', rotulo: 'Temperatura média',
+    legenda: 'Temperatura média', descricao: 'a temperatura média' },
+  { sufixo: 'Max', campo: 'tempMaxMedia', titulo: 'Temperaturas máximas em Manaus', rotulo: 'Média das máximas',
+    legenda: 'Média das máximas', descricao: 'a média das temperaturas máximas diárias', diaMaisQuente: true },
+];
+
+function prepararSerie(dados, campo){
+  const serie = dados.serieMensal.filter(r => r[campo] != null);
+  if(!serie.length) return null;
+  const ano = Math.max(...serie.map(r => r.ano));
+  const meses = [];
+  for(let m = 1; m <= 12; m++){
+    const minimo = DIAS_NO_MES[m - 1] * COBERTURA_MINIMA;
+    const doAno = serie.find(r => r.ano === ano && r.mes === m);
+    const historicos = serie.filter(r => r.ano < ano && r.mes === m && r.diasComTemp >= minimo);
+    const media = historicos.length ? historicos.reduce((s, r) => s + r[campo], 0) / historicos.length : null;
+    meses.push({ mes: m, temp: doAno ? doAno[campo] : null, dias: doAno ? doAno.diasComTemp : 0,
+      completo: !!doAno && doAno.diasComTemp >= minimo, media,
+      maxAbs: doAno ? doAno.tempMaxAbs : null, maxAbsDia: doAno ? doAno.tempMaxAbsDia : null });
+  }
+  const anosHistoricos = [...new Set(serie.filter(r => r.ano < ano).map(r => r.ano))];
+  return { ano, meses, deAno: Math.min(...anosHistoricos), ateAno: Math.max(...anosHistoricos) };
+}
+
+function textoDiferenca(dif){
+  if(Math.abs(dif) < 0.05) return 'igual à média';
+  return `${fmt(Math.abs(dif), 1)} °C ${dif > 0 ? 'acima' : 'abaixo'} da média`;
+}
+
+function dataDia(dia, mes){
+  return `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
+}
+
+function desenharGraficoTemp(p, cfg){
+  const W = 760, H = 320, mE = 46, mD = 64, mT = 16, mB = 34;
+  const larguraPlot = W - mE - mD, alturaPlot = H - mT - mB;
+  const valores = p.meses.flatMap(m => [m.temp, m.media]).filter(v => v !== null);
+  const fundo = Math.floor(Math.min(...valores) - 0.3), topo = Math.ceil(Math.max(...valores) + 0.3);
+  const y = v => mT + alturaPlot - ((v - fundo) / (topo - fundo)) * alturaPlot;
+  const banda = larguraPlot / 12;
+  const xMes = i => mE + banda * i + banda / 2;
+
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico-temp', role: 'img',
+    'aria-label': `Gráfico de linhas: ${cfg.descricao} de cada mês em Manaus em ${p.ano}, comparada à média de ${p.deAno} a ${p.ateAno}` });
+
+  for(let v = fundo; v <= topo; v += 1){
+    el('line', { x1: mE, x2: W - mD, y1: y(v), y2: y(v), class: 'linha-grade' }, svg);
+    const t = el('text', { x: mE - 8, y: y(v) + 3.5, 'text-anchor': 'end', class: 'eixo-label' }, svg);
+    t.textContent = v === topo ? `${v} °C` : `${v}`;
+  }
+
+  // guias e alvos de hover ficam por baixo das linhas
+  const camadaMeses = el('g', {}, svg);
+
+  const caminho = pontos => pontos.map((pt, k) => `${k ? 'L' : 'M'}${pt[0]},${pt[1]}`).join(' ');
+  const pontosMedia = p.meses.map((m, i) => m.media !== null ? [xMes(i), y(m.media)] : null).filter(Boolean);
+  el('path', { d: caminho(pontosMedia), class: 'linha-media' }, svg);
+
+  // linha do ano: quebra onde falta mês
+  let trecho = [];
+  const trechos = [];
+  p.meses.forEach((m, i) => {
+    if(m.temp !== null) trecho.push([xMes(i), y(m.temp)]);
+    else if(trecho.length){ trechos.push(trecho); trecho = []; }
+  });
+  if(trecho.length) trechos.push(trecho);
+  trechos.forEach(t => el('path', { d: caminho(t), class: 'linha-ano' }, svg));
+  p.meses.forEach((m, i) => {
+    if(m.temp !== null) el('circle', { cx: xMes(i), cy: y(m.temp), r: 4.5, class: m.completo ? 'ponto-ano' : 'ponto-ano parcial' }, svg);
+  });
+
+  // rótulos diretos nas pontas
+  const ultimoAno = [...p.meses].reverse().find(m => m.temp !== null);
+  const ultimoMedia = [...p.meses].reverse().find(m => m.media !== null);
+  if(ultimoMedia){
+    const t = el('text', { x: xMes(ultimoMedia.mes - 1) + 10, y: y(ultimoMedia.media) + 4, class: 'rotulo-serie' }, svg);
+    t.textContent = 'Média';
+  }
+  if(ultimoAno){
+    let yr = y(ultimoAno.temp) + 4;
+    const mediaMes = p.meses[ultimoAno.mes - 1].media;
+    if(mediaMes !== null && Math.abs(y(mediaMes) - y(ultimoAno.temp)) < 14) yr = y(ultimoAno.temp) + (ultimoAno.temp >= mediaMes ? -8 : 16);
+    const t = el('text', { x: xMes(ultimoAno.mes - 1) + 10, y: yr, class: 'rotulo-serie' }, svg);
+    t.textContent = String(p.ano);
+  }
+
+  const dica = document.getElementById(`dica${cfg.sufixo}`);
+  p.meses.forEach((m, i) => {
+    const cx = xMes(i);
+    const g = el('g', { class: 'mes', tabindex: '0' }, camadaMeses);
+    el('line', { x1: cx, x2: cx, y1: mT, y2: mT + alturaPlot, class: 'guia' }, g);
+    const rotulo = el('text', { x: cx, y: H - mB + 18, 'text-anchor': 'middle', class: 'eixo-label' }, g);
+    rotulo.textContent = MESES_CURTOS[i];
+    el('rect', { x: mE + banda * i, y: mT, width: banda, height: alturaPlot + mB, class: 'alvo' }, g);
+
+    const mostrar = () => {
+      let html = `<strong>${MESES[i]} de ${p.ano}</strong>`;
+      if(m.temp !== null){
+        html += `<div class="linha-dica"><span>${cfg.rotulo}</span><b>${fmt(m.temp, 1)}&nbsp;°C</b></div>`;
+        if(!m.completo) html += `<div class="nota-dica">mês parcial: ${m.dias} dias medidos</div>`;
+      }else{
+        html += `<div class="nota-dica">ainda não publicado pelo INMET</div>`;
+      }
+      if(m.media !== null){
+        html += `<div class="linha-dica"><span>Média ${p.deAno}–${p.ateAno}</span><b>${fmt(m.media, 1)}&nbsp;°C</b></div>`;
+        if(m.temp !== null && m.completo) html += `<div class="nota-dica">${textoDiferenca(m.temp - m.media)}</div>`;
+      }
+      if(cfg.diaMaisQuente && m.maxAbs !== null){
+        html += `<div class="linha-dica"><span>Dia mais quente (${dataDia(m.maxAbsDia, m.mes)})</span><b>${fmt(m.maxAbs, 1)}&nbsp;°C</b></div>`;
+      }
+      dica.innerHTML = html;
+      dica.hidden = false;
+      posicionarDica(dica, W, cx, Math.min(m.temp !== null ? y(m.temp) : Infinity, m.media !== null ? y(m.media) : Infinity));
+      g.classList.add('ativo');
+    };
+    const esconder = () => { dica.hidden = true; g.classList.remove('ativo'); };
+    g.addEventListener('mouseenter', mostrar);
+    g.addEventListener('mouseleave', esconder);
+    g.addEventListener('focus', mostrar);
+    g.addEventListener('blur', esconder);
+  });
+
+  const alvo = document.getElementById(`grafico${cfg.sufixo}`);
+  alvo.innerHTML = '';
+  alvo.appendChild(svg);
+}
+
+function desenharTabelaTemp(p, cfg){
+  const linhas = p.meses.map((m, i) => {
+    const dif = (m.temp !== null && m.media !== null) ? m.temp - m.media : null;
+    return `
+    <tr>
+      <td>${MESES[i]}</td>
+      <td>${m.temp !== null ? fmt(m.temp, 1) + (m.completo ? '' : ' *') : 'pendente'}</td>
+      <td>${m.media !== null ? fmt(m.media, 1) : '—'}</td>
+      <td>${dif !== null ? (dif > 0 ? '+' : dif < 0 ? '−' : '') + fmt(Math.abs(dif), 1) : '—'}</td>
+      ${cfg.diaMaisQuente ? `<td>${m.maxAbs !== null ? `${fmt(m.maxAbs, 1)} (${dataDia(m.maxAbsDia, m.mes)})` : '—'}</td>` : ''}
+    </tr>`;
+  }).join('');
+  document.getElementById(`tabela${cfg.sufixo}`).innerHTML = `
+    <table>
+      <thead><tr><th>Mês</th><th>${p.ano} (°C)</th><th>Média ${p.deAno}–${p.ateAno} (°C)</th><th>Diferença (°C)</th>${cfg.diaMaisQuente ? '<th>Dia mais quente (°C)</th>' : ''}</tr></thead>
+      <tbody>${linhas}</tbody>
+    </table>
+    ${p.meses.some(m => m.temp !== null && !m.completo) ? '<p class="nota-tabela">* mês parcial (menos de 80% dos dias medidos)</p>' : ''}`;
+}
+
+function desenharResumoTemp(p, cfg){
+  const medidos = p.meses.filter(m => m.temp !== null && m.completo && m.media !== null);
+  if(!medidos.length) return;
+  const mediaAno = medidos.reduce((s, m) => s + m.temp, 0) / medidos.length;
+  const mediaClima = medidos.reduce((s, m) => s + m.media, 0) / medidos.length;
+  const maisAcima = medidos.reduce((a, b) => (b.temp - b.media > a.temp - a.media ? b : a));
+  const ultimo = medidos[medidos.length - 1];
+  document.getElementById(`titulo${cfg.sufixo}`).textContent = `${cfg.titulo}, ${p.ano}`;
+  document.getElementById(`legenda${cfg.sufixo}Ano`).textContent = `${cfg.legenda} em ${p.ano}`;
+  document.getElementById(`legenda${cfg.sufixo}Media`).textContent = `Média ${p.deAno}–${p.ateAno}`;
+  let texto =
+    `De janeiro a ${MESES[ultimo.mes - 1]}, ${cfg.descricao} em Manaus foi de <strong>${fmt(mediaAno, 1)}&nbsp;°C</strong>, ` +
+    `${textoDiferenca(mediaAno - mediaClima)} climatológica para os mesmos meses (${fmt(mediaClima, 1)} °C). ` +
+    `O mês mais acima do normal foi <strong>${MESES[maisAcima.mes - 1]}</strong>: ${textoDiferenca(maisAcima.temp - maisAcima.media)}.`;
+  if(cfg.diaMaisQuente){
+    const quente = p.meses.filter(m => m.maxAbs !== null).reduce((a, b) => (!a || b.maxAbs > a.maxAbs ? b : a), null);
+    if(quente) texto += ` O dia mais quente do ano foi <strong>${dataDia(quente.maxAbsDia, quente.mes)}</strong>, com <strong>${fmt(quente.maxAbs, 1)}&nbsp;°C</strong>.`;
+  }
+  document.getElementById(`resumo${cfg.sufixo}`).innerHTML = texto;
+}
+
+function renderizar(dados){
+  for(const cfg of GRAFICOS){
+    const p = prepararSerie(dados, cfg.campo);
+    if(!p) continue;
+    desenharResumoTemp(p, cfg);
+    desenharGraficoTemp(p, cfg);
+    desenharTabelaTemp(p, cfg);
+  }
+}
+
+async function carregar(){
+  let dados = dadosEmbutidos();
+  if(dados) renderizar(dados);
+  if(location.protocol !== 'file:'){
+    try{
+      const resp = await fetch(`${URL_DADOS}?t=${Date.now()}`);
+      if(resp.ok){
+        const frescos = await resp.json();
+        if(frescos.serieMensal){ dados = frescos; renderizar(dados); }
+      }
+    }catch(e){ console.error(e); }
+  }
+  if(!dados) document.getElementById('resumoTemp').textContent = 'Não foi possível carregar os dados agora.';
+}
+
+carregar();
+</script>
+
+<script src="../js/nav.js?v=20261221"></script>
+<script data-goatcounter="https://nevoeiro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -55,7 +55,7 @@ jobs:
             echo "Sem novidades no clima histórico."
             exit 0
           fi
-          git add data/clima-historico-manaus.json data/inmet-manaus-csv artigos/clima-manaus-historia.html
+          git add data/clima-historico-manaus.json data/inmet-manaus-csv artigos/clima-manaus-historia.html artigos/precipitacao-manaus.html
           git commit -m "Atualiza clima histórico de Manaus (INMET)"
           git pull --rebase origin main
           git push

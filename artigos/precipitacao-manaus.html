@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precipitação em Manaus/AM — Nevoeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=20261221">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  .cli-content{ max-width: none; padding: 0; }
+
+  .cli-page{
+    position: relative;
+    --fundo: #f3f8fa;
+    --tinta: #142226;
+    --tinta-fraca: #58686d;
+    --azul: #0e7c86;
+    --azul-forte: #0a4f57;
+    --azul-neblina: #e0f2f4;
+    --sol: #d98e3d;
+    --sol-fraco: #faf0df;
+    --chuva: #3a6ea8;
+    --linha: #dde8ea;
+    --branco: #ffffff;
+    --sombra: 0 1px 2px rgba(10,30,35,0.04), 0 8px 24px rgba(10,30,35,0.07);
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cli-page *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  .cli-page a{ color: inherit; }
+
+  .cli-page .encontro{
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 90% 50% at 88% -8%, var(--azul-neblina), transparent 60%),
+      radial-gradient(ellipse 70% 45% at -5% 105%, var(--sol-fraco), transparent 55%),
+      var(--fundo);
+  }
+
+  .cli-page .cli-main{ max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  .cli-page header.hero{ max-width: 900px; margin: 0 auto; padding: 72px 24px 40px; }
+  .cli-page .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--azul);
+    display:flex; align-items:center; gap:10px;
+    font-weight: 500;
+  }
+  .cli-page .eyebrow::before{
+    content:'';
+    width:7px; height:7px; border-radius:50%;
+    background: var(--azul);
+    box-shadow: 0 0 0 0 rgba(14,124,134,0.5);
+    animation: pulso 2.4s ease-out infinite;
+  }
+  @keyframes pulso{
+    0%{ box-shadow: 0 0 0 0 rgba(14,124,134,0.45); }
+    70%{ box-shadow: 0 0 0 8px rgba(14,124,134,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(14,124,134,0); }
+  }
+
+  .cli-page h1{
+    font-family:'Fraunces', serif;
+    font-weight: 360;
+    font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+    line-height: 0.98;
+    margin: 16px 0 6px;
+    letter-spacing: -0.01em;
+    color: var(--azul-forte);
+  }
+  .cli-page h1 em{ font-style: italic; font-weight: 620; color: var(--sol); }
+  .cli-page .sub{ max-width: 62ch; color: var(--tinta-fraca); font-size: 16px; line-height: 1.7; margin-top: 14px; }
+
+  .cli-page .stats-abertura{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin: 32px 0 0;
+  }
+  .cli-page .stat-abertura{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: var(--sombra);
+    text-align: center;
+  }
+  .cli-page .stat-abertura .numero{
+    font-family:'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--azul-forte);
+  }
+  .cli-page .stat-abertura .rotulo{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-fraca);
+    margin-top: 4px;
+  }
+
+  .cli-page section.bloco{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 24px;
+    border-top: 1px solid var(--linha);
+  }
+  .cli-page section.bloco:first-of-type{ border-top: none; }
+
+  .cli-page .reveal{
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .cli-page .reveal.visivel{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cli-page .secao-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--azul);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .cli-page h2{
+    font-family:'Fraunces', serif;
+    font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+    font-weight: 500;
+    color: var(--azul-forte);
+    margin: 0 0 14px;
+  }
+  .cli-page .texto-bloco{
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--tinta);
+    max-width: 66ch;
+  }
+  .cli-page .texto-bloco p{ margin: 0 0 14px; }
+  .cli-page .texto-bloco p:last-child{ margin-bottom: 0; }
+
+  .cli-page .abas{ display:flex; gap: 8px; margin: 24px 0 20px; flex-wrap: wrap; }
+  .cli-page .aba{
+    all: unset;
+    cursor: pointer;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--linha);
+    color: var(--tinta-fraca);
+    background: var(--branco);
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .cli-page .aba:hover{ border-color: var(--azul); color: var(--tinta); }
+  .cli-page .aba.ativa{ background: var(--azul-forte); border-color: var(--azul-forte); color: #fff; }
+
+  .cli-page .card{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 18px;
+    padding: 24px 26px;
+    box-shadow: var(--sombra);
+  }
+
+  .cli-page .grafico-mensal{ width: 100%; height: auto; display:block; }
+  .cli-page .barra-mes{ fill: var(--azul); transition: fill 0.15s ease; }
+  .cli-page .barra-mes:hover{ fill: var(--sol); }
+  .cli-page .eixo-label{ font-family:'JetBrains Mono', monospace; font-size: 10px; fill: var(--tinta-fraca); }
+  .cli-page .valor-label{ font-family:'JetBrains Mono', monospace; font-size: 9.5px; fill: var(--tinta-fraca); }
+
+  .cli-page .calendario-form{
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: end;
+    margin-bottom: 24px;
+  }
+  .cli-page .campo-select label{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .cli-page select{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--linha);
+    background: var(--branco);
+    color: var(--tinta);
+    min-width: 160px;
+  }
+  .cli-page .btn-hoje{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--azul);
+    color: var(--azul-forte);
+    background: var(--azul-neblina);
+    cursor: pointer;
+  }
+  .cli-page .btn-hoje:hover{ background: var(--azul); color: #fff; }
+
+  .cli-page .grid-dados{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .cli-page .dado{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--sombra);
+  }
+  .cli-page .dado .rotulo{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .cli-page .dado .valor{
+    font-family:'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--tinta);
+  }
+  .cli-page .dado .valor .unidade{ font-size: 12px; color: var(--tinta-fraca); font-family:'Space Grotesk', sans-serif; }
+  .cli-page .dado .valor-sub{ font-size: 11.5px; color: var(--tinta-fraca); margin-top: 4px; }
+  .cli-page .seta-vento{ display:inline-block; transition: transform 0.3s ease; }
+
+  .cli-page .cards-extremos{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .cli-page .card-extremo{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--sombra);
+  }
+  .cli-page .card-extremo .rotulo{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sol);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .cli-page .card-extremo .valor{
+    font-family:'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--azul-forte);
+  }
+  .cli-page .card-extremo .data{ font-size: 12.5px; color: var(--tinta-fraca); margin-top: 6px; }
+
+  .cli-page .pergunta{
+    background: var(--azul-neblina);
+    border: 1px solid rgba(14,124,134,0.25);
+    border-radius: 18px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+  }
+  .cli-page .pergunta h3{
+    font-family:'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--azul-forte);
+    margin: 0 0 10px;
+  }
+  .cli-page .pergunta p{ font-size: 14.5px; line-height: 1.7; color: var(--tinta); margin: 0; }
+  .cli-page .pergunta strong{ color: var(--azul-forte); }
+
+  .cli-page .carregando, .cli-page .erro{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--tinta-fraca);
+    padding: 40px 0;
+  }
+  .cli-page .erro{ color: var(--sol); }
+
+  .cli-page footer{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 24px 60px;
+    font-size: 12px;
+    color: var(--tinta-fraca);
+    border-top: 1px solid var(--linha);
+  }
+  .cli-page .atualizar{
+    background: var(--branco);
+    border: 1px solid var(--linha);
+    color: var(--tinta);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: var(--sombra);
+  }
+  .cli-page .atualizar:hover{ border-color: var(--azul); }
+  .cli-page a:focus-visible, .cli-page button:focus-visible, .cli-page select:focus-visible{
+    outline: 2px solid var(--azul);
+    outline-offset: 2px;
+  }
+  .cli-page .legenda{ display:flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: var(--tinta-fraca); margin-bottom: 10px; }
+  .cli-page .legenda > span{ display:inline-flex; align-items:center; gap: 8px; }
+  .cli-page .amostra-coluna{ display:inline-block; width: 12px; height: 14px; background: var(--chuva); border-radius: 3px 3px 0 0; }
+  .cli-page .amostra-media{ display:inline-block; width: 18px; height: 2px; background: var(--tinta); }
+  .cli-page .area-grafico{ position: relative; }
+  .cli-page .grafico-chuva{ width: 100%; height: auto; display:block; overflow: visible; }
+  .cli-page .grafico-chuva .linha-grade{ stroke: var(--linha); stroke-width: 1; }
+  .cli-page .grafico-chuva .linha-base{ stroke: #b9c8cc; stroke-width: 1; }
+  .cli-page .grafico-chuva .coluna{ fill: var(--chuva); transition: opacity 0.15s ease; }
+  .cli-page .grafico-chuva .coluna.parcial{ fill-opacity: 0.45; }
+  .cli-page .grafico-chuva .marca-media{ stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; }
+  .cli-page .grafico-chuva .aguardando{ font-family:'JetBrains Mono', monospace; font-size: 9.5px; fill: var(--tinta-fraca); }
+  .cli-page .grafico-chuva .alvo{ fill: transparent; cursor: pointer; }
+  .cli-page .grafico-chuva .mes:focus{ outline: none; }
+  .cli-page .grafico-chuva .mes.ativo .alvo{ fill: rgba(58,110,168,0.06); }
+  .cli-page .eixo-label{ font-family:'JetBrains Mono', monospace; font-size: 10.5px; fill: var(--tinta-fraca); }
+  .cli-page .dica{
+    position: absolute; pointer-events: none; z-index: 2;
+    background: var(--branco); border: 1px solid var(--linha); border-radius: 10px;
+    box-shadow: var(--sombra); padding: 10px 12px; font-size: 13px; min-width: 190px;
+  }
+  .cli-page .dica strong{ display:block; margin-bottom: 6px; text-transform: capitalize; }
+  .cli-page .linha-dica{ display:flex; justify-content: space-between; gap: 14px; }
+  .cli-page .linha-dica span{ color: var(--tinta-fraca); }
+  .cli-page .linha-dica b{ font-family:'JetBrains Mono', monospace; font-weight: 500; }
+  .cli-page .nota-dica{ font-size: 12px; color: var(--tinta-fraca); margin-top: 4px; }
+  .cli-page .tabela-dados{ margin-top: 18px; font-size: 13.5px; }
+  .cli-page .tabela-dados summary{ cursor: pointer; color: var(--azul-forte); font-weight: 500; }
+  .cli-page .tabela-dados table{ width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .cli-page .tabela-dados th, .cli-page .tabela-dados td{ text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--linha); }
+  .cli-page .tabela-dados th:first-child, .cli-page .tabela-dados td:first-child{ text-align: left; }
+  .cli-page .tabela-dados td{ font-family:'JetBrains Mono', monospace; font-size: 12.5px; }
+  .cli-page .tabela-dados td:first-child{ font-family:'Space Grotesk', sans-serif; font-size: 13.5px; text-transform: capitalize; }
+  .cli-page .nota-tabela{ font-size: 12px; color: var(--tinta-fraca); margin: 8px 0 0; }
+  .cli-page footer .back-link{ display:inline-block; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="menu-rail" aria-label="Seções do site">
+        <a href="../index.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="menu-rotulo">Home</span>
+        </a>
+        <a href="../projetos.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="menu-rotulo">Projetos</span>
+        </a>
+        <a href="../artigos-interativos.html" class="menu-icone active">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M9.5 11h6M9.5 15h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span class="menu-rotulo">Artigos</span>
+        </a>
+        <a href="../estudos.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5.5c3-1.2 6.2-1 9 1 2.8-2 6-2.2 9-1V19c-3-1.2-6.2-1-9 1-2.8-2-6-2.2-9-1z M12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="menu-rotulo">Estudos</span>
+        </a>
+        <a href="../jogos.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 11v3M6 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="12.5" r="1.2" fill="currentColor"/></svg>
+          <span class="menu-rotulo">Jogos</span>
+        </a>
+        <a href="../sobre.html" class="menu-icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 21c1-4 3.8-6 7.5-6s6.5 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="menu-rotulo">Sobre mim</span>
+        </a>
+      </nav>
+      <div class="menu-painel">
+        <a href="../index.html" class="brand">
+          Nevoeiro
+          <span class="brand-tagline">Um espaço para pensar, estudar e criar</span>
+        </a>
+        <nav class="menu-secao" aria-label="Artigos Interativos">
+          <a href="../artigos-interativos.html" class="menu-titulo">Artigos Interativos</a>
+          <a href="../artigos/clima-manaus-historia.html">Clima de Manaus — História em Dados</a>
+          <a href="../artigos/precipitacao-manaus.html" class="active" aria-current="page">Precipitação em Manaus/AM</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content cli-content">
+      <div class="cli-page">
+        <div class="encontro"></div>
+
+        <header class="hero">
+          <div class="eyebrow">Manaus, Amazonas — estação automática A101 (INMET)</div>
+          <h1>Precipitação<br><em>em Manaus/AM</em></h1>
+          <p class="sub">
+            Quanto choveu em Manaus em cada mês do ano, medido hora a hora pela estação automática do INMET,
+            comparado com a média dos anos anteriores.
+          </p>
+        </header>
+
+        <section class="bloco" id="secaoMensal">
+          <div class="secao-eyebrow">Chuva mês a mês</div>
+          <h2 id="tituloGrafico">Chuva mensal em Manaus</h2>
+          <div class="texto-bloco">
+            <p id="resumoGrafico">Carregando dados…</p>
+          </div>
+          <div class="card">
+            <div class="legenda" id="legenda" aria-hidden="true">
+              <span><i class="amostra-coluna"></i><span id="legendaAno">Ano corrente</span></span>
+              <span><i class="amostra-media"></i><span id="legendaMedia">Média histórica</span></span>
+            </div>
+            <div class="area-grafico">
+              <div id="graficoChuva"></div>
+              <div class="dica" id="dica" role="status" hidden></div>
+            </div>
+            <details class="tabela-dados">
+              <summary>Ver os números em tabela</summary>
+              <div id="tabelaChuva"></div>
+            </details>
+          </div>
+        </section>
+
+        <footer>
+          Dados horários do <a href="https://portal.inmet.gov.br/dadoshistoricos" target="_blank" rel="noopener">INMET</a> — estação automática A101 (Manaus).
+          O INMET publica os dados com alguns meses de atraso; meses ainda não publicados aparecem como “pendente”.
+          <br>
+          <a class="back-link" href="../artigos-interativos.html">← Voltar para Artigos Interativos</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+<script id="dados-precipitacao" type="application/json">
+{"atualizadoEm":"2026-12-04T06:53:52.213Z","periodo":{"de":2000,"ate":2026},"ultimoDiaComDado":"2026-10-31","climatologiaMensal":[{"mes":1,"tempMedia":27,"tempDesvioPadrao":1.4,"tempMaxMedia":31.5,"tempMinMedia":24.2,"chuvaMediaMensal":239.6,"umidadeMedia":79.8,"umidadeDesvioPadrao":7.3,"ventoVelMedia":1.4},{"mes":2,"tempMedia":26.8,"tempDesvioPadrao":1.3,"tempMaxMedia":31.3,"tempMinMedia":24.1,"chuvaMediaMensal":248.4,"umidadeMedia":81,"umidadeDesvioPadrao":7,"ventoVelMedia":1.4},{"mes":3,"tempMedia":26.8,"tempDesvioPadrao":1.3,"tempMaxMedia":31.2,"tempMinMedia":24.1,"chuvaMediaMensal":309.8,"umidadeMedia":81.9,"umidadeDesvioPadrao":6.5,"ventoVelMedia":1.3},{"mes":4,"tempMedia":26.9,"tempDesvioPadrao":1.1,"tempMaxMedia":31.3,"tempMinMedia":24.1,"chuvaMediaMensal":270.2,"umidadeMedia":82.4,"umidadeDesvioPadrao":5.3,"ventoVelMedia":1.2},{"mes":5,"tempMedia":27.1,"tempDesvioPadrao":1.1,"tempMaxMedia":31.3,"tempMinMedia":24.3,"chuvaMediaMensal":205.9,"umidadeMedia":81.5,"umidadeDesvioPadrao":5.7,"ventoVelMedia":1.2},{"mes":6,"tempMedia":27.4,"tempDesvioPadrao":1.3,"tempMaxMedia":31.8,"tempMinMedia":24.1,"chuvaMediaMensal":110,"umidadeMedia":77.4,"umidadeDesvioPadrao":6.9,"ventoVelMedia":1.2},{"mes":7,"tempMedia":28,"tempDesvioPadrao":1.4,"tempMaxMedia":32.5,"tempMinMedia":24.4,"chuvaMediaMensal":67.9,"umidadeMedia":72.3,"umidadeDesvioPadrao":7.9,"ventoVelMedia":1.3},{"mes":8,"tempMedia":28.9,"tempDesvioPadrao":1.6,"tempMaxMedia":33.9,"tempMinMedia":24.9,"chuvaMediaMensal":42.1,"umidadeMedia":67.8,"umidadeDesvioPadrao":8.8,"ventoVelMedia":1.4},{"mes":9,"tempMedia":29.1,"tempDesvioPadrao":1.8,"tempMaxMedia":34.4,"tempMinMedia":25.1,"chuvaMediaMensal":71.6,"umidadeMedia":68,"umidadeDesvioPadrao":9.7,"ventoVelMedia":1.4},{"mes":10,"tempMedia":28.8,"tempDesvioPadrao":1.9,"tempMaxMedia":34,"tempMinMedia":25,"chuvaMediaMensal":111.8,"umidadeMedia":70.6,"umidadeDesvioPadrao":9.4,"ventoVelMedia":1.4},{"mes":11,"tempMedia":28.2,"tempDesvioPadrao":1.6,"tempMaxMedia":33.1,"tempMinMedia":24.8,"chuvaMediaMensal":175.3,"umidadeMedia":74.9,"umidadeDesvioPadrao":8,"ventoVelMedia":1.3},{"mes":12,"tempMedia":27.4,"tempDesvioPadrao":1.5,"tempMaxMedia":32,"tempMinMedia":24.4,"chuvaMediaMensal":228.9,"umidadeMedia":78.9,"umidadeDesvioPadrao":7.6,"ventoVelMedia":1.3}],"serieMensal":[{"ano":2000,"mes":5,"chuvaTotal":50.4,"diasComDado":21},{"ano":2000,"mes":6,"chuvaTotal":48.0,"diasComDado":30},{"ano":2000,"mes":7,"chuvaTotal":107.2,"diasComDado":31},{"ano":2000,"mes":8,"chuvaTotal":58.8,"diasComDado":31},{"ano":2000,"mes":9,"chuvaTotal":191.8,"diasComDado":29},{"ano":2000,"mes":10,"chuvaTotal":49.0,"diasComDado":25},{"ano":2000,"mes":11,"chuvaTotal":181.0,"diasComDado":30},{"ano":2000,"mes":12,"chuvaTotal":52.2,"diasComDado":31},{"ano":2001,"mes":1,"chuvaTotal":80.0,"diasComDado":30},{"ano":2001,"mes":2,"chuvaTotal":104.8,"diasComDado":7},{"ano":2001,"mes":3,"chuvaTotal":223.2,"diasComDado":31},{"ano":2001,"mes":4,"chuvaTotal":178.6,"diasComDado":30},{"ano":2001,"mes":5,"chuvaTotal":200.4,"diasComDado":31},{"ano":2001,"mes":6,"chuvaTotal":158.6,"diasComDado":29},{"ano":2001,"mes":7,"chuvaTotal":7.4,"diasComDado":13},{"ano":2001,"mes":8,"chuvaTotal":15.4,"diasComDado":31},{"ano":2001,"mes":9,"chuvaTotal":79.8,"diasComDado":30},{"ano":2001,"mes":10,"chuvaTotal":185.0,"diasComDado":31},{"ano":2001,"mes":11,"chuvaTotal":53.0,"diasComDado":30},{"ano":2001,"mes":12,"chuvaTotal":71.2,"diasComDado":31},{"ano":2002,"mes":1,"chuvaTotal":308.2,"diasComDado":31},{"ano":2002,"mes":2,"chuvaTotal":54.0,"diasComDado":21},{"ano":2002,"mes":3,"chuvaTotal":110.4,"diasComDado":21},{"ano":2002,"mes":4,"chuvaTotal":321.0,"diasComDado":30},{"ano":2002,"mes":5,"chuvaTotal":258.2,"diasComDado":31},{"ano":2002,"mes":6,"chuvaTotal":151.6,"diasComDado":30},{"ano":2002,"mes":8,"chuvaTotal":0.0,"diasComDado":13},{"ano":2002,"mes":9,"chuvaTotal":62.4,"diasComDado":30},{"ano":2002,"mes":10,"chuvaTotal":124.2,"diasComDado":23},{"ano":2002,"mes":11,"chuvaTotal":46.0,"diasComDado":30},{"ano":2002,"mes":12,"chuvaTotal":169.4,"diasComDado":31},{"ano":2003,"mes":1,"chuvaTotal":60.2,"diasComDado":30},{"ano":2003,"mes":2,"chuvaTotal":106.8,"diasComDado":22},{"ano":2003,"mes":3,"chuvaTotal":109.2,"diasComDado":23},{"ano":2003,"mes":4,"chuvaTotal":1.8,"diasComDado":20},{"ano":2003,"mes":5,"chuvaTotal":14.0,"diasComDado":23},{"ano":2003,"mes":6,"chuvaTotal":11.0,"diasComDado":28},{"ano":2003,"mes":7,"chuvaTotal":0.0,"diasComDado":4},{"ano":2003,"mes":11,"chuvaTotal":1.8,"diasComDado":15},{"ano":2003,"mes":12,"chuvaTotal":1.2,"diasComDado":24},{"ano":2004,"mes":1,"chuvaTotal":4.8,"diasComDado":27},{"ano":2004,"mes":2,"chuvaTotal":20.4,"diasComDado":26},{"ano":2004,"mes":3,"chuvaTotal":304.2,"diasComDado":21},{"ano":2004,"mes":4,"chuvaTotal":222.6,"diasComDado":30},{"ano":2004,"mes":5,"chuvaTotal":310.0,"diasComDado":29},{"ano":2004,"mes":6,"chuvaTotal":124.4,"diasComDado":30},{"ano":2004,"mes":7,"chuvaTotal":48.0,"diasComDado":31},{"ano":2004,"mes":8,"chuvaTotal":114.6,"diasComDado":31},{"ano":2004,"mes":9,"chuvaTotal":59.2,"diasComDado":30},{"ano":2004,"mes":10,"chuvaTotal":33.8,"diasComDado":31},{"ano":2004,"mes":11,"chuvaTotal":11.4,"diasComDado":18},{"ano":2004,"mes":12,"chuvaTotal":2.0,"diasComDado":8},{"ano":2005,"mes":6,"chuvaTotal":18.2,"diasComDado":8},{"ano":2005,"mes":7,"chuvaTotal":52.4,"diasComDado":31},{"ano":2005,"mes":8,"chuvaTotal":17.6,"diasComDado":31},{"ano":2005,"mes":9,"chuvaTotal":48.4,"diasComDado":30},{"ano":2005,"mes":10,"chuvaTotal":71.0,"diasComDado":30},{"ano":2005,"mes":11,"chuvaTotal":199.0,"diasComDado":28},{"ano":2005,"mes":12,"chuvaTotal":284.4,"diasComDado":31},{"ano":2006,"mes":1,"chuvaTotal":217.0,"diasComDado":31},{"ano":2006,"mes":2,"chuvaTotal":209.4,"diasComDado":26},{"ano":2006,"mes":3,"chuvaTotal":253.2,"diasComDado":31},{"ano":2006,"mes":4,"chuvaTotal":230.4,"diasComDado":30},{"ano":2006,"mes":5,"chuvaTotal":320.2,"diasComDado":25},{"ano":2006,"mes":6,"chuvaTotal":79.0,"diasComDado":30},{"ano":2006,"mes":7,"chuvaTotal":68.2,"diasComDado":31},{"ano":2006,"mes":8,"chuvaTotal":17.0,"diasComDado":31},{"ano":2006,"mes":9,"chuvaTotal":33.2,"diasComDado":30},{"ano":2006,"mes":10,"chuvaTotal":62.6,"diasComDado":31},{"ano":2006,"mes":11,"chuvaTotal":276.4,"diasComDado":30},{"ano":2006,"mes":12,"chuvaTotal":300.8,"diasComDado":31},{"ano":2007,"mes":1,"chuvaTotal":372.6,"diasComDado":31},{"ano":2007,"mes":2,"chuvaTotal":133.4,"diasComDado":28},{"ano":2007,"mes":3,"chuvaTotal":334.6,"diasComDado":31},{"ano":2007,"mes":4,"chuvaTotal":321.6,"diasComDado":30},{"ano":2007,"mes":5,"chuvaTotal":154.0,"diasComDado":31},{"ano":2007,"mes":6,"chuvaTotal":96.4,"diasComDado":30},{"ano":2007,"mes":7,"chuvaTotal":114.0,"diasComDado":31},{"ano":2007,"mes":8,"chuvaTotal":122.6,"diasComDado":31},{"ano":2007,"mes":9,"chuvaTotal":67.6,"diasComDado":30},{"ano":2007,"mes":10,"chuvaTotal":49.2,"diasComDado":31},{"ano":2007,"mes":11,"chuvaTotal":191.8,"diasComDado":30},{"ano":2007,"mes":12,"chuvaTotal":317.4,"diasComDado":31},{"ano":2008,"mes":1,"chuvaTotal":374.4,"diasComDado":31},{"ano":2008,"mes":2,"chuvaTotal":287.8,"diasComDado":29},{"ano":2008,"mes":3,"chuvaTotal":496.6,"diasComDado":31},{"ano":2008,"mes":4,"chuvaTotal":330.6,"diasComDado":30},{"ano":2008,"mes":5,"chuvaTotal":252.4,"diasComDado":31},{"ano":2008,"mes":6,"chuvaTotal":193.4,"diasComDado":30},{"ano":2008,"mes":7,"chuvaTotal":77.2,"diasComDado":31},{"ano":2008,"mes":8,"chuvaTotal":0.0,"diasComDado":13},{"ano":2008,"mes":9,"chuvaTotal":10.0,"diasComDado":8},{"ano":2009,"mes":10,"chuvaTotal":0.6,"diasComDado":12},{"ano":2010,"mes":1,"chuvaTotal":11.8,"diasComDado":4},{"ano":2010,"mes":2,"chuvaTotal":328.8,"diasComDado":28},{"ano":2010,"mes":3,"chuvaTotal":179.0,"diasComDado":29},{"ano":2010,"mes":4,"chuvaTotal":284.6,"diasComDado":30},{"ano":2010,"mes":5,"chuvaTotal":148.2,"diasComDado":31},{"ano":2010,"mes":6,"chuvaTotal":105.2,"diasComDado":30},{"ano":2010,"mes":7,"chuvaTotal":101.0,"diasComDado":31},{"ano":2010,"mes":8,"chuvaTotal":39.4,"diasComDado":31},{"ano":2010,"mes":9,"chuvaTotal":24.6,"diasComDado":30},{"ano":2010,"mes":10,"chuvaTotal":109.4,"diasComDado":31},{"ano":2010,"mes":11,"chuvaTotal":128.4,"diasComDado":30},{"ano":2010,"mes":12,"chuvaTotal":243.6,"diasComDado":31},{"ano":2011,"mes":1,"chuvaTotal":205.0,"diasComDado":31},{"ano":2011,"mes":2,"chuvaTotal":404.8,"diasComDado":28},{"ano":2011,"mes":3,"chuvaTotal":296.8,"diasComDado":31},{"ano":2011,"mes":4,"chuvaTotal":451.4,"diasComDado":30},{"ano":2011,"mes":5,"chuvaTotal":197.2,"diasComDado":31},{"ano":2011,"mes":6,"chuvaTotal":108.2,"diasComDado":30},{"ano":2011,"mes":7,"chuvaTotal":19.6,"diasComDado":31},{"ano":2011,"mes":8,"chuvaTotal":51.8,"diasComDado":31},{"ano":2011,"mes":9,"chuvaTotal":38.0,"diasComDado":30},{"ano":2011,"mes":10,"chuvaTotal":253.4,"diasComDado":31},{"ano":2011,"mes":11,"chuvaTotal":241.6,"diasComDado":30},{"ano":2011,"mes":12,"chuvaTotal":182.8,"diasComDado":31},{"ano":2012,"mes":1,"chuvaTotal":340.0,"diasComDado":31},{"ano":2012,"mes":2,"chuvaTotal":278.6,"diasComDado":29},{"ano":2012,"mes":3,"chuvaTotal":243.4,"diasComDado":31},{"ano":2012,"mes":4,"chuvaTotal":180.4,"diasComDado":30},{"ano":2012,"mes":5,"chuvaTotal":157.8,"diasComDado":31},{"ano":2012,"mes":6,"chuvaTotal":77.2,"diasComDado":30},{"ano":2012,"mes":7,"chuvaTotal":78.0,"diasComDado":31},{"ano":2012,"mes":8,"chuvaTotal":32.4,"diasComDado":31},{"ano":2012,"mes":9,"chuvaTotal":73.8,"diasComDado":30},{"ano":2012,"mes":10,"chuvaTotal":143.6,"diasComDado":31},{"ano":2012,"mes":11,"chuvaTotal":288.0,"diasComDado":30},{"ano":2012,"mes":12,"chuvaTotal":238.4,"diasComDado":31},{"ano":2013,"mes":1,"chuvaTotal":272.4,"diasComDado":31},{"ano":2013,"mes":2,"chuvaTotal":292.6,"diasComDado":28},{"ano":2013,"mes":3,"chuvaTotal":345.4,"diasComDado":31},{"ano":2013,"mes":4,"chuvaTotal":363.8,"diasComDado":30},{"ano":2013,"mes":5,"chuvaTotal":198.4,"diasComDado":31},{"ano":2013,"mes":6,"chuvaTotal":37.6,"diasComDado":26},{"ano":2013,"mes":7,"chuvaTotal":126.2,"diasComDado":31},{"ano":2013,"mes":8,"chuvaTotal":45.2,"diasComDado":31},{"ano":2013,"mes":9,"chuvaTotal":191.8,"diasComDado":30},{"ano":2013,"mes":10,"chuvaTotal":92.8,"diasComDado":31},{"ano":2013,"mes":11,"chuvaTotal":236.4,"diasComDado":30},{"ano":2013,"mes":12,"chuvaTotal":88.6,"diasComDado":31},{"ano":2014,"mes":1,"chuvaTotal":217.6,"diasComDado":31},{"ano":2014,"mes":2,"chuvaTotal":208.8,"diasComDado":28},{"ano":2014,"mes":3,"chuvaTotal":458.0,"diasComDado":31},{"ano":2014,"mes":4,"chuvaTotal":201.6,"diasComDado":30},{"ano":2014,"mes":5,"chuvaTotal":344.2,"diasComDado":31},{"ano":2014,"mes":6,"chuvaTotal":159.0,"diasComDado":30},{"ano":2014,"mes":7,"chuvaTotal":40.0,"diasComDado":31},{"ano":2014,"mes":8,"chuvaTotal":26.8,"diasComDado":31},{"ano":2014,"mes":9,"chuvaTotal":0.4,"diasComDado":30},{"ano":2014,"mes":10,"chuvaTotal":159.8,"diasComDado":31},{"ano":2014,"mes":11,"chuvaTotal":161.2,"diasComDado":30},{"ano":2014,"mes":12,"chuvaTotal":146.4,"diasComDado":31},{"ano":2015,"mes":1,"chuvaTotal":256.8,"diasComDado":31},{"ano":2015,"mes":2,"chuvaTotal":177.6,"diasComDado":28},{"ano":2015,"mes":3,"chuvaTotal":320.8,"diasComDado":31},{"ano":2015,"mes":4,"chuvaTotal":123.4,"diasComDado":30},{"ano":2015,"mes":5,"chuvaTotal":267.2,"diasComDado":31},{"ano":2015,"mes":6,"chuvaTotal":71.4,"diasComDado":30},{"ano":2015,"mes":7,"chuvaTotal":40.2,"diasComDado":31},{"ano":2015,"mes":8,"chuvaTotal":8.8,"diasComDado":31},{"ano":2015,"mes":9,"chuvaTotal":13.6,"diasComDado":30},{"ano":2015,"mes":10,"chuvaTotal":26.6,"diasComDado":31},{"ano":2015,"mes":11,"chuvaTotal":83.2,"diasComDado":30},{"ano":2015,"mes":12,"chuvaTotal":113.0,"diasComDado":31},{"ano":2016,"mes":1,"chuvaTotal":118.8,"diasComDado":31},{"ano":2016,"mes":2,"chuvaTotal":217.0,"diasComDado":29},{"ano":2016,"mes":3,"chuvaTotal":252.2,"diasComDado":31},{"ano":2016,"mes":4,"chuvaTotal":273.6,"diasComDado":30},{"ano":2016,"mes":5,"chuvaTotal":102.0,"diasComDado":31},{"ano":2016,"mes":6,"chuvaTotal":89.4,"diasComDado":30},{"ano":2016,"mes":7,"chuvaTotal":93.0,"diasComDado":31},{"ano":2016,"mes":8,"chuvaTotal":44.8,"diasComDado":31},{"ano":2016,"mes":9,"chuvaTotal":108.6,"diasComDado":30},{"ano":2016,"mes":10,"chuvaTotal":107.4,"diasComDado":31},{"ano":2016,"mes":11,"chuvaTotal":167.6,"diasComDado":30},{"ano":2016,"mes":12,"chuvaTotal":470.2,"diasComDado":31},{"ano":2017,"mes":1,"chuvaTotal":363.2,"diasComDado":31},{"ano":2017,"mes":2,"chuvaTotal":230.0,"diasComDado":28},{"ano":2017,"mes":3,"chuvaTotal":249.0,"diasComDado":31},{"ano":2017,"mes":4,"chuvaTotal":307.0,"diasComDado":30},{"ano":2017,"mes":5,"chuvaTotal":125.0,"diasComDado":31},{"ano":2017,"mes":6,"chuvaTotal":110.4,"diasComDado":30},{"ano":2017,"mes":7,"chuvaTotal":67.6,"diasComDado":31},{"ano":2017,"mes":8,"chuvaTotal":17.4,"diasComDado":31},{"ano":2017,"mes":9,"chuvaTotal":143.6,"diasComDado":30},{"ano":2017,"mes":10,"chuvaTotal":127.6,"diasComDado":31},{"ano":2017,"mes":11,"chuvaTotal":251.8,"diasComDado":30},{"ano":2017,"mes":12,"chuvaTotal":355.2,"diasComDado":31},{"ano":2018,"mes":1,"chuvaTotal":205.0,"diasComDado":31},{"ano":2018,"mes":2,"chuvaTotal":291.2,"diasComDado":28},{"ano":2018,"mes":3,"chuvaTotal":238.0,"diasComDado":31},{"ano":2018,"mes":4,"chuvaTotal":246.2,"diasComDado":30},{"ano":2018,"mes":5,"chuvaTotal":160.2,"diasComDado":31},{"ano":2018,"mes":6,"chuvaTotal":166.2,"diasComDado":30},{"ano":2018,"mes":7,"chuvaTotal":48.2,"diasComDado":31},{"ano":2018,"mes":8,"chuvaTotal":20.8,"diasComDado":31},{"ano":2018,"mes":9,"chuvaTotal":72.4,"diasComDado":30},{"ano":2018,"mes":10,"chuvaTotal":52.2,"diasComDado":31},{"ano":2018,"mes":11,"chuvaTotal":130.2,"diasComDado":30},{"ano":2018,"mes":12,"chuvaTotal":263.0,"diasComDado":31},{"ano":2019,"mes":1,"chuvaTotal":238.8,"diasComDado":31},{"ano":2019,"mes":2,"chuvaTotal":352.0,"diasComDado":28},{"ano":2019,"mes":3,"chuvaTotal":306.0,"diasComDado":31},{"ano":2019,"mes":4,"chuvaTotal":247.8,"diasComDado":30},{"ano":2019,"mes":5,"chuvaTotal":276.2,"diasComDado":31},{"ano":2019,"mes":6,"chuvaTotal":51.6,"diasComDado":30},{"ano":2019,"mes":7,"chuvaTotal":109.2,"diasComDado":31},{"ano":2019,"mes":8,"chuvaTotal":41.4,"diasComDado":31},{"ano":2019,"mes":9,"chuvaTotal":160.4,"diasComDado":30},{"ano":2019,"mes":10,"chuvaTotal":210.6,"diasComDado":31},{"ano":2019,"mes":11,"chuvaTotal":142.4,"diasComDado":30},{"ano":2019,"mes":12,"chuvaTotal":160.0,"diasComDado":31},{"ano":2020,"mes":1,"chuvaTotal":341.2,"diasComDado":31},{"ano":2020,"mes":2,"chuvaTotal":211.8,"diasComDado":29},{"ano":2020,"mes":3,"chuvaTotal":426.0,"diasComDado":31},{"ano":2020,"mes":4,"chuvaTotal":323.6,"diasComDado":30},{"ano":2020,"mes":5,"chuvaTotal":283.8,"diasComDado":31},{"ano":2020,"mes":6,"chuvaTotal":170.2,"diasComDado":30},{"ano":2020,"mes":7,"chuvaTotal":47.0,"diasComDado":31},{"ano":2020,"mes":8,"chuvaTotal":27.8,"diasComDado":31},{"ano":2020,"mes":9,"chuvaTotal":115.4,"diasComDado":30},{"ano":2020,"mes":10,"chuvaTotal":117.8,"diasComDado":31},{"ano":2020,"mes":11,"chuvaTotal":373.6,"diasComDado":30},{"ano":2020,"mes":12,"chuvaTotal":254.0,"diasComDado":31},{"ano":2021,"mes":1,"chuvaTotal":363.4,"diasComDado":30},{"ano":2021,"mes":2,"chuvaTotal":303.2,"diasComDado":28},{"ano":2021,"mes":3,"chuvaTotal":463.8,"diasComDado":31},{"ano":2021,"mes":4,"chuvaTotal":128.0,"diasComDado":30},{"ano":2021,"mes":5,"chuvaTotal":131.4,"diasComDado":31},{"ano":2021,"mes":6,"chuvaTotal":198.6,"diasComDado":30},{"ano":2021,"mes":7,"chuvaTotal":142.8,"diasComDado":31},{"ano":2021,"mes":8,"chuvaTotal":169.0,"diasComDado":31},{"ano":2021,"mes":9,"chuvaTotal":54.4,"diasComDado":30},{"ano":2021,"mes":10,"chuvaTotal":205.4,"diasComDado":31},{"ano":2021,"mes":11,"chuvaTotal":323.6,"diasComDado":30},{"ano":2021,"mes":12,"chuvaTotal":280.2,"diasComDado":31},{"ano":2022,"mes":1,"chuvaTotal":314.8,"diasComDado":31},{"ano":2022,"mes":2,"chuvaTotal":334.2,"diasComDado":28},{"ano":2022,"mes":3,"chuvaTotal":381.2,"diasComDado":31},{"ano":2022,"mes":4,"chuvaTotal":440.4,"diasComDado":30},{"ano":2022,"mes":5,"chuvaTotal":125.4,"diasComDado":31},{"ano":2022,"mes":6,"chuvaTotal":147.8,"diasComDado":30},{"ano":2022,"mes":7,"chuvaTotal":26.4,"diasComDado":31},{"ano":2022,"mes":8,"chuvaTotal":36.2,"diasComDado":31},{"ano":2022,"mes":9,"chuvaTotal":9.6,"diasComDado":30},{"ano":2022,"mes":10,"chuvaTotal":157.8,"diasComDado":31},{"ano":2022,"mes":11,"chuvaTotal":95.8,"diasComDado":30},{"ano":2022,"mes":12,"chuvaTotal":378.0,"diasComDado":31},{"ano":2023,"mes":1,"chuvaTotal":271.2,"diasComDado":31},{"ano":2023,"mes":2,"chuvaTotal":353.6,"diasComDado":28},{"ano":2023,"mes":3,"chuvaTotal":411.2,"diasComDado":31},{"ano":2023,"mes":4,"chuvaTotal":273.8,"diasComDado":30},{"ano":2023,"mes":5,"chuvaTotal":135.0,"diasComDado":31},{"ano":2023,"mes":6,"chuvaTotal":48.4,"diasComDado":30},{"ano":2023,"mes":7,"chuvaTotal":69.8,"diasComDado":31},{"ano":2023,"mes":8,"chuvaTotal":18.0,"diasComDado":31},{"ano":2023,"mes":9,"chuvaTotal":42.8,"diasComDado":30},{"ano":2023,"mes":10,"chuvaTotal":90.2,"diasComDado":31},{"ano":2023,"mes":11,"chuvaTotal":134.8,"diasComDado":30},{"ano":2023,"mes":12,"chuvaTotal":321.0,"diasComDado":31},{"ano":2024,"mes":1,"chuvaTotal":137.0,"diasComDado":31},{"ano":2024,"mes":2,"chuvaTotal":302.8,"diasComDado":29},{"ano":2024,"mes":3,"chuvaTotal":419.8,"diasComDado":31},{"ano":2024,"mes":4,"chuvaTotal":218.6,"diasComDado":30},{"ano":2024,"mes":5,"chuvaTotal":387.2,"diasComDado":31},{"ano":2024,"mes":6,"chuvaTotal":115.2,"diasComDado":30},{"ano":2024,"mes":7,"chuvaTotal":59.4,"diasComDado":31},{"ano":2024,"mes":8,"chuvaTotal":17.0,"diasComDado":31},{"ano":2024,"mes":9,"chuvaTotal":62.2,"diasComDado":30},{"ano":2024,"mes":10,"chuvaTotal":80.2,"diasComDado":31},{"ano":2024,"mes":11,"chuvaTotal":113.0,"diasComDado":30},{"ano":2024,"mes":12,"chuvaTotal":303.6,"diasComDado":31},{"ano":2025,"mes":1,"chuvaTotal":289.0,"diasComDado":31},{"ano":2025,"mes":2,"chuvaTotal":215.0,"diasComDado":28},{"ano":2025,"mes":3,"chuvaTotal":414.6,"diasComDado":31},{"ano":2025,"mes":4,"chuvaTotal":248.6,"diasComDado":30},{"ano":2025,"mes":5,"chuvaTotal":63.6,"diasComDado":31},{"ano":2025,"mes":6,"chuvaTotal":199.0,"diasComDado":30},{"ano":2025,"mes":7,"chuvaTotal":74.4,"diasComDado":31},{"ano":2025,"mes":8,"chuvaTotal":110.2,"diasComDado":31},{"ano":2025,"mes":9,"chuvaTotal":94.4,"diasComDado":30},{"ano":2025,"mes":10,"chuvaTotal":180.8,"diasComDado":31},{"ano":2025,"mes":11,"chuvaTotal":212.0,"diasComDado":28},{"ano":2025,"mes":12,"chuvaTotal":376.4,"diasComDado":31},{"ano":2026,"mes":1,"chuvaTotal":266.4,"diasComDado":31},{"ano":2026,"mes":2,"chuvaTotal":350.0,"diasComDado":28},{"ano":2026,"mes":3,"chuvaTotal":268.4,"diasComDado":31},{"ano":2026,"mes":4,"chuvaTotal":296.6,"diasComDado":30},{"ano":2026,"mes":5,"chuvaTotal":294.2,"diasComDado":31},{"ano":2026,"mes":6,"chuvaTotal":128.8,"diasComDado":30},{"ano":2026,"mes":7,"chuvaTotal":11.4,"diasComDado":31},{"ano":2026,"mes":8,"chuvaTotal":2.4,"diasComDado":31},{"ano":2026,"mes":9,"chuvaTotal":32.2,"diasComDado":30},{"ano":2026,"mes":10,"chuvaTotal":105.0,"diasComDado":31}]}
+</script>
+
+<script>
+const URL_DADOS = '../data/clima-historico-manaus.json';
+const MESES_CURTOS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS_NO_MES = [31,28,31,30,31,30,31,31,30,31,30,31];
+const COBERTURA_MINIMA = 0.8; // mês com menos de 80% dos dias medidos fica fora da média histórica
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function fmt(n, casas = 0){
+  return n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+}
+
+function dadosEmbutidos(){
+  try{
+    const obj = JSON.parse(document.getElementById('dados-precipitacao').textContent);
+    return (obj && obj.serieMensal) ? obj : null;
+  }catch(e){ return null; }
+}
+
+// Monta, a partir do JSON (completo ou enxuto), os 12 meses do ano mais recente e a média dos anos anteriores
+function prepararDados(dados){
+  const serie = dados.serieMensal;
+  const ano = Math.max(...serie.map(r => r.ano));
+  const meses = [];
+  for(let m = 1; m <= 12; m++){
+    const doAno = serie.find(r => r.ano === ano && r.mes === m);
+    const historicos = serie.filter(r => r.ano < ano && r.mes === m && r.diasComDado >= DIAS_NO_MES[m - 1] * COBERTURA_MINIMA);
+    const media = historicos.length ? historicos.reduce((s, r) => s + r.chuvaTotal, 0) / historicos.length : null;
+    const completo = doAno && doAno.diasComDado >= DIAS_NO_MES[m - 1] * COBERTURA_MINIMA;
+    meses.push({ mes: m, chuva: doAno ? doAno.chuvaTotal : null, dias: doAno ? doAno.diasComDado : 0, completo, media, anosMedia: historicos.length });
+  }
+  const anosHistoricos = [...new Set(serie.filter(r => r.ano < ano).map(r => r.ano))];
+  return { ano, meses, deAno: Math.min(...anosHistoricos), ateAno: Math.max(...anosHistoricos), ultimoDia: dados.ultimoDiaComDado };
+}
+
+function el(tag, attrs = {}, pai){
+  const e = document.createElementNS(SVG_NS, tag);
+  for(const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if(pai) pai.appendChild(e);
+  return e;
+}
+
+// coluna com topo arredondado (4px) e base reta
+function caminhoColuna(x, y, w, h){
+  const r = Math.min(4, h, w / 2);
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+
+function desenharGrafico(p){
+  const W = 760, H = 340, mE = 46, mD = 12, mT = 16, mB = 34;
+  const larguraPlot = W - mE - mD, alturaPlot = H - mT - mB;
+  const maxValor = Math.max(...p.meses.map(m => Math.max(m.chuva || 0, m.media || 0)));
+  const passo = maxValor > 300 ? 100 : 50;
+  const topo = Math.ceil(maxValor / passo) * passo;
+  const y = v => mT + alturaPlot - (v / topo) * alturaPlot;
+  const banda = larguraPlot / 12;
+  const larguraColuna = Math.min(24, banda * 0.5);
+
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafico-chuva', role: 'img',
+    'aria-label': `Gráfico de colunas da chuva mensal em Manaus em ${p.ano}, em milímetros` });
+
+  for(let v = 0; v <= topo; v += passo){
+    el('line', { x1: mE, x2: W - mD, y1: y(v), y2: y(v), class: v === 0 ? 'linha-base' : 'linha-grade' }, svg);
+    const t = el('text', { x: mE - 8, y: y(v) + 3.5, 'text-anchor': 'end', class: 'eixo-label' }, svg);
+    t.textContent = v === topo ? `${fmt(v)} mm` : fmt(v);
+  }
+
+  const dica = document.getElementById('dica');
+  const area = document.querySelector('.area-grafico');
+
+  p.meses.forEach((m, i) => {
+    const cx = mE + banda * i + banda / 2;
+    const g = el('g', { class: 'mes', tabindex: '0' }, svg);
+
+    if(m.chuva !== null){
+      const h = Math.max(0, y(0) - y(m.chuva));
+      el('path', { d: caminhoColuna(cx - larguraColuna / 2, y(m.chuva), larguraColuna, h), class: m.completo ? 'coluna' : 'coluna parcial' }, g);
+    }else{
+      const t = el('text', { x: cx, y: y(0) - 8, 'text-anchor': 'middle', class: 'aguardando' }, g);
+      t.textContent = 'pendente';
+    }
+    if(m.media !== null){
+      const meia = larguraColuna / 2 + 5;
+      el('line', { x1: cx - meia, x2: cx + meia, y1: y(m.media), y2: y(m.media), class: 'marca-media' }, g);
+    }
+    const rotulo = el('text', { x: cx, y: H - mB + 18, 'text-anchor': 'middle', class: 'eixo-label' }, g);
+    rotulo.textContent = MESES_CURTOS[i];
+
+    // alvo de hover maior que a coluna: a faixa inteira do mês
+    el('rect', { x: mE + banda * i, y: mT, width: banda, height: alturaPlot + mB, class: 'alvo' }, g);
+
+    const mostrar = () => {
+      let html = `<strong>${MESES[i]} de ${p.ano}</strong>`;
+      if(m.chuva !== null){
+        html += `<div class="linha-dica"><span>Choveu</span><b>${fmt(m.chuva, 1)} mm</b></div>`;
+        if(!m.completo) html += `<div class="nota-dica">mês parcial: ${m.dias} dias medidos</div>`;
+      }else{
+        html += `<div class="nota-dica">ainda não publicado pelo INMET</div>`;
+      }
+      if(m.media !== null){
+        html += `<div class="linha-dica"><span>Média ${p.deAno}–${p.ateAno}</span><b>${fmt(m.media, 1)} mm</b></div>`;
+        if(m.chuva !== null && m.completo && m.media > 0){
+          const dif = (m.chuva / m.media - 1) * 100;
+          html += `<div class="nota-dica">${dif >= 0 ? `${fmt(dif)}% acima` : `${fmt(-dif)}% abaixo`} da média</div>`;
+        }
+      }
+      dica.innerHTML = html;
+      dica.hidden = false;
+      const caixa = area.getBoundingClientRect();
+      const escala = caixa.width / W;
+      const xPx = cx * escala;
+      const larguraDica = dica.offsetWidth;
+      const esquerda = Math.min(Math.max(xPx - larguraDica / 2, 0), caixa.width - larguraDica);
+      dica.style.left = `${esquerda}px`;
+      const topoMarca = Math.min(y(m.chuva || 0), m.media !== null ? y(m.media) : Infinity, y(0) - 20);
+      dica.style.top = `${Math.max(topoMarca * escala - dica.offsetHeight - 10, 0)}px`;
+      g.classList.add('ativo');
+    };
+    const esconder = () => { dica.hidden = true; g.classList.remove('ativo'); };
+    g.addEventListener('mouseenter', mostrar);
+    g.addEventListener('mouseleave', esconder);
+    g.addEventListener('focus', mostrar);
+    g.addEventListener('blur', esconder);
+  });
+
+  const alvo = document.getElementById('graficoChuva');
+  alvo.innerHTML = '';
+  alvo.appendChild(svg);
+}
+
+function desenharTabela(p){
+  const linhas = p.meses.map((m, i) => `
+    <tr>
+      <td>${MESES[i]}</td>
+      <td>${m.chuva !== null ? fmt(m.chuva, 1) + (m.completo ? '' : ' *') : 'pendente'}</td>
+      <td>${m.media !== null ? fmt(m.media, 1) : '—'}</td>
+    </tr>`).join('');
+  document.getElementById('tabelaChuva').innerHTML = `
+    <table>
+      <thead><tr><th>Mês</th><th>${p.ano} (mm)</th><th>Média ${p.deAno}–${p.ateAno} (mm)</th></tr></thead>
+      <tbody>${linhas}</tbody>
+    </table>
+    ${p.meses.some(m => m.chuva !== null && !m.completo) ? '<p class="nota-tabela">* mês parcial (menos de 80% dos dias medidos)</p>' : ''}`;
+}
+
+function desenharResumo(p){
+  const medidos = p.meses.filter(m => m.chuva !== null);
+  const total = medidos.reduce((s, m) => s + m.chuva, 0);
+  const mediaMesmosMeses = medidos.reduce((s, m) => s + (m.media || 0), 0);
+  const ultimo = medidos[medidos.length - 1];
+  const dataFim = p.ultimoDia ? p.ultimoDia.split('-').reverse().join('/') : `fim de ${MESES[ultimo.mes - 1]}`;
+  const dif = mediaMesmosMeses > 0 ? (total / mediaMesmosMeses - 1) * 100 : null;
+  document.getElementById('tituloGrafico').textContent = `Chuva mensal em Manaus, ${p.ano}`;
+  document.getElementById('legendaAno').textContent = `Chuva em ${p.ano}`;
+  document.getElementById('legendaMedia').textContent = `Média ${p.deAno}–${p.ateAno}`;
+  document.getElementById('resumoGrafico').innerHTML =
+    `De janeiro até ${dataFim}, choveu <strong>${fmt(total)} mm</strong> em Manaus` +
+    (dif !== null ? ` — ${fmt(Math.abs(dif))}% ${dif >= 0 ? 'acima' : 'abaixo'} da média histórica para os mesmos meses (${fmt(mediaMesmosMeses)} mm).` : '.') +
+    ` Passe o mouse ou toque numa coluna para ver os detalhes.`;
+}
+
+function renderizar(dados){
+  const p = prepararDados(dados);
+  desenharResumo(p);
+  desenharGrafico(p);
+  desenharTabela(p);
+}
+
+async function carregar(){
+  let dados = dadosEmbutidos();
+  if(dados) renderizar(dados);
+  if(location.protocol !== 'file:'){
+    try{
+      const resp = await fetch(`${URL_DADOS}?t=${Date.now()}`);
+      if(resp.ok){
+        const frescos = await resp.json();
+        if(frescos.serieMensal){ dados = frescos; renderizar(dados); }
+      }
+    }catch(e){ console.error(e); }
+  }
+  if(!dados) document.getElementById('resumoGrafico').textContent = 'Não foi possível carregar os dados agora.';
+}
+
+carregar();
+</script>
+
+<script src="../js/nav.js?v=20261221"></script>
+<script data-goatcounter="https://nevoeiro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

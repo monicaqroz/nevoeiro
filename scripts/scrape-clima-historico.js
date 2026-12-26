@@ -14,6 +14,7 @@ const readline = require('readline');
 const DIR_CSVS = process.argv[2] || path.join(__dirname, '..', 'tmp-clima-historico');
 const ARQUIVO_DADOS = path.join(__dirname, '..', 'data', 'clima-historico-manaus.json');
 const PAGINA_EMBUTIDA = path.join(__dirname, '..', 'artigos', 'clima-manaus-historia.html');
+const PAGINA_PRECIPITACAO = path.join(__dirname, '..', 'artigos', 'precipitacao-manaus.html');
 
 // Colunas do CSV horário do INMET (mesma ordem desde 2001; datas e o
 // separador de "sem dado" mudam de formato entre anos, tratados abaixo)
@@ -229,6 +230,31 @@ function construirClimatologiaMensal(diasPorAno) {
   return resultado;
 }
 
+// Chuva total de cada mês de cada ano (soma dos dias com leitura de precipitação)
+function construirSerieMensal(diasPorAno) {
+  const resultado = [];
+  for (const ano of [...diasPorAno.keys()].sort((a, b) => a - b)) {
+    for (let mes = 1; mes <= 12; mes++) {
+      const comChuva = diasPorAno.get(ano).filter((d) => d.mes === mes && d.chuva !== null);
+      if (!comChuva.length) continue;
+      resultado.push({ ano, mes, chuvaTotal: arredonda(comChuva.reduce((s, d) => s + d.chuva, 0)), diasComDado: comChuva.length });
+    }
+  }
+  return resultado;
+}
+
+function ultimoDiaComDado(diasPorAno) {
+  let ultimo = null;
+  for (const dias of diasPorAno.values()) {
+    for (const d of dias) {
+      if (d.chuva === null) continue;
+      const iso = `${d.ano}-${String(d.mes).padStart(2, '0')}-${String(d.dia).padStart(2, '0')}`;
+      if (!ultimo || iso > ultimo) ultimo = iso;
+    }
+  }
+  return ultimo;
+}
+
 // Anos com falhas grandes (ex: 2000, ano de fundação; 2009, estação parada; ano corrente
 // ainda em andamento) ficam fora dos recordes anuais e da tendência
 const DIAS_MINIMOS_ANO_COMPLETO = 300;
@@ -298,6 +324,7 @@ async function main() {
   const climatologiaDiaria = construirClimatologiaDiaria(diasPorAno);
   const serieAnual = construirSerieAnual(diasPorAno);
   const climatologiaMensal = construirClimatologiaMensal(diasPorAno);
+  const serieMensal = construirSerieMensal(diasPorAno);
   const recordes = construirRecordes(diasPorAno, serieAnual);
   const tendencia = construirTendencia(serieAnual);
 
@@ -306,9 +333,11 @@ async function main() {
     fonte: 'https://portal.inmet.gov.br/dadoshistoricos (estação automática A101, Manaus)',
     referencia: `Dados horários da estação automática de Manaus (A101, fundada em 09/05/2000), ${serieAnual[0]?.ano}–${serieAnual[serieAnual.length - 1]?.ano}`,
     periodo: { de: serieAnual[0]?.ano, ate: serieAnual[serieAnual.length - 1]?.ano },
+    ultimoDiaComDado: ultimoDiaComDado(diasPorAno),
     climatologiaDiaria,
     serieAnual,
     climatologiaMensal,
+    serieMensal,
     recordes,
     tendencia,
   };
@@ -325,6 +354,19 @@ async function main() {
       console.log(`Atualizado: ${PAGINA_EMBUTIDA}`);
     } else {
       console.warn(`Aviso: marcador "dados-clima-historico" não encontrado em ${PAGINA_EMBUTIDA}, pulando.`);
+    }
+  }
+
+  // Artigo de precipitação: embute só o necessário pro gráfico mensal (a página também busca o JSON completo online)
+  if (fs.existsSync(PAGINA_PRECIPITACAO)) {
+    const html = fs.readFileSync(PAGINA_PRECIPITACAO, 'utf8');
+    const marcador = /(<script id="dados-precipitacao" type="application\/json">\n)([\s\S]*?)(\n<\/script>)/;
+    const enxuto = { atualizadoEm: resultado.atualizadoEm, periodo: resultado.periodo, ultimoDiaComDado: resultado.ultimoDiaComDado, climatologiaMensal, serieMensal };
+    if (marcador.test(html)) {
+      fs.writeFileSync(PAGINA_PRECIPITACAO, html.replace(marcador, (_, abre, _c, fecha) => abre + JSON.stringify(enxuto) + fecha), 'utf8');
+      console.log(`Atualizado: ${PAGINA_PRECIPITACAO}`);
+    } else {
+      console.warn(`Aviso: marcador "dados-precipitacao" não encontrado em ${PAGINA_PRECIPITACAO}, pulando.`);
     }
   }
 }

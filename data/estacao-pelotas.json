@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-26T22:06:07.953Z",
+  "atualizadoEm": "2026-12-27T06:03:27.017Z",
   "fonte": "https://aviationweather.gov/data/metar",
   "estacao": {
     "icao": "SBPK",
@@ -9,58 +9,24 @@
     "elevacaoM": 17
   },
   "atual": {
-    "hora": "2026-12-26T22:00:00Z",
-    "tempC": 26,
-    "orvalhoC": 22,
-    "umidade": 79,
-    "ventoGraus": 210,
-    "ventoKmh": 11,
-    "pressaoHpa": 1008,
+    "hora": "2026-12-27T00:00:00Z",
+    "tempC": 22,
+    "orvalhoC": 21,
+    "umidade": 94,
+    "ventoGraus": 110,
+    "ventoKmh": 13,
+    "pressaoHpa": 1010,
     "visibilidadeKm": 9.7,
-    "cobertura": "FEW",
-    "tetoM": 914,
+    "cobertura": "CAVOK",
+    "tetoM": null,
     "categoriaVoo": "VFR",
     "chovendo": false,
     "chuvaNaEstacao": false,
     "condicao": null,
-    "raw": "METAR SBPK 262200Z 21006KT 9999 FEW030 26/22 Q1008"
+    "raw": "METAR SBPK 270000Z 11007KT CAVOK 22/21 Q1010"
   },
   "diasSemChuva": 0,
   "historico": [
-    {
-      "hora": "2026-11-26T22:00:00Z",
-      "tempC": 20,
-      "orvalhoC": 13,
-      "umidade": 64,
-      "ventoGraus": 110,
-      "ventoKmh": 19,
-      "pressaoHpa": 1022,
-      "visibilidadeKm": 9.7,
-      "cobertura": "CAVOK",
-      "tetoM": null,
-      "categoriaVoo": "VFR",
-      "chovendo": false,
-      "chuvaNaEstacao": false,
-      "condicao": null,
-      "raw": "METAR SBPK 262200Z 11010KT CAVOK 20/13 Q1022"
-    },
-    {
-      "hora": "2026-11-26T23:00:00Z",
-      "tempC": 19,
-      "orvalhoC": 13,
-      "umidade": 68,
-      "ventoGraus": 120,
-      "ventoKmh": 7,
-      "pressaoHpa": 1022,
-      "visibilidadeKm": 9.7,
-      "cobertura": "CAVOK",
-      "tetoM": null,
-      "categoriaVoo": "VFR",
-      "chovendo": false,
-      "chuvaNaEstacao": false,
-      "condicao": null,
-      "raw": "METAR SBPK 262300Z 12004KT CAVOK 19/13 Q1022"
-    },
     {
       "hora": "2026-11-27T00:00:00Z",
       "tempC": 18,
@@ -7948,6 +7914,40 @@
       "chuvaNaEstacao": false,
       "condicao": null,
       "raw": "METAR SBPK 262200Z 21006KT 9999 FEW030 26/22 Q1008"
+    },
+    {
+      "hora": "2026-12-26T23:00:00Z",
+      "tempC": 24,
+      "orvalhoC": 21,
+      "umidade": 83,
+      "ventoGraus": 170,
+      "ventoKmh": 6,
+      "pressaoHpa": 1009,
+      "visibilidadeKm": 9.7,
+      "cobertura": "CAVOK",
+      "tetoM": null,
+      "categoriaVoo": "VFR",
+      "chovendo": false,
+      "chuvaNaEstacao": false,
+      "condicao": null,
+      "raw": "METAR SBPK 262300Z 17003KT CAVOK 24/21 Q1009"
+    },
+    {
+      "hora": "2026-12-27T00:00:00Z",
+      "tempC": 22,
+      "orvalhoC": 21,
+      "umidade": 94,
+      "ventoGraus": 110,
+      "ventoKmh": 13,
+      "pressaoHpa": 1010,
+      "visibilidadeKm": 9.7,
+      "cobertura": "CAVOK",
+      "tetoM": null,
+      "categoriaVoo": "VFR",
+      "chovendo": false,
+      "chuvaNaEstacao": false,
+      "condicao": null,
+      "raw": "METAR SBPK 270000Z 11007KT CAVOK 22/21 Q1010"
     }
   ]
 }

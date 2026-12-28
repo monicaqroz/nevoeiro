@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-27T15:47:52.865Z",
+  "atualizadoEm": "2026-12-28T19:38:01.301Z",
   "totalVisitantes": 914,
   "porDia": [
     {
@@ -247,17 +247,17 @@
     {
       "caminho": "/index.html",
       "titulo": "Nevoeiro",
-      "visitantes": 112
+      "visitantes": 114
     },
     {
       "caminho": "/projetos/manaus-estacao.html",
       "titulo": "Clima em Manaus — Estação — Nevoeiro",
-      "visitantes": 106
+      "visitantes": 108
     },
     {
       "caminho": "/projetos.html",
       "titulo": "Projetos — Nevoeiro",
-      "visitantes": 97
+      "visitantes": 99
     },
     {
       "caminho": "/projetos/manaus-tempo.html",
@@ -270,14 +270,14 @@
       "visitantes": 49
     },
     {
-      "caminho": "/projetos/manaus-rio.html",
-      "titulo": "Nível do Rio Negro — Nevoeiro",
+      "caminho": "/projetos/pelotas-estacao.html",
+      "titulo": "Clima em Pelotas — Estação — Nevoeiro",
       "visitantes": 39
     },
     {
-      "caminho": "/projetos/pelotas-estacao.html",
-      "titulo": "Clima em Pelotas — Estação — Nevoeiro",
-      "visitantes": 37
+      "caminho": "/projetos/manaus-rio.html",
+      "titulo": "Nível do Rio Negro — Nevoeiro",
+      "visitantes": 39
     },
     {
       "caminho": "/projetos/sismos-america-sul.html",
@@ -287,7 +287,7 @@
     {
       "caminho": "/sobre.html",
       "titulo": "Sobre mim — Nevoeiro",
-      "visitantes": 35
+      "visitantes": 36
     },
     {
       "caminho": "/estatisticas.html",
@@ -321,16 +321,16 @@
       "visitantes": 5
     },
     {
+      "nome": "Card: Clima em Pelotas — Estação",
+      "visitantes": 4
+    },
+    {
       "nome": "Card: Ecossistema Nevoeiro",
       "visitantes": 4
     },
     {
       "nome": "Campo Minado O clássico jogo de dedução, com quatro níveis de",
       "visitantes": 4
-    },
-    {
-      "nome": "Card: Clima em Pelotas — Estação",
-      "visitantes": 3
     },
     {
       "nome": "Estudos: Planner de Olimpíadas",
@@ -340,7 +340,7 @@
   "paises": [
     {
       "nome": "Brazil",
-      "visitantes": 926
+      "visitantes": 937
     },
     {
       "nome": "United States",
@@ -358,13 +358,17 @@
     },
     {
       "nome": "Amazonas",
-      "visitantes": 68
+      "visitantes": 69
+    },
+    {
+      "nome": "Rio Grande do Sul",
+      "visitantes": 10
     }
   ],
   "referencias": [
     {
       "nome": "Acesso direto",
-      "visitantes": 249
+      "visitantes": 251
     },
     {
       "nome": "Google",

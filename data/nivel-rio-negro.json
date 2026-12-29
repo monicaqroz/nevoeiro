@@ -1,12 +1,12 @@
 {
-  "atualizadoEm": "2026-12-28T23:43:03.579Z",
+  "atualizadoEm": "2026-12-29T21:07:41.278Z",
   "fonte": "https://portodemanaus.com.br/nivel-do-rio-negro/",
   "atual": {
-    "data": "2026-12-28",
-    "cota": 18.89,
+    "data": "2026-12-29",
+    "cota": 19.02,
     "situacao": "Enchendo",
-    "variacaoDiaCm": 11,
-    "variacaoAcumuladaM": 3.03
+    "variacaoDiaCm": 13,
+    "variacaoAcumuladaM": 3.16
   },
   "historico": [
     {
@@ -1663,6 +1663,11 @@
       "data": "2026-12-28",
       "cota": 18.89,
       "variacaoCm": 11
+    },
+    {
+      "data": "2026-12-29",
+      "cota": 19.02,
+      "variacaoCm": 13
     }
   ]
 }

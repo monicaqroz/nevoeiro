@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2027-01-01T23:52:43.105Z",
+  "atualizadoEm": "2027-01-02T06:49:26.227Z",
   "fonte": "https://aviationweather.gov/data/metar",
   "estacao": {
     "icao": "SBPK",
@@ -9,7 +9,7 @@
     "elevacaoM": 17
   },
   "atual": {
-    "hora": "2027-01-01T23:00:00Z",
+    "hora": "2027-01-02T00:00:00Z",
     "tempC": 21,
     "orvalhoC": 17,
     "umidade": 78,
@@ -17,33 +17,16 @@
     "ventoKmh": 11,
     "pressaoHpa": 1021,
     "visibilidadeKm": 9.7,
-    "cobertura": "CAVOK",
-    "tetoM": null,
+    "cobertura": "SCT",
+    "tetoM": 853,
     "categoriaVoo": "VFR",
     "chovendo": false,
     "chuvaNaEstacao": false,
     "condicao": null,
-    "raw": "METAR SBPK 012300Z 14006KT CAVOK 21/17 Q1021"
+    "raw": "METAR SBPK 020000Z 14006KT 9999 SCT028 21/17 Q1021"
   },
   "diasSemChuva": 1,
   "historico": [
-    {
-      "hora": "2026-12-02T23:00:00Z",
-      "tempC": 18,
-      "orvalhoC": 11,
-      "umidade": 64,
-      "ventoGraus": 210,
-      "ventoKmh": 43,
-      "pressaoHpa": 1015,
-      "visibilidadeKm": 9.7,
-      "cobertura": "BKN",
-      "tetoM": 1524,
-      "categoriaVoo": "VFR",
-      "chovendo": false,
-      "chuvaNaEstacao": false,
-      "condicao": null,
-      "raw": "METAR SBPK 022300Z 21023KT 9999 SCT027 BKN050 18/11 Q1015"
-    },
     {
       "hora": "2026-12-03T00:00:00Z",
       "tempC": 17,
@@ -7982,6 +7965,23 @@
       "chuvaNaEstacao": false,
       "condicao": null,
       "raw": "METAR SBPK 012300Z 14006KT CAVOK 21/17 Q1021"
+    },
+    {
+      "hora": "2027-01-02T00:00:00Z",
+      "tempC": 21,
+      "orvalhoC": 17,
+      "umidade": 78,
+      "ventoGraus": 140,
+      "ventoKmh": 11,
+      "pressaoHpa": 1021,
+      "visibilidadeKm": 9.7,
+      "cobertura": "SCT",
+      "tetoM": 853,
+      "categoriaVoo": "VFR",
+      "chovendo": false,
+      "chuvaNaEstacao": false,
+      "condicao": null,
+      "raw": "METAR SBPK 020000Z 14006KT 9999 SCT028 21/17 Q1021"
     }
   ]
 }
